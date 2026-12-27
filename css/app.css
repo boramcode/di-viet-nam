@@ -101,8 +101,9 @@ input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;padding:10
 /* tone checker */
 .tw1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px}.tw1>div{flex:1 1 130px;font-size:30px;font-weight:700}.tw1 .en{display:block;font-size:15px;font-weight:400;color:var(--mute)}.tw1 .btn{padding-inline:13px}
 .key{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--mute);margin-top:6px}.key[hidden]{display:none}.key i{width:20px;height:5px;border-radius:3px}.key .k1{background:light-dark(#ffc93c,#c99a22)}.key .k2{background:var(--blue);margin-left:12px}
-.res{margin-top:14px}.res p{margin-top:6px}.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--red)}.dots i.y{background:var(--green,#2f7d4f);border-color:var(--green,#2f7d4f)}
+.res{margin-top:14px}.res p{margin-top:6px}.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--red)}.dots i.y{background:var(--good);border-color:var(--good)}
 .plot text{font-size:11px;fill:var(--mute);stroke:none}
 .z{margin-top:16px}.res + .btn.wide{margin-top:18px}.res ~ .hint{margin-top:12px}
 @media (max-width:600px){.tw1>div{flex-basis:100%}.tw1 .btn{flex:1}}
 .more{margin-top:10px}.more summary{padding:12px 0;font-weight:600;cursor:pointer}
+.dots i.m{border-color:var(--good);background:linear-gradient(90deg,var(--good) 50%,transparent 50%)}

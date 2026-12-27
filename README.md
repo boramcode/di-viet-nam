@@ -33,7 +33,7 @@ To add a unit:
 
 Inside lesson text, `[[xin chào]]` makes tappable Vietnamese, `**word**` makes bold text and `{name}` becomes your name.
 
-`load` in `course.json` is `normal` or `light`. A light block shows only the essentials. You can also switch any unit to essentials from its own page.
+`load` in `course.json` is `normal` or `light`. A light block shows only the essentials. Give a unit a `build` list and the activity “Build on earlier lessons” brings it back in later units by itself. You can also switch any unit to essentials from its own page.
 
 ## Recordings
 

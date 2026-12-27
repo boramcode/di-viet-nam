@@ -56,15 +56,15 @@ export function toneCheck(box, {list, done, word} = {}){
     $(box,'[data-hear]').onclick = () => say(w.vi); $(box,'[data-hum]').onclick = () => playTone(w.tone, S.base > 165 ? 2 : 0, {line:tg, hz:S.base}); $(box,'[data-cal]').onclick = level;
     $$(box,'[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k; w = {vi:TONES[k].ex, en:'practice syllable', tone:k}; main(); });
     const nw = $(box,'[data-w]'); if (nw) nw.onclick = () => { const a = toneWords(w.tone).filter(x => x.vi !== w.vi); if (a.length) { w = pick(a)[0]; main(); say(w.vi); } };
-    const nx = $(box,'[data-n]'); if (nx) nx.onclick = () => { if (tries.includes(true)) right++; if (++i >= list.length) return done(null, `${right} of ${list.length} tones came out right.`); w = list[i]; main(); say(w.vi); };
+    const nx = $(box,'[data-n]'); if (nx) nx.onclick = () => { if (tries.some(t => t)) right++; if (++i >= list.length) return done(null, `${right} of ${list.length} tones came out right.`); w = list[i]; main(); say(w.vi); };
     $(box,'[data-me]').onclick = async () => { if (!url) return; stop(); await new Promise(z => { const a = new Audio(url); a.onended = a.onerror = z; a.play().catch(z); }); say(w.vi); };
     $(box,'[data-go]').onclick = async e => {
       const r = await hear(e.currentTarget); if (!r) return; if (url) URL.revokeObjectURL(url); url = r.url || null; $(box,'[data-me]').disabled = !url;
-      const line = P.resample(r, S.base), a = P.advise(w.tone, line, r[r.length-1].t - r[0].t, ends(w.vi)); plot(line); tries.push(a.ok);
-      const st = S.say[w.tone] || (S.say[w.tone] = {n:0, ok:0}); st.n++; if (a.ok) st.ok++; save();
-      $(box,'.res').innerHTML = `<p class="${a.ok ? 'yes' : 'nope'}">${a.ok ? a.fix.length ? `That passes as ${nm(w.tone)}, just about.` : `Yes, that's ${nm(w.tone)}.` : a.heard === w.tone ? `Nearly ${nm(w.tone)}.` : `That came out closer to ${nm(a.heard)}.`}</p>
-        ${a.good ? `<p><b>Good:</b> ${a.good}</p>` : ''}${a.fix.map(f => `<p><b>Change:</b> ${f}</p>`).join('')}${a.ok && !a.fix.length ? '<p>Say it twice more the same way, so it sticks.</p>' : ''}
-        <p class="dots" aria-label="${tries.filter(Boolean).length} of ${tries.length} tries right">${tries.slice(-8).map(t => `<i class="${t ? 'y' : ''}"></i>`).join('')}</p>`;
+      const line = P.resample(r, S.base), a = P.advise(w.tone, line, r[r.length-1].t - r[0].t, ends(w.vi)); plot(line); tries.push(a.grade);
+      const st = S.say[w.tone] || (S.say[w.tone] = {n:0, ok:0}); st.n++; st.ok += a.grade/2; save();
+      $(box,'.res').innerHTML = `<p class="${a.ok ? 'yes' : 'nope'}">${a.grade === 2 ? `Yes, that's ${nm(w.tone)}.` : a.grade ? `That passes as ${nm(w.tone)}, but it's close to ${nm(a.rival)}.` : `That came out closer to ${nm(a.heard)}.`}</p>
+        ${a.good ? `<p><b>Good:</b> ${a.good}</p>` : ''}${a.fix.map(f => `<p><b>Change:</b> ${f}</p>`).join('')}${a.grade === 2 && !a.fix.length ? '<p>Say it twice more the same way, so it sticks.</p>' : ''}
+        <p class="dots" aria-label="${tries.filter(Boolean).length} of ${tries.length} tries right">${tries.slice(-8).map(t => `<i class="${['','m','y'][t]}"></i>`).join('')}</p>`;
     };
   }
   S.base ? main() : level();

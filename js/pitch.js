@@ -24,6 +24,8 @@ export function clean(pts){
   let runs = [], cur = [];
   for (const p of pts) { if (p.f) { if (cur.length && p.t - cur[cur.length-1].t > .09) { runs.push(cur); cur = []; } cur.push({...p}); } }
   if (cur.length) runs.push(cur);
+  // A voice often turns creaky at the bottom of a dip and the pitch drops out for a moment. That is still one word, so bridge it.
+  runs = runs.filter(r => r.length > 1).reduce((a, r) => { const l = a[a.length-1]; if (l && r[0].t - l[l.length-1].t < .19) l.push(...r); else a.push(r); return a; }, []);
   const r = runs.sort((a,b) => b.length - a.length)[0] || [];
   if (r.length < 6) return [];
   const med = [...r].map(p=>p.f).sort((a,b)=>a-b)[r.length>>1];
@@ -61,10 +63,36 @@ export function misses(line, stop){
     nang: pos(lo - 2.7) + pos(e - 4.4) + (stop ? 0 : pos(.35 - climb)) + pos(m - 3.8)
   };
 }
-export function hear(line, stop){ const d = misses(line, stop); return TONE_KEYS.map(k => ({k, d:d[k]})).sort((a,b) => a.d - b.d); }
+// Syllables that end in c, ch, p or t only ever carry sắc or nặng.
+const pool = stop => stop ? ['sac','nang'] : TONE_KEYS;
+export function hear(line, stop){ const d = misses(line, stop); return pool(stop).map(k => ({k, d:d[k]})).sort((a,b) => a.d - b.d); }
+
+// When a line fits two tones, this decides: the average of 193 recorded Southern words at five points in time, and how those points vary together.
+const MEAN = {ngang:[4.37,4.25,4.14,3.93,3.75], huyen:[3.79,3.29,2.76,2.37,2.22], sac:[3.73,3.6,4.4,6.13,6.36], hoi:[3.21,2.62,2.96,5.06,6.16], nang:[3.47,2.51,2.08,2.5,3.08]};
+const SPREAD = [[5.95,-3.99,.46,.02,-.94],[-3.99,9.41,-3.36,.55,-1.43],[.46,-3.36,7.25,-4.27,.34],[.02,.55,-4.27,7.68,-3.57],[-.94,-1.43,.34,-3.57,6.26]];
+export function likeness(line){
+  const avg = a => a.reduce((x,y) => x+y, 0)/a.length, x = [[0,3],[3,7],[7,11],[11,14],[14,16]].map(([a,b]) => Math.min(avg(line.slice(a,b)), 6.5)), o = {};
+  for (const k of TONE_KEYS) { const d = x.map((v,i) => v - MEAN[k][i]); let q = 0; for (let i=0;i<5;i++) for (let j=0;j<5;j++) q += d[i]*SPREAD[i][j]*d[j]; o[k] = Math.sqrt(Math.max(0, q)); }
+  return o;
+}
+// grade 2: clearly the target. 1: it passes, but `rival` is close. 0: not the target, `rival` is what it sounds like.
+export function judge(target, line, stop){
+  const d = misses(line, stop); if (d[target] >= .35) return {grade:0, rival:hear(line, stop).find(r => r.k !== target).k};
+  const near = pool(stop).filter(k => k !== target && d[k] < .35); if (!near.length) return {grade:2};
+  const q = likeness(line), rival = near.sort((a,b) => q[a] - q[b])[0]; if (stop) return {grade:1, rival};
+  const gap = q[target] - q[rival]; return gap < -.5 ? {grade:2} : {grade: gap > .8 ? 0 : 1, rival};
+}
+// What separates each pair of tones that get mixed up: [target][what it sounded like].
+const APART = {
+  ngang:{huyen:'keep it level right to the end. It sagged a little.', sac:'don\'t let it rise at the end.', nang:'stay up at your level voice.'},
+  huyen:{ngang:'let it fall further, well below your level voice.', nang:'let it sink slowly, with no bounce at the end.'},
+  sac:{hoi:'start a bit higher, so it only goes up.', ngang:'rise more at the end.'},
+  hoi:{sac:'go lower before you climb.', nang:'climb higher at the end.'},
+  nang:{huyen:'drop faster, then stay at the bottom.', hoi:'don\'t climb back up at the end.', ngang:'get much lower.'}
+};
 // What was right, and at most two things to change.
 export function advise(target, line, dur = 1, stop = false){
-  const {s, e, lo, at, m, move, climb, dip} = features(line), d = misses(line, stop), ok = d[target] < .35, first = hear(line, stop)[0].k, fix = [], good = [];
+  const {s, e, lo, at, m, move, climb, dip} = features(line), {grade, rival} = judge(target, line, stop), fix = [], good = [];
   if (target === 'ngang') {
     if (move > 1.2 || climb > 1) fix.push('your voice rose at the end. Hold one note from start to finish, like humming.');
     else if (move < -1.2) fix.push('your voice dropped at the end, the way English sentences do. Keep it up until the word is over.');
@@ -96,7 +124,8 @@ export function advise(target, line, dur = 1, stop = false){
     if (!stop && climb < .35 && lo <= 2.7) fix.push('it only slid down, which sounds like huyền. Drop fast, then let it bounce up a tiny bit.');
   }
   if (dur < .12) fix.unshift('that was very short, so the shape had no time to show. Stretch the vowel.');
-  return {ok, heard: ok ? target : first, good: good.join(', and '), fix: fix.slice(0, ok ? 1 : 2)};
+  if (grade < 2 && !fix.length && APART[target][rival]) fix.push(APART[target][rival]);
+  return {grade, ok: grade > 0, heard: grade ? target : rival, rival, good: good.join(', and '), fix: grade === 2 && dur >= .12 ? [] : fix.slice(0, grade ? 1 : 2)};
 }
 // Reads the pitch of a recorded word: [{t, f}], cleaned like the learner's voice.
 export async function read(url){
