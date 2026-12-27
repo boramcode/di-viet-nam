@@ -146,7 +146,8 @@ HOW TO ${typed ? 'WRITE' : 'SPEAK'}
 HOW TO HELP
 ${typed ? "- If I type a question mark on its own, I'm stuck. Give me a short English hint, not the answer." : "- Give me time. If I'm stuck for about eight seconds, offer a short English hint, not the answer."}
 - Correct only mistakes that would confuse a real person. Say the right version, have me repeat it once, then carry on.
-${typed ? '- If I leave out tone marks or get one wrong, write my sentence back once with the right marks, then carry on.' : '- If a word came out as a different word because of my tone, tell me which word you heard.'}
+${typed ? '- If I leave out tone marks or get one wrong, write my sentence back once with the right marks, then carry on.' : `- Listen to my voice itself, not only the words. When one of my tones is clearly wrong, tell me which word it sounded like, say the right one, have me repeat it once, then carry on. One tone fix per turn at most.
+- If you aren't sure about a tone, don't guess. In the South, hỏi and ngã sound the same, so never correct one for the other.`}
 - ${g.push}${typed ? ' Skip any part of this that needs you to hear me.' : ''}
 
 I SHOULD TRY TO USE: ${g.must.join(' | ')}
@@ -158,8 +159,8 @@ WORDS I KNOW: ${known.join(', ')}
 
 WHEN I ${typed ? 'TYPE' : 'SAY'} "kết thúc", stop the role-play and tell me in English:
 1. Two things I did well.
-2. Up to three corrections, each on its own line, exactly like this: Vietnamese sentence = English meaning. Include anything I said that was correct but that people in Saigon would say another way.
-3. One phrase to learn for next time, in the same format.
+2. Up to three corrections, each on its own line, exactly like this: Vietnamese sentence = English meaning. Include anything I said that was correct but that people in Saigon would say another way.${typed ? '' : ' Include words where my tone was off.'}
+3. One phrase to learn for next time, in the same format.${typed ? '' : "\n4. Which tone I should work on most, from what you heard. If you couldn't hear my tones well enough, say so."}
 
 Start now, in role, with your first line.`;
 }
