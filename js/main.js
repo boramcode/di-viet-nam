@@ -1,8 +1,8 @@
-import {S, save, today, dueIds, logMinutes} from './store.js';
-import {C, loadCourse, coursePct, passed, required, isDone, todayList, unitPct} from './plan.js';
+import {S, save, today, dueIds, logMinutes, clock} from './store.js';
+import {C, loadCourse, coursePct, passed, required, isDone, upcoming, introduced} from './plan.js';
 import {esc} from './viet.js';
 import {say, stop, playTone} from './audio.js';
-import {icon} from './quiz.js';
+import {icon, shuffle} from './quiz.js';
 import {SCREENS, review} from './bites.js';
 import {VIEWS, scrollFeed, tile} from './views.js';
 import {startSync} from './sync.js';
@@ -27,24 +27,32 @@ export function go(h){ if (h && location.hash !== h) location.hash = h; else rou
 function shell(el, back, label){
   el.innerHTML = `<header class="ph"><a class="cl" href="${back}" aria-label="Close">${icon('close')}</a><span>${esc(label)}</span></header><main class="stage1"></main>`; return el.querySelector('main');
 }
-function finish(box, title, msg, next, back){
-  stop(); box.innerHTML = `<div class="fin">${title}<p>${esc(msg)}</p>${next ? `<a class="btn go wide" href="#bite-${next.id}">Next: ${esc(next.title)}<small> ${next.min} min</small></a>` : ''}<a class="btn wide" href="#today">That's enough for now</a>${back ? `<a class="link" href="${back}">See the unit</a>` : ''}</div>`; scrollTo(0,0);
+// There is always something to go on to; `more` runs in place of a link when the next round is on the same page.
+function finish(box, title, msg, next, back, more){
+  stop(); box.innerHTML = `<div class="fin">${title}<p>${esc(msg)}</p>${more ? `<button class="btn go wide" data-more>${esc(more[0])}</button>` : ''}${next ? `<a class="btn${more ? '' : ' go'} wide" href="#bite-${next.id}">Next: ${esc(next.title)}<small> ${next.min} min</small></a>` : more ? '' : '<a class="btn go wide" href="#scroll">Keep scrolling in Vietnamese</a>'}<a class="btn wide" href="#today">Back to Today</a>${back ? `<a class="link" href="${back}">See the unit</a>` : ''}</div>`; if (more) box.querySelector('[data-more]').onclick = more[1]; scrollTo(0,0);
 }
 function playBite(el, id){
   const b = C.bites.get(id); if (!b) return go('#today');
-  const u = C.byId[b.unit], main = shell(el, history.length > 1 ? '#unit-' + u.id : '#today', `${u.n}. ${u.title}`), t0 = Date.now();
+  const u = C.byId[b.unit], main = shell(el, history.length > 1 ? '#unit-' + u.id : '#today', `${u.n}. ${u.title}`), time = clock();
   SCREENS[b.type](main, b, (min, msg) => {
     if (!el.isConnected) return;
-    const spent = min || Math.max(.5, Math.min((Date.now()-t0)/6e4, b.min*2)); logMinutes(spent, b.strand);
+    const {used, passed:gone} = time(), spent = Math.max(min || .5, used, b.type === 'gemini' ? Math.min(gone, 60) : min ? 0 : Math.min(gone, b.min*2)); logMinutes(spent, b.strand);
     if (b.type !== 'check' || passed(u)) S.done[b.id] ||= {t:Date.now()}; save();
-    const rest = required(u).filter(x => !isDone(x)), after = rest.find(x => x.day >= b.day) || rest[0], n2 = after || (passed(u) && C.units[u.n] ? required(C.units[u.n]).find(x => !isDone(x)) : null);
+    const rest = required(u).filter(x => !isDone(x)), after = rest.find(x => x.day >= b.day) || rest[0], n2 = after || upcoming(1)[0];
     finish(main, b.type === 'check' ? `<div class="laid">${tile(u, 150)}</div><h1>Tile ${u.n} laid</h1>` : '<h1>Done</h1>', msg || `${Math.max(1, Math.round(spent))} minute${Math.round(spent) > 1 ? 's' : ''} logged.`, n2, '#unit-' + u.id);
   });
 }
 function playReview(el, n){
-  const ids = dueIds().filter(i => C.cards.has(i)), take = ids.slice(0, n || 30), main = shell(el, '#today', 'Reviews'), t0 = Date.now();
-  if (!take.length) { finish(main, '<h1>Nothing due</h1>', 'New cards come back tomorrow. Learn a new set, or try the Tone lab.', todayList().now[0]); return; }
-  review(main, take, (m, msg) => { logMinutes(Math.max(.5, Math.min((Date.now()-t0)/6e4, take.length*.6)), 'study'); const left = dueIds().length; finish(main, '<h1>Reviewed</h1>', msg + (left ? ` ${left} still due today.` : ' All clear for today.'), todayList().now[0]); });
+  const ids = dueIds().filter(i => C.cards.has(i)), main = shell(el, '#today', 'Reviews');
+  const round = (take, extra) => { const time = clock(); main.innerHTML = ''; review(main, take, (m, msg) => {
+    logMinutes(Math.max(.5, time().used), 'study'); const left = dueIds().filter(i => C.cards.has(i));
+    finish(main, extra ? '<h1>Practiced</h1>' : '<h1>Reviewed</h1>', msg + (left.length ? ` ${left.length} still due today.` : extra ? '' : ' All clear for today.'), upcoming(1)[0], null, left.length ? [`Review ${Math.min(30, left.length)} more`, () => round(left.slice(0, 30))] : ['Practice more cards', () => round(early(), true)]);
+  }, extra); };
+  // Nothing due: the least settled words first. Right answers here don't change the schedule, wrong ones bring the card back today.
+  const early = () => shuffle(introduced().map(c => c.id).sort((x,y) => S.cards[x].i - S.cards[y].i).slice(0, 60)).slice(0, 20);
+  if (ids.length) return round(ids.slice(0, n ? Math.min(n, 30) : 30));
+  if (introduced().length >= 4) return finish(main, '<h1>Nothing due</h1>', 'You can still practice. It won\'t disturb the review schedule.', upcoming(1)[0], null, ['Practice 20 cards', () => round(early(), true)]);
+  finish(main, '<h1>Nothing due</h1>', 'Learn a set of new words first. They come back here for review.', upcoming(1)[0]);
 }
 
 document.addEventListener('click', e => {

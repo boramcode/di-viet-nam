@@ -105,3 +105,4 @@ input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;padding:10
 .plot text{font-size:11px;fill:var(--mute);stroke:none}
 .z{margin-top:16px}.res + .btn.wide{margin-top:18px}.res ~ .hint{margin-top:12px}
 @media (max-width:600px){.tw1>div{flex-basis:100%}.tw1 .btn{flex:1}}
+.more{margin-top:10px}.more summary{padding:12px 0;font-weight:600;cursor:pointer}

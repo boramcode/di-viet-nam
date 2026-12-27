@@ -124,6 +124,25 @@ export const SCREENS = {
     toneCheck($(el, '.z'), {list: toneSet(C.byId[b.unit].n), done});
   },
 
+  // Earlier lessons again, mixed: a pattern question, sentences to build, and one to say from memory.
+  again(el, b, done){
+    const us = b.data.map(id => C.byId[id]), many = us.length > 3, short = v => { const n = v.split(' ').length; return n >= 3 && n <= 9 && !/ – |[{…\/]/.test(v); };
+    const link = u => u.lessons.map((l,i) => `<a class="link" href="#bite-${u.id}-lesson${i+1}">${esc(l.title)}</a>`).join(', ');
+    const qs = shuffle(us.flatMap(u => {
+      const body = u.lessons.flatMap(l => l.body), make = shuffle(u.build), k = pick(body.filter(x => x[0] === 'check'))[0], ex = pick(body.filter(x => x[0] === 'ex' && short(x[1])))[0], out = [Q.build(make[0])];
+      out.push(Q.sayIt(ex ? [ex[1], ex[2]] : make[2] || make[1] || make[0])); if (!many && make[1]) out.push(Q.build(make[1])); if (!many && k) out.push({...Q.text([k[1], k[2], k[3]]), why:k[4]});
+      return out.map(q => ({...q, from:u}));
+    }));
+    el.innerHTML = `<h1>${esc(b.title)}</h1><p class="lead">These come back on purpose, mixed together and further apart each time. Remembering is the practice, so try before you look anything up.</p><ul class="can">${us.map(u => `<li>${u.n}. ${u.lessons.map(l => esc(l.title)).join(', ')}</li>`).join('')}</ul>${footer('Start')}`;
+    $(el, '[data-done]').onclick = () => run(el, qs, {onEnd: r => {
+      const msg = `${r.right} of ${r.total} right first time.`; if (!r.missed.length) return done(null, msg);
+      const lines = r.missed.filter(q => q.vi), weak = [...new Set(r.missed.map(q => q.from))];
+      el.innerHTML = `<div class="fin"><h1>${r.right} of ${r.total}</h1><p>Worth another look: ${weak.map(link).join(', ')}.</p>${lines.length ? `<div class="missed">${lines.map(q => `<div>${vi(q.vi)}${speaker(q.vi)}<span>${q.big.replace(/<[^>]+>/g, '')}</span></div>`).join('')}</div>` : ''}<div class="stack">${lines.length ? `<button class="btn go wide" data-keep>Add ${lines.length === 1 ? 'it' : `these ${lines.length}`} to my reviews</button>` : ''}<button class="btn${lines.length ? '' : ' go'} wide" data-fin>Finish</button></div></div>`;
+      const keep = $(el, '[data-keep]'); $(el, '[data-fin]').onclick = () => done(null, msg);
+      if (keep) keep.onclick = () => { const made = parseFixes(lines.map(q => `${fill(q.vi)} = ${fill(q.en)}`).join('\n')); made.forEach(m => S.mine.push(m)); mountMine(); made.forEach(m => addCard('mine:' + m.vi)); save(); keep.disabled = true; keep.textContent = 'Added. They come back tomorrow'; };
+    }});
+  },
+
   dictate(el, b, done){
     el.innerHTML = `<h1>${esc(b.title)}</h1><p>You hear a whole sentence. Tap the words into the order you heard. Play it as often as you like.</p>${footer('Start')}`;
     $(el, '[data-done]').onclick = () => run(el, sentences(C.byId[b.unit]).map(Q.dictate), {onEnd: r => done(null, `${r.right} of ${r.total} right first time.`)});
@@ -149,7 +168,7 @@ export const SCREENS = {
         const sc = Math.round(r.right / r.total * 100), pass = sc >= 80, old = S.cp[u.id];
         S.cp[u.id] = {score: Math.max(sc, old?.score || 0), pass: pass || !!old?.pass, t: old?.pass ? old.t : Date.now()}; save();
         if (pass) return done(null, `${sc}%. That tile is yours.`);
-        el.innerHTML = `<div class="fin"><h1>${sc}%</h1><p>You need 80% to pass. The ${r.missed.length} you missed are in today's reviews. Do those, then try again tomorrow. Sleep helps.</p><div class="missed">${r.missed.filter(q => q.card).map(q => { const c = C.cards.get(q.card); return `<div>${vi(c.vi)}${speaker(c.vi)}<span>${esc(fill(c.en))}</span></div>`; }).join('')}</div>
+        el.innerHTML = `<div class="fin"><h1>${sc}%</h1><p>You need 80% to pass. The ${r.missed.length} you missed are in today's reviews. Do those, then try again whenever you like.</p><div class="missed">${r.missed.filter(q => q.card).map(q => { const c = C.cards.get(q.card); return `<div>${vi(c.vi)}${speaker(c.vi)}<span>${esc(fill(c.en))}</span></div>`; }).join('')}</div>
           <div class="stack"><button class="btn go wide" data-again>Try again now</button><button class="btn wide" data-any>Move on anyway</button></div></div>`;
         $(el, '[data-again]').onclick = () => SCREENS.check(el, b, done);
         $(el, '[data-any]').onclick = () => { S.cp[u.id].pass = true; S.cp[u.id].soft = true; save(); done(null, `${sc}%. Marked as done. Come back to it when you have time.`); };
@@ -189,7 +208,8 @@ export function parseFixes(txt){
   return out;
 }
 
-export function review(el, ids, done){
+// extra: practice ahead of schedule, where only mistakes change anything.
+export function review(el, ids, done, extra){
   const qs = ids.map(id => C.cards.get(id)).filter(Boolean).map(cardQ);
-  run(el, qs, {onAnswer: (q, ok) => grade(q.card, ok ? 1 : 0, tripDate()), onEnd: r => done(null, `${r.right} of ${r.total} right first time.`)});
+  run(el, qs, {onAnswer: (q, ok) => { if (!ok || !extra) grade(q.card, ok ? 1 : 0, tripDate()); }, onEnd: r => done(null, `${r.right} of ${r.total} right first time.`)});
 }

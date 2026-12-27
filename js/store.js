@@ -32,6 +32,11 @@ export function logMinutes(min, strand = 'study'){
   const t = today(); const e = S.log[t] || (S.log[t] = {});
   e[strand] = Math.round(((e[strand] || 0) + min) * 10) / 10; save();
 }
+// Time really spent: it counts while the page is in front and was touched in the last two minutes.
+let active = 0, touched = Date.now();
+for (const e of ['pointerdown','keydown','scroll','touchmove']) document.addEventListener(e, () => { touched = Date.now(); }, {capture:true, passive:true});
+setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - touched < 12e4) active += 5; }, 5000);
+export const clock = () => { const a = active, t = Date.now(); return () => ({used:(active-a)/60, passed:(Date.now()-t)/6e4}); };
 export const minutesOn = d => Object.values(S.log[d] || {}).reduce((a,b)=>a+b, 0);
 export const weekMinutes = (s = today()) => { const w = weekStart(s); let m = 0; for (let i=0;i<7;i++) m += minutesOn(addDays(w,i)); return m; };
 

@@ -1,6 +1,6 @@
 // One question at a time. Every practice session on the site runs through here.
 import {S} from './store.js';
-import {C} from './plan.js';
+import {C, gaps} from './plan.js';
 import {ruby, esc, TONES, TONE_KEYS, splitTone, withTone, parse, spoken, contour, numToVi} from './viet.js';
 import {say, playTone, canListen} from './audio.js';
 
@@ -25,6 +25,7 @@ export const Q = {
   hear: c => canListen() ? ({kind:'mc', card:c.id, ask:'What did you hear?', voice:c.vi, auto:true, hide:c.vi, ...mc(c.en, others(c,'en'))}) : Q.read(c),
   recall: c => ({kind:'mc', card:c.id, ask:'How do you say this?', big:`<span class="en">${esc(fill(c.en))}</span>`, voice:c.vi, after:true, viet:true, ...mc(c.vi, others(c,'vi'))}),
   speak: c => ({kind:'say', card:c.id, ask:'Say it out loud', big:`<span class="en">${esc(fill(c.en))}</span>`, vi:c.vi}),
+  sayIt: ([v, en]) => ({kind:'say', ask:'Say it out loud', big:`<span class="en">${esc(fill(en))}</span>`, vi:v, en}),
   // Same letters, different tone marks.
   spell(c){
     const words = fill(c.vi).split(' '), idx = shuffle(words.map((_,i)=>i)).find(i => /^\p{L}+$/u.test(words[i]) && parse(words[i])); if (idx === undefined) return Q.read(c);
@@ -34,7 +35,7 @@ export const Q = {
     return {kind:'mc', card:c.id, ask:'Which tone marks are right?', big:`<span class="en">${esc(fill(c.en))}</span>`, voice:c.vi, after:true, viet:true, ...mc(fill(c.vi), wrong)};
   },
   text: ([ask, opts, a], unit) => { const o = shuffle(opts); return {kind:'mc', ask, opts:o, a:o.indexOf(opts[a]), unit}; },
-  build: ([v, en]) => ({kind:'build', ask:'Put it in order', big:`<span class="en">${esc(fill(en))}</span>`, vi:v}),
+  build: ([v, en]) => ({kind:'build', ask:'Put it in order', big:`<span class="en">${esc(fill(en))}</span>`, vi:v, en}),
   // Hear a sentence and put it together. Punctuation and capitals would give the order away.
   dictate: ([v, en]) => { if (!canListen()) return Q.build([v, en]); const s = v.replace(/[.,!?]/g, '').trim(); return {kind:'build', listen:true, ask:'Listen, then rebuild what you heard', voice:v, en, vi: /^(Vy|Minh|Lan|Sài|Hà|Tết|Việt|Mỹ|Nam) /.test(s) ? s : s[0].toLowerCase() + s.slice(1)}; },
   north: c => ({kind:'mc', ask:'What did the Hanoi speaker say?', voice:c.north, north:true, auto:true, why:`${c.north}. In the South: ${c.vi}.`, ...mc(c.en, others(c,'en'))}),
@@ -116,15 +117,15 @@ export function run(el, qs, {onAnswer, onEnd, retry = true} = {}){
 }
 
 // The checkpoint: this unit, a few older cards, and one read or listened text.
-export function checkpoint(u){
+export function checkpoint(u){                                 // about a third of the questions are from earlier units
   let own = u.cards.map(c => C.cards.get(c[0]));
   const n = u.n, older = [...C.cards.values()].filter(c => c.unit !== 'mine' && C.byId[c.unit] && C.byId[c.unit].n < n);
   const weak = older.filter(c => S.cards[c.id]).sort((a,b) => (S.cards[b.id].l - S.cards[a.id].l) || Math.random()-.5);
-  const mixed = [...weak.slice(0,2), ...pick(older, 6)].filter((c,i,a) => a.indexOf(c) === i);
+  const mixed = [...weak.slice(0,2), ...pick(older, 8)].filter((c,i,a) => a.indexOf(c) === i);
   const qs = [];
-  if (own.length >= 8) { const p = pick(own, 9); qs.push(...p.slice(0,3).map(Q.hear), ...p.slice(3,5).map(Q.recall), ...p.slice(5,7).map(Q.speak), ...p.slice(7,9).map(Q.spell), ...mixed.slice(0,3).map(Q.recall)); }
+  if (own.length >= 8) { const p = pick(own, 9); qs.push(...p.slice(0,3).map(Q.hear), ...p.slice(3,5).map(Q.recall), ...p.slice(5,7).map(Q.speak), ...p.slice(7,9).map(Q.spell), ...mixed.slice(0,5).map((c,i) => (i % 2 ? Q.speak : Q.recall)(c))); }
   else { const p = [...pick(own, 4), ...pick(older, 12)]; const f = [Q.hear, Q.recall, Q.speak, Q.spell]; qs.push(...p.slice(0,12).map((c,i) => f[i%4](c))); }
-  if (u.build) qs.push(...pick(u.build, 2).map(Q.build));
+  if (u.build) qs.push(...pick(u.build, 2).map(Q.build)); const past = pick(gaps(n).map(g => C.units[n-1-g]?.build).filter(b => b?.length))[0]; if (past) qs.push(Q.build(pick(past)[0]));
   const t = [...(u.dialogue?.q || []).map(q => [`In the conversation “${u.dialogue.title}”: ${q[0]}`, q[1], q[2]])]; if (t.length) qs.push(Q.text(pick(t)[0]));
   if (n <= 10) qs.push(Q.tone());
   return shuffle(qs);

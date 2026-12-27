@@ -54,6 +54,7 @@ for i, u in units.items():
     if n and u['cards']: core += 3                               # say the tones
     if n and d: core += 4                                        # listen and rebuild
     if n > 1 and units.get(ids[n-2], {}).get('dialogue'): core += 4   # an older dialogue from memory
+    if n: core += 5                                              # build on earlier lessons
     if u.get('north'): core += u['north']['min']
     for v, en in u.get('build', []):
         w = v.split()
@@ -66,7 +67,7 @@ for i, u in units.items():
         if part['day'] > days: bad.append(f'{i}: day {part["day"]} in a {days}-day unit: {part.get("title")}')
     rev = 6*days; w = D(b['from']) - dt.timedelta(D(b['from']).weekday())
     if b['load'] == 'light':                                    # only essentials count
-        core = round(len(u['cards'])*.7) + u['lessons'][0]['min'] + (4 if d else 0) + (u['gemini'][-1]['min'] if u.get('gemini') else 0) + 6 + (u['mission']['min'] if (u.get('mission') or {}).get('core') else 0)
+        core = (5 if n > 20 else 0) + round(len(u['cards'])*.7) + u['lessons'][0]['min'] + (4 if d else 0) + (u['gemini'][-1]['min'] if u.get('gemini') else 0) + 6 + (u['mission']['min'] if (u.get('mission') or {}).get('core') else 0)
     week[w][0] += core + rev; week[w][1] += bonus
 print(f'{len(units)} units, {len(seen)} cards, {len(vids)} videos')
 for w, (a, b) in sorted(week.items()):

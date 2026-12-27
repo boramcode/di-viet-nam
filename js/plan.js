@@ -13,7 +13,7 @@ export async function loadCourse(){
     const st = C.course.stages.find(s => s.units.includes(u.id));
     Object.assign(u, C.course.blocks[u.id], {n: n+1, stage: st, days: diff(C.course.blocks[u.id].from, C.course.blocks[u.id].to) + 1});
     for (const c of u.cards) C.cards.set(c[0], {id:c[0], vi:c[0], en:c[1], note:c[2] || '', north:c[3] || '', unit:u.id});
-    u.bites = build(u, units[n-2]); u.bites.forEach(b => C.bites.set(b.id, b));
+    u.bites = build(u, units[n-2], gaps(n+1).map(g => units[n-g]).filter(x => x?.build?.length)); u.bites.forEach(b => C.bites.set(b.id, b));
     C.byId[u.id] = u;
   });
   C.units = units; mountMine();
@@ -22,7 +22,9 @@ export function mountMine(){ for (const m of S.mine) C.cards.set('mine:' + m.vi,
 
 // p: 1 essential (kept in busy blocks), 2 normal plan, 3 bonus.
 // strand: Nation's four strands: input, output, study, fluency.
-function build(u, back){
+// Lessons come back at growing gaps: about half a week, a week and a half, and three and a half weeks later. The last three units sweep the whole course.
+export const gaps = n => n > 21 ? [1,3,7,12,17] : [1,3,7];
+function build(u, back, old){
   const L = [], last = u.days, clamp = d => Math.max(1, Math.min(last, d));
   const add = (key, type, day, min, p, strand, title, data) => L.push({id:`${u.id}-${key}`, unit:u.id, type, day:clamp(day), min, p, strand, title, data});
   const size = 6, sets = []; for (let i=0;i<u.cards.length;i+=size) sets.push(u.cards.slice(i, i+size));
@@ -41,7 +43,12 @@ function build(u, back){
   (u.gemini||[]).forEach((x,i,a) => add('gemini'+(i+1), 'gemini', x.day, x.min, i === a.length-1 ? 1 : 2, i === a.length-1 ? 'output' : 'fluency', `Gemini Live: ${x.title}`, x));
   if (u.mission) add('mission', 'mission', u.mission.day, u.mission.min, u.mission.core ? 1 : 3, 'output', `Mission: ${u.mission.title}`, u.mission);
   add('check', 'check', last, 6, 1, 'fluency', 'Checkpoint', null);
-  const ord = {cards:0, lesson:1, video:2, drill:3, say:3.5, dialogue:4, reading:5, shadow:6, dictate:6.5, build:7, mission:8, gemini:9, check:10};
+  if (old.length) {                                      // on the lightest day after the first, so it never lands on a new lesson's heels
+    const load = Array(last+1).fill(0); L.forEach(b => { if (b.p < 3) load[b.day] += b.min; });
+    let d = last; for (let i=2;i<=last;i++) if (load[i] < load[d]) d = i;
+    add('again', 'again', d, 5, u.n > 21 ? 1 : 2, 'study', 'Build on earlier lessons', old.map(x => x.id));
+  }
+  const ord = {again:-1, cards:0, lesson:1, video:2, drill:3, say:3.5, dialogue:4, reading:5, shadow:6, dictate:6.5, build:7, mission:8, gemini:9, check:10};
   return L.sort((a,b) => a.day - b.day || ord[a.type] - ord[b.type]);
 }
 
@@ -60,12 +67,12 @@ export const calendarUnit = () => { const t = today(); return C.units.find(u => 
 export const behind = () => C.units.filter(overdue).length;
 export const introduced = () => [...C.cards.values()].filter(c => S.cards[c.id]);
 
-// Whole sentences for listening practice: five from this unit, three from the last few.
+// Whole sentences for listening practice: half from this unit, half from earlier ones.
 export function sentences(u){
   const from = x => [...(x.dialogue?.lines || []).map(l => [l[1], l[2]]), ...(x.reading?.lines || []), ...(x.build || []), ...x.lessons.flatMap(l => l.body.filter(k => k[0] === 'ex').map(k => [k[1], k[2]]))]
     .filter(([v]) => { const n = v.split(' ').length; return n >= 3 && n <= 8 && !/[{…\/:\d]/.test(v) && !/[.?!]\s/.test(v); });
-  const mix = a => a.map(x => [Math.random(), x]).sort((p,q) => p[0]-q[0]).map(x => x[1]), old = C.units.slice(Math.max(0, u.n-4), u.n-1).flatMap(from);
-  return [...mix(from(u)).slice(0, 8 - Math.min(3, old.length)), ...mix(old).slice(0, 3)];
+  const mix = a => a.map(x => [Math.random(), x]).sort((p,q) => p[0]-q[0]).map(x => x[1]), old = gaps(u.n).map(g => C.units[u.n-1-g]).filter(Boolean).flatMap(from);
+  return [...mix(from(u)).slice(0, 8 - Math.min(4, old.length)), ...mix(old).slice(0, 4)];
 }
 
 export function todayList(){
@@ -74,8 +81,16 @@ export function todayList(){
   const now = left.filter(b => b.day <= day);
   return {u, day, now: now.length ? now : [], later: left.filter(b => b.day > day), ahead: t < u.from};
 }
-// Best thing to do in the time available.
+// Everything not done yet, in a sensible order: this unit, its extras, then the units after it. There is always a next thing until the course ends.
+export function upcoming(n = 1){
+  const {u, now, later} = todayList(), out = [...now, ...later.filter(b => b.type !== 'check'), ...u.bites.filter(b => !isDone(b) && b.p > need(u)), ...later.filter(b => b.type === 'check')];
+  for (let i = u.n; i < C.units.length && out.length < n; i++) if (!passed(C.units[i])) out.push(...required(C.units[i]).filter(b => !isDone(b)));
+  if (out.length < n) out.push(...C.units.flatMap(x => x.bites.filter(b => !isDone(b) && !out.includes(b))));
+  return [...new Set(out)].slice(0, n);
+}
+// Best thing to do in the time available. 0 means no limit.
 export function suggest(min, due){
+  if (!min) { const b = upcoming(1)[0]; return due ? {kind:'review', n:due} : b ? {kind:'bite', b} : {kind:'scroll'}; }
   const {now, later} = todayList(), all = [...now, ...later.filter(b => b.type !== 'check' || !now.length && later.length === 1)];
   if (min <= 2) return due ? {kind:'review', n:Math.min(due, 10)} : {kind:'scroll'};
   if (due >= 12 && min <= 5) return {kind:'review', n:Math.min(due, 24)};
@@ -88,7 +103,10 @@ export function suggest(min, due){
 export function geminiPrompt(u, g, name){
   const known = [], end = C.units.indexOf(u);
   for (let i=0;i<=end;i++) for (const c of C.units[i].cards) known.push(c[0].replace('{name}', name || '…'));
-  const core = known.slice(-90), who = name ? `My name is ${name}. ` : '';
+  // Older words to work in: the ones missed most, then a few from each earlier unit that is due to come back.
+  const any = a => a.map(x => [Math.random(), x]).sort((p,q) => p[0]-q[0]).map(x => x[1]), old = C.units.slice(0, Math.max(0, end)).flatMap(x => x.cards.map(c => c[0])).filter(w => !w.includes('{'));
+  const weak = old.filter(w => S.cards[w]?.l).sort((a,b) => S.cards[b].l - S.cards[a].l).slice(0, 3), back = [...new Set([...weak, ...gaps(u.n).flatMap(x => any((C.units[end-x]?.cards || []).map(c => c[0]).filter(w => !w.includes('{'))).slice(0, 2))])].slice(0, 9);
+  const who = name ? `My name is ${name}. ` : '';
   const lvl = u.n <= 5 ? 'an absolute beginner' : u.n <= 11 ? 'a beginner who can order food and ask simple questions' : u.n <= 17 ? 'an upper beginner who can talk about daily life' : 'a strong beginner getting ready to travel';
   return `Let's do a spoken Vietnamese role-play. ${who}I am ${lvl}, learning SOUTHERN (Saigon) Vietnamese for a trip in March.
 
@@ -108,8 +126,11 @@ HOW TO HELP
 - ${g.push}
 
 I SHOULD TRY TO USE: ${g.must.join(' | ')}
-
-WORDS I KNOW: ${core.join(', ')}
+${back.length ? `
+OLDER WORDS TO BRING BACK: ${back.join(' | ')}
+Steer the talk so I need at least three of these. Don't say them for me first.
+` : ''}
+WORDS I KNOW: ${known.join(', ')}
 
 WHEN I SAY "kết thúc", stop the role-play and tell me in English:
 1. Two things I did well.
