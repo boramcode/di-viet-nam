@@ -1,5 +1,5 @@
 // Network first, so updates always show; falls back to the saved copy offline.
-const CACHE = 'dvn-2', AUDIO = 'dvn-audio-1';
+const CACHE = 'dvn-3', AUDIO = 'dvn-audio-1';
 const units = Array.from({length: 24}, (_, i) => `content/units/u${String(i+1).padStart(2,'0')}.json`);
 const CORE = ['./','index.html','css/app.css','manifest.webmanifest','icons/icon.svg','icons/icon-192.png','audio/manifest.json','content/course.json','content/kit.json',
   ...['main','views','bites','quiz','plan','store','audio','pitch','viet','sync','tonecheck'].map(f => `js/${f}.js`), ...units];

@@ -182,7 +182,7 @@ export const bindNotes = el => $$(el, '[data-note]').forEach(t => t.oninput = ()
 
 // Shared by unit bites and the free-talk library.
 export function geminiView(el, u, g, prompt, min, done){
-  el.innerHTML = `<h1>${esc(g.title)}</h1><p class="lead"><b>Gemini plays</b> ${esc(g.role)}.</p><p>${esc(g.goal)}</p><h2>Try to use</h2><p class="must">${g.must.map(m => `<button class="w" lang="vi" data-say="${esc(m)}">${esc(m)}</button>`).join(' ')}</p>
+  el.innerHTML = `<h1>${esc(g.title)}</h1><p class="lead"><b>Gemini plays</b> ${esc(g.role)}.</p><p>${esc(g.goal)}</p><h2>Try to use</h2><p class="must">${g.must.map(m => /^Everything /.test(m) ? esc(m) : `<button class="w" lang="vi" data-say="${esc(m)}">${esc(m)}</button>`).join(' ')}</p>
     <ol class="steps"><li><b>Copy the prompt.</b><button class="btn go" data-copy>${icon('copy')} Copy prompt</button></li><li><b>Paste it into a new Gemini chat and send it.</b><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">${icon('ext')} Open Gemini</a></li><li><b>In that same chat on your phone, tap the Live button</b> and start talking.</li><li><b>Say “kết thúc” when you're finished.</b> Then end Live and read the corrections in the chat.</li></ol>
     <details><summary>See the full prompt</summary><pre class="prompt" tabindex="0">${esc(prompt)}</pre></details>
     <div class="timer"><button class="btn" data-timer>Start ${min}-minute timer</button><span aria-live="polite"></span></div>
