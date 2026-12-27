@@ -54,7 +54,18 @@
 <a href="#phrases" data-k="phrases"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Phrases</a>
 <a href="#progress" data-k="progress"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Progress</a>
 </nav></header>
-<div id="app"><div class="in page"><p>Loading the course…</p></div></div>
+<div id="app"><div class="in page" id="loading"><p>Loading the course…</p></div></div>
+<script>
+// Right after an update, a browser can hold some old files next to new ones, and the page can't start.
+// Get every file fresh and start again, once.
+addEventListener('error', async () => {
+  const p = document.querySelector('#loading p'); if (!p || window.mending) return; window.mending = true;
+  try { if (sessionStorage.getItem('dvn-mend')) throw 0; sessionStorage.setItem('dvn-mend', 1); } catch { p.textContent = 'The course didn\'t load. Check your connection and reload the page.'; return; }
+  p.textContent = 'Getting the latest version…';
+  await Promise.allSettled(['js/main.js','js/views.js','js/bites.js','js/quiz.js','js/plan.js','js/store.js','js/audio.js','js/pitch.js','js/viet.js','js/sync.js','js/tonecheck.js','css/app.css'].map(f => fetch(f, {cache:'reload'})));
+  location.reload();
+}, true);
+</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

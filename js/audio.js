@@ -10,7 +10,7 @@ refresh(); synth?.addEventListener?.('voiceschanged', refresh);
 export const hasVoice = () => { if (!voices.length) refresh(); return voices.length > 0; };
 export const hasRecorded = () => Object.keys(recorded).length > 0;
 export const canListen = () => hasVoice() || hasRecorded();
-fetch('audio/manifest.json').then(r => r.ok ? r.json() : {}).then(m => { recorded = m || {}; }).catch(() => {});
+fetch('audio/manifest.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : {}).then(m => { recorded = m || {}; }).catch(() => {});
 
 export const keyOf = t => t.normalize('NFC').toLowerCase().replace(/[…?!.,:;“”"()/·–-]/g,' ').replace(/\s+/g,' ').trim();
 
