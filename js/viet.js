@@ -4,13 +4,13 @@ const MARK = {'\u0300':'huyen','\u0301':'sac','\u0309':'hoi','\u0303':'nga','\u0
 const MARK_OF = {ngang:'',huyen:'\u0300',sac:'\u0301',hoi:'\u0309',nga:'\u0303',nang:'\u0323'};
 
 // Southern pitch shapes on the usual 1 (low) to 5 (high) scale.
-// hỏi and ngã share one shape in the South.
+// hỏi and ngã share one shape in the South. Rounded from the pitch of about 100 recorded words.
 export const TONES = {
-  ngang:{name:'ngang',mark:'no mark',ex:'ma',shape:[4,4,4,3.9],dur:.46,desc:'Level. Hold your normal, slightly high voice.'},
-  huyen:{name:'huyền',mark:'à',ex:'mà',shape:[2.6,2.1,1.6,1.3],dur:.5,desc:'Falls gently. Relax and let it sink.'},
-  sac:{name:'sắc',mark:'á',ex:'má',shape:[3.2,3.4,4.2,5],dur:.42,desc:'Rises. Like asking “huh?”'},
-  hoi:{name:'hỏi / ngã',mark:'ả ã',ex:'mả',shape:[2.8,1.5,1.7,4.2],dur:.58,desc:'Dips, then climbs back up high.'},
-  nang:{name:'nặng',mark:'ạ',ex:'mạ',shape:[2.1,1.2,1,1.7],dur:.4,desc:'Low and heavy. Stays at the bottom.'}
+  ngang:{name:'ngang',mark:'no mark',ex:'ma',shape:[4.1,4.1,4.1,4],dur:.46,desc:'Level. Hold your normal, slightly high voice.'},
+  huyen:{name:'huyền',mark:'à',ex:'mà',shape:[3.9,3.2,2.5,2.1],dur:.5,desc:'Starts near your level voice, then sinks. Relax and let it go.'},
+  sac:{name:'sắc',mark:'á',ex:'má',shape:[3.5,3.5,4.4,5.3],dur:.42,desc:'Rises. Like asking “huh?”'},
+  hoi:{name:'hỏi / ngã',mark:'ả ã',ex:'mả',shape:[2.9,1.9,2.9,5.5],dur:.58,desc:'Dips, then climbs back up high.'},
+  nang:{name:'nặng',mark:'ạ',ex:'mạ',shape:[3,1.7,1.4,2],dur:.4,desc:'Drops fast and stays low and heavy.'}
 };
 export const TONE_KEYS = Object.keys(TONES);
 export const spoken = t => t === 'nga' ? 'hoi' : t;

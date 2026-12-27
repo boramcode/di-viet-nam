@@ -56,7 +56,7 @@ export function misses(line, stop){
   return {
     ngang: pos(Math.abs(move) - 1.2) + pos(3.2 - m) + pos(climb - 1),
     huyen: pos(climb - .5)*1.5 + pos(1 + move) + pos(e - 3.2) + pos(s - 5.2),
-    sac: pos(1 - climb) + pos(4.5 - e) + pos(2.7 - lo),
+    sac: (stop && e > 5.2 ? 0 : pos(1 - climb)) + pos(4.5 - e) + pos(2.7 - lo),
     hoi: pos(1.6 - climb) + pos(4.6 - e) + pos(lo - 2.8),
     nang: pos(lo - 2.7) + pos(e - 4.4) + (stop ? 0 : pos(.35 - climb)) + pos(m - 3.8)
   };
@@ -77,7 +77,7 @@ export function advise(target, line, dur = 1, stop = false){
     if (e > 3.2 && move <= -1) fix.push('let it sink lower before you stop.');
     if (s > 5.2) fix.push('you started too high. Begin near your level voice, already relaxed.');
   } else if (target === 'sac') {
-    if (climb < 1) fix.push('it needs to rise more. Push up through the end, like a surprised “huh?”');
+    if (climb < 1 && !(stop && e > 5.2)) fix.push('it needs to rise more. Push up through the end, like a surprised “huh?”');
     else good.push('it rises');
     if (lo < 2.7 && climb >= 1) fix.push(dip > .6 ? 'you dipped low before climbing, which sounds like hỏi. Go straight up.' : 'you started too low. Begin near your level voice, then go up.');
     if (e < 4.5 && climb >= 1) fix.push('finish higher, clearly above your level voice.');
