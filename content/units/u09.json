@@ -51,8 +51,8 @@
    ["Cô","Thôi, hai trăm, cô bán cho con.","Alright, 200,000 and it's yours."],
    ["Con","Dạ, con lấy cái này. Có màu xanh dương không cô?","OK, I'll take it. Do you have it in blue?"]],
   "q":[["What was the final price?",["180,000","200,000","220,000"],1],["What does \"Vô coi đi con\" invite you to do?",["Come in and look","Pay now","Go away"],0]]},
- "reading":{"day":3,"title":"Shop signs","intro":"Signs you'll see around any market.","lines":[["Giảm giá 50%","50% off"],["Mua 1 tặng 1","buy one, get one free"],["Giá cố định","fixed price"],["Không trả giá","no bargaining"],["Mở cửa","open"],["Đóng cửa","closed"],["Hết hàng","sold out"]],
-  "q":[["Which sign tells you not to haggle?",["Giảm giá","Không trả giá","Hết hàng"],1]]},
+ "reading":{"day":3,"title":"Shop signs","intro":"Signs you'll see around any market.","lines":[["Giảm giá 50%","50% off"],["Mua 1 tặng 1","buy one, get one free"],["Giá cố định","fixed price"],["Miễn trả giá","no bargaining"],["Mở cửa","open"],["Đóng cửa","closed"],["Hết hàng","sold out"]],
+  "q":[["Which sign tells you not to haggle?",["Giảm giá","Miễn trả giá","Hết hàng"],1]]},
  "build":[["cái áo này bao nhiêu tiền","How much is this shirt?"],["em lấy cái màu đỏ","I'll take the red one"],["bớt chút được không cô","Can you lower it a bit? (to an older woman)"],["có cái lớn hơn không","Do you have a bigger one?"]],
  "gemini":[
   {"day":2,"min":8,"title":"Window shopping","role":"a chatty shoe seller of about 30","goal":"I only want to look. You show me shoes in different sizes and colors, and I say what I like, what is too big or small and what costs too much.","must":["Em coi thôi","màu","lớn","nhỏ","Mắc quá!"],"push":"Keep bringing out one more pair, so I have to turn you down politely again and again."},

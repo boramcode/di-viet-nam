@@ -38,12 +38,12 @@
  "dialogue":{"day":2,"title":"Free time","scene":"Waiting for the rain to stop with Vy.","you":"Mình","lines":[
    ["Vy","Trời mưa hoài! Lúc rảnh bạn thích làm gì?","It won't stop raining! What do you like doing in your free time?"],
    ["Mình","Mình thích nghe nhạc và bắn cung.","I like listening to music and archery."],
-   ["Vy","Bắn cung hả? Sao bạn thích?","Archery? Why do you like it?"],
-   ["Mình","Vì vui và không ồn. Còn bạn?","Because it's fun and it's quiet. And you?"],
+   ["Vy","Bắn cung hả? Sao bạn thích vậy?","Archery? Why do you like it?"],
+   ["Mình","Tại vì vui, mà yên tĩnh nữa. Còn bạn?","Because it's fun, and it's quiet too. And you?"],
    ["Vy","Mình thích nấu ăn, nhất là món miền Nam.","I like cooking, especially Southern dishes."],
    ["Mình","Mình không thích nấu ăn lắm, nhưng mình thích ăn!","I don't like cooking much, but I like eating!"]],
   "q":[["What does Vy like to cook?",["Northern food","Southern food","Dessert"],1],["What does hoài add to \"trời mưa hoài\"?",["on and on","a little","tomorrow"],0]]},
- "reading":{"day":3,"title":"A profile","intro":"Read it, then write your own version in the notes.","lines":[["Mình tên là Vy, hai mươi mốt tuổi.","I'm Vy, 21."],["Mình sống ở Sài Gòn với gia đình.","I live in Saigon with my family."],["Lúc rảnh mình thích coi phim và nấu ăn.","In my free time I like watching movies and cooking."],["Mình thích trời mưa vì mát.","I like rain because it's cool."],["Mình không thích thức dậy sớm.","I don't like waking up early."]],
+ "reading":{"day":3,"title":"A profile","intro":"Read it, then write your own version in the notes.","lines":[["Mình tên là Vy, hai mươi mốt tuổi.","I'm Vy, 21."],["Mình sống ở Sài Gòn với gia đình.","I live in Saigon with my family."],["Lúc rảnh mình thích coi phim và nấu ăn.","In my free time I like watching movies and cooking."],["Mình thích trời mưa vì mát.","I like rain because it's cool."],["Mình không thích dậy sớm.","I don't like waking up early."]],
   "q":[["Why does Vy like rain?",["It's cool","It's quiet","It's pretty"],0]]},
  "build":[["em thích nghe nhạc","I like listening to music"],["em thích Sài Gòn vì đồ ăn ngon","I like Saigon because the food is good"],["lúc rảnh anh thích làm gì","What do you like to do in your free time?"],["hôm nay trời nóng quá","It's so hot today"]],
  "gemini":[

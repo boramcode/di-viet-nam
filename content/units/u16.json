@@ -9,7 +9,7 @@
   ["quẹo trái","turn left","","rẽ trái"],
   ["quẹo phải","turn right","","rẽ phải"],
   ["đi thẳng","go straight"],
-  ["ngừng ở đây","stop here","","dừng ở đây"],
+  ["ngừng ở đây","stop here","You'll hear dừng ở đây in Saigon too.","dừng ở đây"],
   ["bên trái","on the left"],
   ["bên phải","on the right"],
   ["gần","near"],

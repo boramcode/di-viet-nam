@@ -35,6 +35,13 @@ Inside lesson text, `[[xin chào]]` makes tappable Vietnamese, `**word**` makes 
 
 `load` in `course.json` is `normal` or `light`. A light block shows only the essentials. Give a unit a `build` list and the activity “Build on earlier lessons” brings it back in later units by itself. You can also switch any unit to essentials from its own page.
 
+## How the wording was checked
+
+- Every word and phrase was looked up in Google and YouTube search suggestions for Vietnam, and in Wiktionary. Most course words appear in at least one of them.
+- Whole sentences rarely appear word for word, so those were checked in three-word pieces and read through for lines that are correct but sound like a textbook.
+- Phrases that are understood but formal (`xin chào`, `tạm biệt`, `rất vui được gặp anh`, `tôi`) stay in the course with a note on what people say instead.
+- No native speaker has reviewed the course yet.
+
 ## Recordings
 
 `audio/` holds a recording for almost every phrase, listed in `audio/manifest.json`:

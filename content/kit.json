@@ -1,10 +1,10 @@
 {"groups":[
- {"title":"Emergency","items":[["Cứu với!","Help!"],["Gọi cấp cứu giùm em!","Call an ambulance for me!"],["Gọi công an giùm em!","Call the police for me!"],["Em bị lạc.","I'm lost."],["Em bị mất điện thoại.","I lost my phone."],["Em cần bác sĩ.","I need a doctor."]]},
+ {"title":"Emergency","items":[["Cứu với!","Help!"],["Gọi cấp cứu giùm em!","Call an ambulance for me!"],["Gọi công an giùm em!","Call the police for me!"],["Em bị lạc.","I'm lost."],["Em bị mất điện thoại.","I lost my phone."],["Gọi bác sĩ giùm em!","Call a doctor for me!"]]},
  {"title":"Keep talking","items":[["Dạ, nói chậm lại giùm em.","Please speak slowly."],["Dạ, nói lại giùm em.","Please say that again."],["Cái này tiếng Việt gọi là gì?","What's this called in Vietnamese?"],["Em đang học tiếng Việt.","I'm learning Vietnamese."],["Em không hiểu.","I don't understand."]]},
  {"title":"Food","items":[["Cho em coi menu.","Can I see the menu?"],["Món nào ngon?","Which dish is good?"],["Món này cay không?","Is this spicy?"],["Em bị dị ứng đậu phộng.","I'm allergic to peanuts."],["Em ăn chay.","I'm vegetarian."],["Cho em một ly cà phê sữa đá.","One iced milk coffee, please."],["Anh ơi, tính tiền!","The bill, please!"]]},
  {"title":"Money","items":[["Cái này bao nhiêu tiền?","How much is this?"],["Mắc quá! Bớt chút được không?","Too expensive! Can you lower it?"],["Quẹt thẻ được không?","Can I pay by card?"],["Em lấy cái này.","I'll take this one."]]},
  {"title":"Getting around","items":[["Cho em tới địa chỉ này.","Please take me to this address."],["Nhà vệ sinh ở đâu?","Where is the bathroom?"],["Ngừng ở đây được rồi.","Here is fine."],["Quẹo trái. / Quẹo phải. / Đi thẳng.","Left. / Right. / Straight."],["Từ đây tới đó bao xa?","How far is it?"]]},
- {"title":"Hotel","items":[["Em có đặt phòng.","I have a booking."],["Mật khẩu wifi là gì?","What's the wifi password?"],["Máy lạnh bị hư.","The AC is broken."],["Em đổi phòng được không?","Can I change rooms?"]]},
+ {"title":"Hotel","items":[["Em có đặt phòng.","I have a booking."],["Cho em xin mật khẩu wifi.","Could I have the wifi password?"],["Máy lạnh bị hư.","The AC is broken."],["Em đổi phòng được không?","Can I change rooms?"]]},
  {"title":"Friends","items":[["Đi ăn không?","Want to go eat?"],["Lần sau em mời nha!","Next time it's on me!"],["Em nói chưa giỏi đâu.","I don't speak that well yet."],["Một hai ba, dô!","Cheers!"],["Hẹn gặp lại nha!","See you again!"]]}
 ],
 "facts":[

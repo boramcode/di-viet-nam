@@ -16,10 +16,10 @@
   ["gì","what","Goes at the end, where the answer would be."],
   ["anh tên gì?","what's your name? (to an older guy)"],
   ["em tên là {name}","my name is {name}","You can drop là: em tên {name}."],
-  ["khỏe không?","how are you?","Literally: healthy or not?"],
+  ["khỏe không?","how are you?","Literally: healthy or not? For people you've already met. With a stranger, a greeting and your name are enough."],
   ["khỏe","well, healthy"],
   ["còn anh?","and you? (to an older guy)"],
-  ["rất vui được gặp anh","nice to meet you (to an older guy)"]
+  ["rất vui được gặp anh","nice to meet you (to an older guy)","Polite and always understood, but a little formal. Among friends, many people skip it."]
  ],
  "lessons":[
   {"day":1,"min":6,"title":"Twelve vowel letters","body":[
@@ -46,14 +46,15 @@
   {"day":4,"yt":"mLAc37aFuNM","title":"Vietnamese alphabet (Southern)","ch":"Learn Vietnamese With SVFF","sec":395,"do":"Say each letter before the teacher does."}
  ],
  "drill":{"day":3,"kind":"pairs","min":4,"title":"Vowel ears","items":[["cô","cơ"],["tu","tư"],["mơ","mưa"],["to","tô"],["bê","be"],["cân","căn"],["thu","thư"],["thơ","thô"],["lê","le"],["đu","đô"]]},
- "dialogue":{"day":2,"voice":"m","title":"Meeting Minh","scene":"A friend introduces you to Minh, who is about 25.","you":"Em","lines":[
+ "dialogue":{"day":2,"voice":"m","title":"Meeting Minh","scene":"A friend introduces you to Minh, who is about 25. The next day you run into him again.","you":"Em","lines":[
    ["Minh","Chào em! Em tên gì?","Hi! What's your name?"],
    ["Em","Dạ, em chào anh. Em tên là {name}.","Hello. My name is {name}."],
    ["Em","Còn anh, anh tên gì?","And you, what's your name?"],
-   ["Minh","Anh tên Minh. Em khỏe không?","I'm Minh. How are you?"],
+   ["Minh","Anh tên Minh. Rất vui được gặp em.","I'm Minh. Nice to meet you."],
+   ["Em","Dạ, em cũng rất vui được gặp anh.","Nice to meet you too."],
+   ["Minh","Chào em! Em khỏe không?","(The next day) Hi! How are you?"],
    ["Em","Dạ, em khỏe. Còn anh?","I'm well. And you?"],
-   ["Minh","Anh cũng khỏe. Rất vui được gặp em.","I'm well too. Nice to meet you."],
-   ["Em","Dạ, em cũng rất vui được gặp anh.","Nice to meet you too."]],
+   ["Minh","Anh cũng khỏe!","I'm well too!"]],
   "q":[["Why does Minh say anh for himself?",["He is formal","He is older than you","It is his name"],1],["What does cũng mean here?",["very","too / also","not"],1]]},
  "reading":{"day":4,"title":"Read names out loud","intro":"Real first names. Read each one with its tone, then tap to check.","lines":[["Lan","orchid"],["Minh","bright"],["Hà","river"],["Tú","star, elegant"],["Thảo","kind, devoted"],["Dũng","brave. In the South D sounds like y"],["Ngọc","gem"],["Phượng","phoenix"]],
   "q":[["Which name has the low, heavy nặng tone?",["Hà","Tú","Ngọc"],2]]},

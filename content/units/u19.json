@@ -9,12 +9,12 @@
   ["sốt","fever"],
   ["mệt","tired, unwell"],
   ["thuốc","medicine","hút thuốc = to smoke, though."],
-  ["nhà thuốc","pharmacy","","hiệu thuốc"],
+  ["nhà thuốc","pharmacy","In the South, people also say tiệm thuốc tây.","hiệu thuốc"],
   ["bác sĩ","doctor"],
   ["bệnh viện","hospital"],
   ["cấp cứu","emergency (medical)"],
   ["cứu với!","help! (danger)","Shout this one. For small favors, use giúp em với."],
-  ["em bị lạc","I'm lost"],
+  ["em bị lạc","I'm lost","The full version is em bị lạc đường."],
   ["em bị mất điện thoại","I lost my phone / my phone was stolen"],
   ["gọi công an giùm em","please call the police for me"]
  ],
@@ -23,7 +23,7 @@
    ["p","For small problems, a [[nhà thuốc]] is usually the first stop. Say what hurts and since when, and mention your allergies."],
    ["ex","Em bị đau bụng từ hôm qua.","I've had a stomach ache since yesterday."],
    ["ex","Em bị sốt và nhức đầu.","I have a fever and a headache."],
-   ["ex","Uống mấy lần một ngày?","How many times a day do I take it?","Medicine is uống, drunk, even if it's a pill."],
+   ["ex","Một ngày uống mấy lần?","How many times a day do I take it?","Medicine is uống, drunk, even if it's a pill."],
    ["ex","Em bị dị ứng penicillin.","I'm allergic to penicillin."],
    ["tip","Emergency numbers in Vietnam: **113** police, **114** fire, **115** ambulance. Vietnam plans to merge all three into 113 during 2027, so check before you fly and save your hotel's number too."],
    ["check","How do you \"take\" medicine in Vietnamese?",["ăn thuốc","uống thuốc","lấy thuốc"],1,"You drink it, pill or not."],
@@ -47,7 +47,7 @@
   "q":[["When should the medicine be taken?",["Before eating","After eating","Before bed"],1],["How often?",["Once a day","Twice a day","Every two days"],1]]},
  "reading":{"day":3,"title":"On the medicine box","intro":"Small print matters here.","lines":[["Ngày uống 2 lần, mỗi lần 1 viên","Take 1 pill, 2 times a day"],["Uống sau khi ăn","Take after eating"],["Không dùng cho trẻ em","Not for children"],["Hạn sử dụng: 12/2027","Expiry date: 12/2027"]],
   "q":[["How many pills per day in total?",["1","2","3"],1]]},
- "build":[["em bị đau bụng từ hôm qua","I've had a stomach ache since yesterday"],["nhà thuốc gần nhất ở đâu","Where is the nearest pharmacy?"],["em bị mất điện thoại","I lost my phone"],["gọi cấp cứu giùm em","Please call an ambulance for me"]],
+ "build":[["em bị đau bụng từ hôm qua","I've had a stomach ache since yesterday"],["gần đây có nhà thuốc nào không","Is there a pharmacy near here?"],["em bị mất điện thoại","I lost my phone"],["gọi cấp cứu giùm em","Please call an ambulance for me"]],
  "gemini":[
   {"day":2,"min":8,"title":"At the pharmacy","role":"a kind pharmacist of about 45","goal":"I have a headache and a fever. You ask when it started and what I ate, then explain how often to take the medicine. I repeat the instructions back.","must":["nhức đầu","sốt","thuốc","mệt"],"push":"Give the instructions at normal speed once, then slower only if I ask."},
   {"day":3,"min":10,"title":"Bad day in Saigon","role":"three people in turn: a pharmacist, a police officer, then a kind stranger","goal":"I explain a stomach ache and get medicine, report a lost phone, then ask the stranger for help finding my hotel.","must":["Em bị đau…","Em bị mất điện thoại","Em bị lạc","giúp em với"],"push":"Ask one unexpected follow-up in each scene: when, where or what color."}]

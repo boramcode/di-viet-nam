@@ -19,7 +19,7 @@
  "lessons":[
   {"day":1,"min":5,"title":"The skeleton of any story","body":[
    ["p","Five connectors carry a whole story: [[đầu tiên]], [[sau đó]], [[nhưng]], [[nên]], [[cuối cùng]]."],
-   ["ex","Đầu tiên em đi chợ.","First I went to the market."],["ex","Sau đó em bị lạc.","Then I got lost."],["ex","Em không có bản đồ nên em hỏi một cô.","I had no map, so I asked a woman."],["ex","Cuối cùng cô mời em ăn phở!","In the end she treated me to phở!"],
+   ["ex","Đầu tiên em đi chợ.","First I went to the market."],["ex","Sau đó em bị lạc.","Then I got lost."],["ex","Em không có bản đồ nên em hỏi một cô.","I had no map, so I asked a woman."],["ex","Cuối cùng cô đó mời em ăn phở!","In the end she treated me to phở!","cô đó, that woman, is how you say she here. In fast Southern speech it shrinks to cổ."],
    ["tip","Prepare one true two-minute story before you fly. You'll tell it at least ten times, and it'll get better every time."],
    ["check","\"It rained, so I went home\" is…",["Trời mưa nên em về nhà","Trời mưa nhưng em về nhà","Nếu trời mưa em về nhà"],0,"nên gives the result."]
   ]},
@@ -39,13 +39,13 @@
    ["Em","Dạ, vui lắm! Đầu tiên em đi uống cà phê.","So fun! First I went for coffee."],
    ["Em","Sau đó em đi bộ tới chợ, nhưng em bị lạc.","Then I walked to the market, but I got lost."],
    ["Tuấn","Trời ơi! Rồi sao?","Oh no! Then what?"],
-   ["Em","Em hỏi một cô bán bánh mì. Cô dễ thương lắm.","I asked a woman selling bánh mì. She was so sweet."],
+   ["Em","Em hỏi một cô bán bánh mì. Cô đó dễ thương lắm.","I asked a woman selling bánh mì. She was so sweet."],
    ["Em","Cuối cùng em mua hai ổ bánh mì!","In the end I bought two bánh mì!"],
    ["Tuấn","Nếu bị lạc nữa thì gọi anh nha!","If you get lost again, call me!"]],
   "q":[["Who helped?",["Tuấn","A bánh mì seller","A driver"],1],["What does \"Rồi sao?\" push you to do?",["Continue the story","Stop","Repeat it"],0]]},
- "reading":{"day":3,"title":"A postcard","intro":"Your longest text so far. Notice how much you no longer need to look up.","lines":[["Con chào cô! Con đang ở Sài Gòn!","Hello, I'm in Saigon!"],["Đây là lần đầu tiên con đi Việt Nam.","This is my first time in Vietnam."],["Hôm qua con ăn cơm tấm và uống ba ly cà phê sữa đá.","Yesterday I ate broken rice and drank three iced milk coffees."],["Trời nóng lắm, nhưng con thích.","It's very hot, but I like it."],["Con nói tiếng Việt chưa giỏi, nên con hỏi nhiều.","My Vietnamese isn't good yet, so I ask a lot."],["Người Sài Gòn rất dễ thương.","People in Saigon are very sweet."],["Con nhớ nhà, nhưng con chưa muốn về!","I miss home, but I don't want to go back yet!"]],
+ "reading":{"day":3,"title":"A postcard","intro":"Your longest text so far. Notice how much you no longer need to look up.","lines":[["Con chào cô! Con đang ở Sài Gòn!","Hello, I'm in Saigon!"],["Đây là lần đầu tiên con tới Việt Nam.","This is my first time in Vietnam."],["Hôm qua con ăn cơm tấm và uống ba ly cà phê sữa đá.","Yesterday I ate broken rice and drank three iced milk coffees."],["Trời nóng lắm, nhưng con thích.","It's very hot, but I like it."],["Con nói tiếng Việt chưa giỏi, nên con hỏi nhiều.","My Vietnamese isn't good yet, so I ask a lot."],["Người Sài Gòn rất dễ thương.","People in Saigon are very sweet."],["Con nhớ nhà, nhưng con chưa muốn về!","I miss home, but I don't want to go back yet!"]],
   "q":[["Does the writer want to go home?",["Yes, right away","Not yet","The text doesn't say"],1]]},
- "build":[["đầu tiên em đi uống cà phê","First I went for coffee"],["trời mưa nên em về nhà","It rained, so I went home"],["đây là lần đầu tiên em đi Việt Nam","This is my first time in Vietnam"],["nếu bị lạc thì gọi anh","If you get lost, call me"]],
+ "build":[["đầu tiên em đi uống cà phê","First I went for coffee"],["trời mưa nên em về nhà","It rained, so I went home"],["đây là lần đầu tiên em tới Việt Nam","This is my first time in Vietnam"],["nếu bị lạc thì gọi anh","If you get lost, call me"]],
  "north":{"day":3,"min":3,"title":"Same meaning, Hanoi accent"},
  "gemini":[{"day":3,"min":12,"title":"One story, three times","role":"Tuấn, a friend who loves details","goal":"I tell a true short story from this quarter in Vietnamese in two minutes, then ninety seconds, then one minute. After that you tell me a short simple story and I retell it.","must":["Đầu tiên","Sau đó","nhưng","nên","Cuối cùng"],"push":"Tell your story in a Northern style for one round, using cốc, đắt and nhé, and see if I follow."}]
 }

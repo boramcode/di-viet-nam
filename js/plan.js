@@ -134,7 +134,7 @@ WORDS I KNOW: ${known.join(', ')}
 
 WHEN I SAY "kết thúc", stop the role-play and tell me in English:
 1. Two things I did well.
-2. Up to three corrections, each on its own line, exactly like this: Vietnamese sentence = English meaning
+2. Up to three corrections, each on its own line, exactly like this: Vietnamese sentence = English meaning. Include anything I said that was correct but that people in Saigon would say another way.
 3. One phrase to learn for next time, in the same format.
 
 Start now, in role, with your first line.`;

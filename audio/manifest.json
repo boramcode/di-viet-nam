@@ -14,6 +14,9 @@
 "anh có zalo không": [
 "f-e54e3d1c8a.m4a"
 ],
+"anh cũng khỏe": [
+"m-5d593e527c.m4a"
+],
 "anh cũng khỏe rất vui được gặp em": [
 "m-39a1e96f7e.m4a"
 ],
@@ -41,6 +44,9 @@
 ],
 "anh tên minh em khỏe không": [
 "m-87af748612.m4a"
+],
+"anh tên minh rất vui được gặp em": [
+"m-fa01c28c6b.m4a"
 ],
 "anh ăn gì": [
 "f-5d74989ff1.m4a"
@@ -407,6 +413,9 @@
 "bắn cung hả sao bạn thích": [
 "f-5afc75b615.m4a"
 ],
+"bắn cung hả sao bạn thích vậy": [
+"f-a7a5cd518e.m4a"
+],
 "bằng": [
 "f-14662f57ab.m4a"
 ],
@@ -607,6 +616,15 @@
 "cho em xin khăn giấy": [
 "f-03160374a8.m4a"
 ],
+"cho em xin mật khẩu wifi": [
+"f-bf692d54b8.m4a"
+],
+"cho mình xin số điện thoại": [
+"f-62f85949b3.m4a"
+],
+"cho mình xin số điện thoại nha": [
+"m-2f6114865a.m4a"
+],
 "chua": [
 "f-4cf3353d36.m4a"
 ],
@@ -619,6 +637,9 @@
 ],
 "chào em": [
 "f-1243402574.m4a"
+],
+"chào em em khỏe không": [
+"m-4af66ca195.m4a"
 ],
 "chào em em tên gì": [
 "m-73e072ffba.m4a"
@@ -780,6 +801,9 @@
 "chưa": [
 "f-6695407f43.m4a"
 ],
+"chưa biết sao anh hỏi vậy": [
+"f-121d4153f9.m4a"
+],
 "chưa biết tại sao anh hỏi": [
 "f-764b7be341.m4a"
 ],
@@ -917,6 +941,9 @@
 ],
 "cuối cùng cô mời em ăn phở": [
 "f-6d110b850e.m4a"
+],
+"cuối cùng cô đó mời em ăn phở": [
+"f-d21dfb6f49.m4a"
 ],
 "cuối cùng em mua hai ổ bánh mì": [
 "f-099667c3eb.m4a"
@@ -1176,6 +1203,9 @@
 "dạ em khỏe còn anh": [
 "f-ff5fae4c3b.m4a"
 ],
+"dạ em là người mỹ em sống ở california": [
+"m-d760cb7837.m4a"
+],
 "dạ em là sinh viên em học kỹ thuật": [
 "m-3cd0fdc562.m4a"
 ],
@@ -1222,6 +1252,9 @@
 "dạ lần sau em mời nha anh có zalo không": [
 "f-b9add296b7.m4a"
 ],
+"dạ một chút cảm ơn chị": [
+"m-d60b4a6c5c.m4a"
+],
 "dạ ngừng ở đây được rồi cảm ơn anh": [
 "f-660343a33c.m4a"
 ],
@@ -1255,6 +1288,9 @@
 "dạ vui lắm đầu tiên em đi uống cà phê": [
 "f-ff01b75a4a.m4a"
 ],
+"dạ xin chào mình có đặt phòng trước chưa ạ": [
+"f-50aec86c96.m4a"
+],
 "dạ xin chào mình đặt phòng chưa ạ": [
 "f-2ead95614c.m4a"
 ],
@@ -1266,6 +1302,9 @@
 ],
 "dạ ít đường thôi anh có trà đá không": [
 "f-950d71ecec.m4a"
+],
+"dạ đây cho em xin mật khẩu wifi nha chị": [
+"m-e9778dd443.m4a"
 ],
 "dạ đây mật khẩu wifi là gì chị": [
 "m-db37ae2874.m4a"
@@ -1298,6 +1337,9 @@
 "em bao nhiêu tuổi": [
 "f-68906897ec.m4a",
 "m-d3a323cfbe.m4a"
+],
+"em biết nói tiếng việt không": [
+"f-ccd0b935a0.m4a"
 ],
 "em bị dị ứng penicillin": [
 "f-e4a54a7f8b.m4a"
@@ -1372,8 +1414,14 @@
 "em học tiếng việt": [
 "f-6efd9297b8.m4a"
 ],
+"em học đại học ở california": [
+"f-0d66f095e4.m4a"
+],
 "em hỏi một cô bán bánh mì cô dễ thương lắm": [
 "f-5ae9f76d4e.m4a"
+],
+"em hỏi một cô bán bánh mì cô đó dễ thương lắm": [
+"f-1dfe3638cd.m4a"
 ],
 "em không biết": [
 "f-f4f9b8290c.m4a",
@@ -1397,6 +1445,9 @@
 ],
 "em khỏe còn anh": [
 "f-6ba8231051.m4a"
+],
+"em là người mỹ": [
+"f-b48cc005dd.m4a"
 ],
 "em là người mỹ hả": [
 "f-c86c6b0ca2.m4a"
@@ -1612,11 +1663,17 @@
 "gần": [
 "f-4fd6a15e86.m4a"
 ],
+"gần đây có nhà thuốc nào không": [
+"f-d6bafb8c03.m4a"
+],
 "gần đây có quán nào ngon không": [
 "f-ede6397d70.m4a"
 ],
 "gặp": [
 "f-a398b60f17.m4a"
+],
+"gọi bác sĩ giùm em": [
+"f-091de12185.m4a"
 ],
 "gọi công an giùm em": [
 "f-2de84a9672.m4a",
@@ -1866,6 +1923,9 @@
 "khác sao": [
 "f-8acbb76a33.m4a"
 ],
+"khác sao vậy": [
+"f-221156480e.m4a"
+],
 "khách sạn": [
 "m-6c313a2451.m4a",
 "f-9073ea3e17.m4a"
@@ -2007,6 +2067,9 @@
 "minh hai mươi lăm tuổi": [
 "f-d07acb287e.m4a"
 ],
+"miễn trả giá": [
+"f-bf2061c61e.m4a"
+],
 "mua": [
 "f-885dab8d0a.m4a"
 ],
@@ -2066,6 +2129,9 @@
 "mình hai mươi tuổi còn bạn": [
 "m-e33890b901.m4a"
 ],
+"mình không thích dậy sớm": [
+"f-68c42c607e.m4a"
+],
 "mình không thích nấu ăn lắm nhưng mình thích ăn": [
 "m-a640a69f73.m4a"
 ],
@@ -2098,6 +2164,9 @@
 ],
 "mình đi với một người bạn sao bạn hỏi": [
 "m-beec5604ee.m4a"
+],
+"mình đi với một người bạn sao bạn hỏi vậy": [
+"m-4403805d9e.m4a"
 ],
 "món": [
 "f-dd6edf92bar.m4a"
@@ -2241,6 +2310,9 @@
 ],
 "một ly nước": [
 "f-f126a05247.m4a"
+],
+"một ngày uống mấy lần": [
+"f-0edcde75a3.m4a"
 ],
 "một triệu": [
 "f-0683e57e7b.m4a"
@@ -2835,6 +2907,9 @@
 "phòng": [
 "f-a9cd4c3f00r.m4a"
 ],
+"phòng này lớn bằng phòng kia": [
+"f-3faf9f81da.m4a"
+],
 "phượng": [
 "f-949745fc9f.m4a"
 ],
@@ -3139,6 +3214,9 @@
 "tháng ba bạn có muốn đi không": [
 "m-95f7faa5e0.m4a"
 ],
+"tháng ba em sẽ đi việt nam": [
+"f-a64a2c9b5c.m4a"
+],
 "thích": [
 "f-30e2370b75.m4a"
 ],
@@ -3437,6 +3515,9 @@
 "tại vì mình muốn ăn bánh mì ở sài gòn": [
 "f-7f69f3d062.m4a"
 ],
+"tại vì vui mà yên tĩnh nữa còn bạn": [
+"m-fd04f36a30.m4a"
+],
 "tạm biệt": [
 "f-570e2369b2.m4a",
 "m-109afcedfa.m4a"
@@ -3680,8 +3761,14 @@
 "đây": [
 "f-f8a992047b.m4a"
 ],
+"đây là lần đầu tiên con tới việt nam": [
+"f-667c691d07.m4a"
+],
 "đây là lần đầu tiên con đi việt nam": [
 "f-b2306c5883.m4a"
+],
+"đây là lần đầu tiên em tới việt nam": [
+"f-3096a09510.m4a"
 ],
 "đây là lần đầu tiên em đi việt nam": [
 "f-18de8842dc.m4a"

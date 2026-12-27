@@ -6,7 +6,7 @@
   ["Mỹ","the United States","Mỹ also means beautiful in older words."],
   ["người","person","người Mỹ = an American."],
   ["đến từ","to come from"],
-  ["em đến từ Mỹ","I'm from the US"],
+  ["em đến từ Mỹ","I'm from the US","Clear and polite. For something more everyday, say em là người Mỹ (I'm American)."],
   ["anh là người nước nào?","what country are you from?","nước = country here. It also means water."],
   ["sinh viên","university student"],
   ["học","to study, to learn"],
@@ -27,7 +27,7 @@
   ]},
   {"day":2,"min":4,"title":"là or ở?","body":[
    ["p","English \"to be\" splits into pieces. Use [[là]] between two nouns. Use [[ở]] for a place. Use **nothing** before an adjective."],
-   ["ex","Em là sinh viên.","I am a student."],["ex","Em ở California.","I am in California."],["ex","Em khỏe.","I am well.","No là. Em là khỏe is the classic beginner mistake."],
+   ["ex","Em là sinh viên.","I am a student."],["ex","Em ở California.","I live in California. / I'm in California."],["ex","Em khỏe.","I am well.","No là. Em là khỏe is the classic beginner mistake."],
    ["check","\"I'm tired\" uses the adjective mệt. Which is right?",["Em là mệt","Em mệt","Em ở mệt"],1,"Adjectives act like verbs, so they need no \"am\"."]
   ]}
  ],
@@ -41,15 +41,15 @@
    ["Thảo","Chúc mừng năm mới! Em tên gì?","Happy New Year! What's your name?"],
    ["Em","Dạ, chúc mừng năm mới! Em tên là {name}.","Happy New Year! My name is {name}."],
    ["Thảo","Em là người nước nào?","What country are you from?"],
-   ["Em","Dạ, em đến từ Mỹ. Em sống ở California.","I'm from the US. I live in California."],
+   ["Em","Dạ, em là người Mỹ. Em sống ở California.","I'm American. I live in California."],
    ["Thảo","Em làm nghề gì?","What do you do?"],
    ["Em","Dạ, em là sinh viên. Em học kỹ thuật.","I'm a student. I study engineering."],
    ["Thảo","Giỏi quá! Chị là giáo viên.","Impressive! I'm a teacher."]],
   "q":[["What is Thảo's job?",["Engineer","Student","Teacher"],2],["Which word shows she is older than you?",["chị","giỏi","quá"],0]]},
- "reading":{"day":3,"title":"A name tag","intro":"Read it aloud first. Then tap a line to hear it.","lines":[["Xin chào!","Hello!"],["Em tên là {name}.","My name is {name}."],["Em đến từ Mỹ.","I'm from the US."],["Em là sinh viên đại học.","I'm a university student."],["Em học tiếng Việt.","I'm learning Vietnamese."]],
+ "reading":{"day":3,"title":"A name tag","intro":"Read it aloud first. Then tap a line to hear it.","lines":[["Xin chào!","Hello!"],["Em tên là {name}.","My name is {name}."],["Em đến từ Mỹ.","I'm from the US."],["Em học đại học ở California.","I go to university in California."],["Em học tiếng Việt.","I'm learning Vietnamese."]],
   "q":[["What is this person learning?",["Engineering","Vietnamese","English"],1]]},
  "build":[["em là sinh viên","I am a student"],["em sống ở California","I live in California"],["em đến từ Mỹ","I'm from the US"],["anh là người nước nào","What country are you from?"],["em học kỹ thuật","I study engineering"]],
  "gemini":[
-  {"day":2,"min":7,"title":"Guess who I am","role":"Vy, a student my age, at the first day of a language exchange","goal":"You and I each play three invented people. We take turns asking where the other person is from, where they live and what they do.","must":["Em đến từ Mỹ","học","làm","sống ở"],"push":"Change your job and hometown each round, so I have to listen instead of guessing."},
+  {"day":2,"min":7,"title":"Guess who I am","role":"Vy, a student my age, at the first day of a language exchange","goal":"You and I each play three invented people. We take turns asking where the other person is from, where they live and what they do.","must":["Em là người Mỹ","học","làm","sống ở"],"push":"Change your job and hometown each round, so I have to listen instead of guessing."},
   {"day":3,"min":10,"title":"The five-question chat","role":"chị Thảo, a 28-year-old teacher sitting next to me at a party","goal":"You ask my name, where I'm from, where I live, what I do and what I study. I answer, then ask you the same things.","must":["Em đến từ Mỹ","Em sống ở…","Em là sinh viên","Chị làm nghề gì?"],"push":"Check that I say đ as d, and d as y. If I mix them up, have me repeat the word."}]
 }

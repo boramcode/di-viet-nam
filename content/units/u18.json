@@ -18,7 +18,7 @@
    ["ex","Phở này ngon hơn phở kia.","This phở is better than that one."],
    ["ex","Sài Gòn nóng hơn California.","Saigon is hotter than California."],
    ["ex","Món này ngon nhất!","This dish is the best!"],
-   ["ex","Cái này rẻ bằng cái đó.","This is as cheap as that one."],
+   ["ex","Phòng này lớn bằng phòng kia.","This room is as big as that one."],
    ["check","\"Bigger\" is…",["hơn lớn","lớn hơn","lớn nhất"],1,"hơn follows the adjective."]
   ]}
  ],
@@ -28,7 +28,7 @@
  ],
  "dialogue":{"day":2,"voice":"m","title":"North or South?","scene":"Khoa from Saigon and you compare cities.","you":"Mình","lines":[
    ["Khoa","Hà Nội với Sài Gòn khác nhau lắm.","Hanoi and Saigon are very different."],
-   ["Mình","Khác sao?","Different how?"],
+   ["Mình","Khác sao vậy?","Different how?"],
    ["Khoa","Sài Gòn nóng hơn, đồ ăn ngọt hơn.","Saigon is hotter, and the food is sweeter."],
    ["Mình","Còn đồ ăn ở đâu ngon nhất?","And where is the food best?"],
    ["Khoa","Ở nhà má mình!","At my mom's house!"]],

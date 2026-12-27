@@ -2,7 +2,7 @@
  "id":"u08","title":"Money and big numbers",
  "can":["Understand a price the first time","Pay by cash or card","Say any number up to a million"],
  "cards":[
-  ["bao nhiêu tiền?","how much is it?"],
+  ["bao nhiêu tiền?","how much is it?","Add vậy to sound friendlier: bao nhiêu vậy anh?"],
   ["tiền","money"],
   ["trăm","hundred"],
   ["ngàn","thousand","","nghìn"],

@@ -10,14 +10,14 @@
   ["bao nhiêu","how many / how much"],
   ["tuổi","years old"],
   ["em bao nhiêu tuổi?","how old are you? (to someone younger)"],
-  ["số điện thoại","phone number"]
+  ["số điện thoại","phone number","To ask for it: cho mình xin số điện thoại. Many people swap Zalo, the local chat app, instead."]
  ],
  "lessons":[
   {"day":1,"min":5,"title":"How Southerners finish a word","body":[
    ["p","Final consonants are never released. For [[một]], your tongue stops the air and nothing pops out. No \"mot-uh\"."],
    ["p","Southern speech also shifts some endings. You don't have to produce all of these yet, but you need to **recognize** them."],
    ["table",["Spelled","Sounds like","Example"],[["-n after most vowels, including iê, uô, ươ","-ng","[[ăn]] → ăng · [[tiền]] → tiềng"],["-t after the same vowels","-k","[[một]] → mộk · [[biết]] → biếk"],["-nh","-n","[[anh]] → an"],["-ch","-t","[[sách]] → sát"],["-n and -t after plain i or ê (not iê)","stay n and t","[[chín]]"]]],
-   ["tip","The built-in computer voice on this site has a Northern accent, so it won't make these shifts. The videos will. Trust the videos."],
+   ["tip","The recordings here are a computer-made Southern voice, so they may not make every shift. The people in the videos do. If the two differ, trust the videos."],
    ["check","A Saigon friend says something like \"ăng\". They probably mean…",["ăn (eat)","anh (older brother)","ông (grandfather)"],0,"Final -n sounds like -ng after a, ă and â."]
   ]},
   {"day":2,"min":5,"title":"Numbers are Lego","body":[
@@ -38,7 +38,7 @@
    ["Vy","Bạn bao nhiêu tuổi?","How old are you?"],
    ["Mình","Mình hai mươi tuổi. Còn bạn?","I'm twenty. And you?"],
    ["Vy","Mình hai mươi mốt tuổi.","I'm twenty-one."],
-   ["Mình","Số điện thoại của bạn là gì?","What's your phone number?"],
+   ["Mình","Cho mình xin số điện thoại nha.","Can I get your phone number?"],
    ["Vy","Không chín không, một hai ba, bốn năm sáu bảy.","090 123 4567."],
    ["Mình","Bạn nói chậm lại giùm mình.","Please say it slowly for me."],
    ["Vy","Không, chín, không… một, hai, ba… bốn, năm, sáu, bảy.","0, 9, 0… 1, 2, 3… 4, 5, 6, 7."],
@@ -46,8 +46,8 @@
   "q":[["How old is Vy?",["20","21","25"],1],["What does không mean in a phone number?",["no","zero","one"],1]]},
  "reading":{"day":4,"title":"Contact cards","intro":"Read the numbers out loud in Vietnamese.","lines":[["Minh, hai mươi lăm tuổi","Minh, 25"],["Cô Hoa, năm mươi hai tuổi","Ms. Hoa, 52"],["Vy, hai mươi mốt tuổi","Vy, 21"],["Chú Tám, sáu mươi tuổi","Uncle Tám, 60. Southerners often use birth-order numbers as names"]],
   "q":[["Who is the oldest?",["Cô Hoa","Minh","Chú Tám"],2]]},
- "build":[["em hai mươi tuổi","I am twenty years old"],["bạn bao nhiêu tuổi","How old are you?"],["số điện thoại của bạn là gì","What's your phone number?"]],
+ "build":[["em hai mươi tuổi","I am twenty years old"],["bạn bao nhiêu tuổi","How old are you?"],["cho mình xin số điện thoại","Can I get your phone number?"]],
  "gemini":[
   {"day":3,"min":8,"title":"Number ping-pong","role":"a quick, playful number coach","goal":"First you say a number in Vietnamese and I say it back in English. Then you say one in English and I say it in Vietnamese. Start under 10 and climb to 99.","must":["mười lăm","hai mươi mốt","ba mươi lăm"],"push":"Pick numbers with 1 and 5 at the end, because those change form."},
-  {"day":4,"min":10,"title":"Swap numbers with Vy","role":"Vy, a student my age I'm meeting for the second time","goal":"I say hello, ask your age, tell you mine, ask for your phone number and read it back to you to confirm.","must":["Bạn bao nhiêu tuổi?","Số điện thoại của bạn là gì?"],"push":"Say the phone number at a natural speed first. Slow down only if I ask in Vietnamese."}]
+  {"day":4,"min":10,"title":"Swap numbers with Vy","role":"Vy, a student my age I'm meeting for the second time","goal":"I say hello, ask your age, tell you mine, ask for your phone number and read it back to you to confirm.","must":["Bạn bao nhiêu tuổi?","Cho mình xin số điện thoại"],"push":"Say the phone number at a natural speed first. Slow down only if I ask in Vietnamese."}]
 }
