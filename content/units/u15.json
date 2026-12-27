@@ -20,13 +20,22 @@
   ["lúc rảnh","in one's free time"]
  ],
  "lessons":[
-  {"day":1,"min":5,"title":"Because, and so","body":[
+  {"day":1,"min":5,"title":"Because, and so","topic":"Sentences","g":"result + vì + reason","body":[
    ["p","One reason turns a quiz answer into a conversation. Use [[vì]] or the chattier [[tại vì]]."],
    ["ex","Em thích Sài Gòn vì đồ ăn ngon.","I like Saigon because the food is good."],
    ["ex","Tại sao em học tiếng Việt? – Tại vì em sắp đi Việt Nam.","Why are you learning Vietnamese? – Because I'm going to Vietnam soon."],
    ["p","Stack verbs directly. There's no \"to\" between them: [[thích nấu ăn]], [[muốn đi]], [[học nói]]."],
    ["check","\"I like listening to music\" is…",["Em thích nghe nhạc","Em thích là nghe nhạc","Em thích để nghe nhạc"],0,"Verb straight after verb."],
    ["check","\"Trời mưa\" means…",["The sky is nice","It's raining","It's hot"],1,"Weather sentences start with trời."]
+  ]},
+  {"day":2,"min":4,"title":"Me too, only, still","topic":"Sentences","g":"who + cũng / chỉ / còn + verb","body":[
+   ["p", "Three small words sit right before the verb. They keep a conversation going, because you can agree, stay modest or ask for more."],
+   ["table", ["Word", "Meaning", "Example"], [["cũng", "also, too", "[[Em cũng thích phở]] I like phở too"], ["chỉ … thôi", "only, just", "[[Em chỉ coi thôi]] I'm just looking"], ["còn", "still", "[[Em còn đói]] I'm still hungry"]]],
+   ["ex", "Mình cũng vậy.", "Me too.", "Works for almost anything someone says about themselves."],
+   ["ex", "Em chỉ biết nói một chút thôi.", "I only speak a little."],
+   ["tip", "Before a person, còn means \"and what about\": [[Còn bạn?]] Before a verb or adjective, it means still. Before a thing, it means there's some left: [[Còn phòng không?]], do you have any rooms left?"],
+   ["check", "Vy says \"Mình thích trời mưa.\" You do too. You say…", ["Mình thích cũng", "Mình cũng thích", "Cũng mình thích"], 1, "cũng goes before the verb, never at the end."],
+   ["check", "\"Em còn mệt\" means…", ["I'm still tired", "I'm only tired", "And you, are you tired?"], 0, "còn before a verb or adjective means still."]
   ]}
  ],
  "videos":[

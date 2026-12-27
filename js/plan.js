@@ -1,5 +1,5 @@
 // Loads the course and turns each unit's content into a list of short "bites".
-import {S, today, diff} from './store.js';
+import {S, today, diff, quiet, save} from './store.js';
 
 export const C = {course:null, units:[], byId:{}, cards:new Map(), kit:null, bites:new Map()};
 
@@ -30,7 +30,7 @@ function build(u, back, old){
   const size = 6, sets = []; for (let i=0;i<u.cards.length;i+=size) sets.push(u.cards.slice(i, i+size));
   if (sets.length > 1 && sets[sets.length-1].length < 3) { const x = sets.pop(); sets[sets.length-1].push(...x); }
   sets.forEach((s,i) => add('cards'+(i+1), 'cards', i+1, Math.max(3, Math.round(s.length*.7)), 1, 'study', sets.length > 1 ? `New words, set ${i+1} of ${sets.length}` : 'New words', s.map(c => c[0])));
-  (u.lessons||[]).forEach((x,i) => add('lesson'+(i+1), 'lesson', x.day, x.min, i ? 2 : 1, 'study', x.title, x));
+  (u.lessons||[]).forEach((x,i) => add('lesson'+(i+1), 'lesson', x.day, x.min, i && !x.core ? 2 : 1, 'study', x.title, x));
   (u.videos||[]).forEach((x,i) => add('video'+(i+1), 'video', x.day, Math.max(1, Math.ceil(x.sec/60)), x.core ? 2 : 3, 'input', x.title, x));
   if (u.dialogue) { add('dialogue', 'dialogue', u.dialogue.day, 4, 1, 'input', `Listen: ${u.dialogue.title}`, u.dialogue); add('shadow', 'shadow', u.dialogue.day+1, 5, 2, 'fluency', `Shadow: ${u.dialogue.title}`, u.dialogue); }
   if (u.drill) add('drill', 'drill', u.drill.day, u.drill.min, 2, 'study', u.drill.title, u.drill);
@@ -57,7 +57,31 @@ export const overdue = u => !S.cp[u.id]?.pass && u.to < today();
 // What has to be done in this unit right now.
 export const need = u => (isBusy(u) || overdue(u)) ? 1 : 2;
 export const required = u => u.bites.filter(b => b.p <= need(u));
-export const isDone = b => !!S.done[b.id];
+export const isDone = b => !!(b.hush ? S.hush : S.done)[b.id];
+export const link = b => `#${b.hush ? 'hush' : 'bite'}-${b.id}`;
+
+// ---- When you can't talk --------------------------------------------------
+// Speaking turns into a silent version of the same material. That never counts as the spoken one, which stays on the list until you do it.
+export const speaks = b => ['shadow','say','gemini','mission'].includes(b.type) && !b.data?.quiet;
+const twins = new Map();
+export function silent(b){
+  if (!speaks(b) || b.type === 'mission') return null;
+  if (!twins.has(b.id)) twins.set(b.id, {...b, hush:true, ...(b.type === 'say' ? {title:'Spot the tone marks'} : b.type === 'shadow' ? {title:`In your head: ${b.data.title}`, min:3} : {title:`Type it: ${b.data.title}`})});
+  return twins.get(b.id);
+}
+const fit = bs => { const open = bs.filter(b => !isDone(b)); return quiet() ? open.map(b => speaks(b) ? silent(b) : b).filter(b => b && !isDone(b)) : open; };
+export const todo = u => fit(required(u));
+// Passing a checkpoint moves you on, so the speaking it left behind goes on a list of its own. s: 1 waiting, 0 taken off by hand.
+export function keepSpeaking(u){
+  const left = required(u).filter(b => speaks(b) && !isDone(b)); left.forEach(b => { S.later[b.id] ||= {t:Date.now(), s:1}; }); if (left.length) save(); return left.filter(b => S.later[b.id].s).length;
+}
+export function dropSpeaking(id){ S.later[id] = {t:Date.now(), s:0}; save(); }
+// Speaking still owed: that list, plus whatever quiet mode is holding back from today.
+export function saved(){
+  const u = current(), {day} = todayList();
+  return [...C.bites.values()].filter(b => speaks(b) && !isDone(b) && (S.later[b.id]?.s || quiet() && b.unit === u.id && b.day <= day && b.p <= need(u)));
+}
+
 export const passed = u => !!S.cp[u.id]?.pass;
 export const unitPct = u => { if (passed(u)) return 1; const r = required(u); return r.filter(isDone).length / r.length; };
 export const coursePct = () => C.units.reduce((a,u) => a + unitPct(u), 0) / C.units.length;
@@ -77,15 +101,15 @@ export function sentences(u){
 
 export function todayList(){
   const u = current(), t = today(), day = t < u.from ? 1 : Math.min(u.days, diff(u.from, t) + 1);
-  const left = required(u).filter(b => !isDone(b));
+  const left = todo(u);
   const now = left.filter(b => b.day <= day);
   return {u, day, now: now.length ? now : [], later: left.filter(b => b.day > day), ahead: t < u.from};
 }
 // Everything not done yet, in a sensible order: this unit, its extras, then the units after it. There is always a next thing until the course ends.
 export function upcoming(n = 1){
-  const {u, now, later} = todayList(), out = [...now, ...later.filter(b => b.type !== 'check'), ...u.bites.filter(b => !isDone(b) && b.p > need(u)), ...later.filter(b => b.type === 'check')];
-  for (let i = u.n; i < C.units.length && out.length < n; i++) if (!passed(C.units[i])) out.push(...required(C.units[i]).filter(b => !isDone(b)));
-  if (out.length < n) out.push(...C.units.flatMap(x => x.bites.filter(b => !isDone(b) && !out.includes(b))));
+  const {u, now, later} = todayList(), out = [...now, ...later.filter(b => b.type !== 'check'), ...fit(u.bites.filter(b => b.p > need(u))), ...later.filter(b => b.type === 'check')];
+  for (let i = u.n; i < C.units.length && out.length < n; i++) if (!passed(C.units[i])) out.push(...todo(C.units[i]));
+  if (out.length < n) out.push(...fit(C.units.flatMap(x => x.bites)).filter(b => !out.includes(b)));
   return [...new Set(out)].slice(0, n);
 }
 // Best thing to do in the time available. 0 means no limit.
@@ -99,8 +123,8 @@ export function suggest(min, due){
   return due ? {kind:'review', n:Math.min(due, min*5)} : {kind:'scroll'};
 }
 
-// Text pasted into Gemini. Built from the unit plus everything learned so far.
-export function geminiPrompt(u, g, name){
+// Text pasted into Gemini. Built from the unit plus everything learned so far. `typed` is the version for when you can't talk.
+export function geminiPrompt(u, g, name, typed){
   const known = [], end = C.units.indexOf(u);
   for (let i=0;i<=end;i++) for (const c of C.units[i].cards) known.push(c[0].replace('{name}', name || '…'));
   // Older words to work in: the ones missed most, then a few from each earlier unit that is due to come back.
@@ -108,22 +132,22 @@ export function geminiPrompt(u, g, name){
   const weak = old.filter(w => S.cards[w]?.l).sort((a,b) => S.cards[b].l - S.cards[a].l).slice(0, 3), back = [...new Set([...weak, ...gaps(u.n).flatMap(x => any((C.units[end-x]?.cards || []).map(c => c[0]).filter(w => !w.includes('{'))).slice(0, 2))])].slice(0, 9);
   const who = name ? `My name is ${name}. ` : '';
   const lvl = u.n <= 5 ? 'an absolute beginner' : u.n <= 11 ? 'a beginner who can order food and ask simple questions' : u.n <= 17 ? 'an upper beginner who can talk about daily life' : 'a strong beginner getting ready to travel';
-  return `Let's do a spoken Vietnamese role-play. ${who}I am ${lvl}, learning SOUTHERN (Saigon) Vietnamese for a trip in March.
+  return `Let's do a Vietnamese role-play ${typed ? "by text chat. I can't talk out loud right now, so I'll type and you type back" : 'out loud'}. ${who}I am ${lvl}, learning SOUTHERN (Saigon) Vietnamese for a trip in March.
 
 YOUR ROLE: ${g.role}.
 THE SCENE: ${g.goal}
 
-HOW TO SPEAK
-- Use Southern words and, if you can, a Southern accent: ly, tô, muỗng, mắc, ngàn, heo, quẹo, má, nha, vậy, hả. Avoid cốc, bát, thìa, đắt, nghìn, lợn, rẽ, nhé.
-- One or two short sentences per turn, then stop and wait for me. Speak slowly and clearly.
+HOW TO ${typed ? 'WRITE' : 'SPEAK'}
+- Use Southern words${typed ? '' : ' and, if you can, a Southern accent'}: ly, tô, muỗng, mắc, ngàn, heo, quẹo, má, nha, vậy, hả. Avoid cốc, bát, thìa, đắt, nghìn, lợn, rẽ, nhé.
+- One or two short sentences per turn, then stop and wait for me.${typed ? '' : ' Speak slowly and clearly.'}
 - Stay in role and in Vietnamese. Use pronouns that fit our ages.
 - Mostly use words from my list. Add at most one new word every few turns, and make its meaning clear from context.
 
 HOW TO HELP
-- Give me time. If I'm stuck for about eight seconds, offer a short English hint, not the answer.
+${typed ? "- If I type a question mark on its own, I'm stuck. Give me a short English hint, not the answer." : "- Give me time. If I'm stuck for about eight seconds, offer a short English hint, not the answer."}
 - Correct only mistakes that would confuse a real person. Say the right version, have me repeat it once, then carry on.
-- If a word came out as a different word because of my tone, tell me which word you heard.
-- ${g.push}
+${typed ? '- If I leave out tone marks or get one wrong, write my sentence back once with the right marks, then carry on.' : '- If a word came out as a different word because of my tone, tell me which word you heard.'}
+- ${g.push}${typed ? ' Skip any part of this that needs you to hear me.' : ''}
 
 I SHOULD TRY TO USE: ${g.must.join(' | ')}
 ${back.length ? `
@@ -132,7 +156,7 @@ Steer the talk so I need at least three of these. Don't say them for me first.
 ` : ''}
 WORDS I KNOW: ${known.join(', ')}
 
-WHEN I SAY "kết thúc", stop the role-play and tell me in English:
+WHEN I ${typed ? 'TYPE' : 'SAY'} "kết thúc", stop the role-play and tell me in English:
 1. Two things I did well.
 2. Up to three corrections, each on its own line, exactly like this: Vietnamese sentence = English meaning. Include anything I said that was correct but that people in Saigon would say another way.
 3. One phrase to learn for next time, in the same format.

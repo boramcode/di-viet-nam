@@ -25,7 +25,7 @@
    ["check","How does a Saigon speaker start the word dạ?",["d","z","y"],2,"In the South d and gi both sound like y. In Hanoi they sound like z."],
    ["check","Which one has a puff of air?",["t","th","đ"],1,"Hold your palm in front of your mouth. You should feel th but not t."]
   ]},
-  {"day":2,"min":4,"title":"là or ở?","body":[
+  {"day":2,"min":4,"title":"là or ở?","topic":"Sentences","g":"noun + là + noun · ở + place","body":[
    ["p","English \"to be\" splits into pieces. Use [[là]] between two nouns. Use [[ở]] for a place. Use **nothing** before an adjective."],
    ["ex","Em là sinh viên.","I am a student."],["ex","Em ở California.","I live in California. / I'm in California."],["ex","Em khỏe.","I am well.","No là. Em là khỏe is the classic beginner mistake."],
    ["check","\"I'm tired\" uses the adjective mệt. Which is right?",["Em là mệt","Em mệt","Em ở mệt"],1,"Adjectives act like verbs, so they need no \"am\"."]

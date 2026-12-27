@@ -22,7 +22,7 @@
   ["mang đi","to go, takeaway","mang về works too."]
  ],
  "lessons":[
-  {"day":1,"min":5,"title":"The ordering formula","body":[
+  {"day":1,"min":5,"title":"The ordering formula","topic":"People and requests","g":"title + ơi, cho em + number + container + thing","body":[
    ["p","Almost every order in Vietnam fits one line: **title + ơi, cho + your word for \"I\" + number + container + thing**."],
    ["ex","Anh ơi, cho em một ly cà phê sữa đá.","Excuse me, one iced milk coffee please."],
    ["ex","Chị ơi, cho em hai ly trà đá.","Excuse me, two iced teas please."],
@@ -31,7 +31,7 @@
    ["tip","\"Em muốn một cà phê\" is understandable but sounds like a translation. Use cho em, and don't skip ly."],
    ["check","Which order sounds local?",["Tôi muốn một cà phê","Cho em một ly cà phê đá","Một cà phê cho tôi muốn"],1,"cho em + một ly + the drink."]
   ]},
-  {"day":3,"min":4,"title":"Why there's a word between the number and the thing","body":[
+  {"day":3,"min":4,"title":"Why there's a word between the number and the thing","topic":"Counting","g":"number + counter + thing","body":[
    ["p","English says \"two **glasses** of water\". Vietnamese does this with nearly everything. The middle word is called a classifier. For food and drink, it is usually just the container."],
    ["table",["Word","Counts","Example"],[["ly","glasses, cups","[[một ly nước]]"],["tô","big bowls (soup)","[[một tô phở]]"],["dĩa","plates","[[một dĩa cơm]]"],["ổ","loaves","[[một ổ bánh mì]]"],["chai","bottles","[[hai chai nước]]"]]],
    ["check","Fill the gap: Cho em hai ___ trà đá.",["ly","tô","ổ"],0,"Tea comes in a glass."]
@@ -59,5 +59,5 @@
  "gemini":[
   {"day":3,"min":8,"title":"Five fast orders","role":"a busy café server around 30","goal":"I order five different drinks, one after another, each with a change (less sugar, no ice, hot, to go). You repeat each order back.","must":["Anh ơi","Cho em một ly…","ít đường","mang đi"],"push":"Once, repeat my order back wrong so that I have to correct you."},
   {"day":4,"min":10,"title":"A slow morning at the café","role":"anh Tuấn, the café owner, who is curious about foreigners","goal":"I order, then you make small talk: name, where I'm from, what I study and whether I like the coffee. I order one more drink to go before leaving.","must":["Uống ở đây","Em đến từ Mỹ","Cho em thêm một ly"],"push":"Mix in one question I learned in earlier weeks each turn."}],
- "mission":{"day":4,"min":5,"title":"Label your week","text":"Order your next real coffee in your head, in Vietnamese, while you stand in line. Then whisper it."}
+ "mission":{"quiet":true,"day":4,"min":5,"title":"Label your week","text":"Order your next real coffee in your head, in Vietnamese, while you stand in line. Then whisper it."}
 }

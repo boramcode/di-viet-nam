@@ -22,7 +22,7 @@
   ["trả lời","to answer"]
  ],
  "lessons":[
-  {"day":1,"min":6,"title":"Questions keep their word order","body":[
+  {"day":1,"min":6,"title":"Questions keep their word order","topic":"Questions and answers","g":"statement + question word where the answer goes","body":[
    ["p","In English, words jump around: \"You go where?\" becomes \"Where do you go?\" In Vietnamese they stay put. Say the statement and put the question word where the answer will go."],
    ["ex","Em sống ở California.","I live in California."],["ex","Em sống ở đâu?","Where do you live?"],
    ["ex","Anh ăn phở.","You're eating phở."],["ex","Anh ăn gì?","What are you eating?"],
@@ -30,7 +30,7 @@
    ["ex","Chừng nào em đi Việt Nam?","When are you going to Vietnam?","With the time word at the front, it's about the future."],
    ["check","Make a question about the bold part: Chị Lan mua **áo**.",["Gì chị Lan mua?","Chị Lan mua gì?","Chị Lan gì mua?"],1,"gì sits exactly where áo was."]
   ]},
-  {"day":2,"min":5,"title":"There is no single yes","body":[
+  {"day":2,"min":5,"title":"There is no single yes","topic":"Questions and answers","g":"answer with the verb from the question","body":[
    ["p","Answer with the verb or adjective from the question. Add dạ to be polite."],
    ["table",["Question","Yes","No"],[["Anh có thích phở không?","Dạ, thích.","Dạ, không thích."],["Em ăn chưa?","Dạ, ăn rồi.","Dạ, chưa."],["Em là sinh viên, phải không?","Dạ, phải.","Dạ, không phải."],["Ngồi đây được không?","Được.","Không được."]]],
    ["tip","For life events people might still have, say chưa and not không. \"Are you married?\" \"Dạ, chưa.\" A flat không sounds like never."],

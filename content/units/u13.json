@@ -21,7 +21,7 @@
   ["nhà em có bốn người","there are four people in my family","nhà = house, and also family."]
  ],
  "lessons":[
-  {"day":1,"min":5,"title":"How to wish someone a good year","body":[
+  {"day":1,"min":5,"title":"How to wish someone a good year","topic":"People and requests","g":"chúc + person + the wish","body":[
    ["p","A Tết wish has a simple frame: **chúc + person + good things**. Stack as many good things as you like."],
    ["ex","Con chúc cô chú năm mới nhiều sức khỏe.","I wish you both good health in the new year."],
    ["ex","Chúc anh chị vạn sự như ý.","May everything go as you wish."],
@@ -30,7 +30,7 @@
    ["tip","In 2027, Tết is Saturday, February 6. It starts Đinh Mùi, the Year of the Goat (con dê)."],
    ["check","You are wishing your friend's grandmother. You start with…",["Mình chúc bạn…","Con chúc bà…","Anh chúc em…"],1,"You are con, and she is bà."]
   ]},
-  {"day":2,"min":4,"title":"Family words sort by age","body":[
+  {"day":2,"min":4,"title":"Family words sort by age","topic":"People and requests","g":"family word + name","body":[
    ["p","There is no plain word for brother. You have to say older or younger: [[anh trai]] and [[em trai]], [[chị gái]] and [[em gái]]."],
    ["ex","Em có một chị gái và một em trai.","I have an older sister and a younger brother."],
    ["ex","Nhà anh có mấy người?","How many people are in your family?"],

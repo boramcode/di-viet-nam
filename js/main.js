@@ -1,46 +1,57 @@
-import {S, save, today, dueIds, logMinutes, clock} from './store.js';
-import {C, loadCourse, coursePct, passed, required, isDone, upcoming, introduced} from './plan.js';
+import {S, save, today, dueIds, logMinutes, clock, quiet, setQuiet} from './store.js';
+import {C, loadCourse, passed, upcoming, introduced, todo, link, speaks, silent, saved, isDone} from './plan.js';
 import {esc} from './viet.js';
 import {say, stop, playTone} from './audio.js';
-import {icon, shuffle} from './quiz.js';
-import {SCREENS, review} from './bites.js';
-import {VIEWS, scrollFeed, tile} from './views.js';
+import {icon, shuffle, both} from './quiz.js';
+import {SCREENS, SILENT, review} from './bites.js';
+import {VIEWS, scrollFeed, courseBar, helpBox} from './views.js';
 import {startSync} from './sync.js';
 
 const app = document.getElementById('app'), nav = document.getElementById('nav');
-const TABS = {today:'today', course:'course', unit:'course', practice:'practice', tones:'practice', sound:'practice', numbers:'practice', gemini:'practice', videos:'practice', mine:'practice', phrases:'phrases', progress:'progress'};
+const TABS = {today:'today', course:'course', unit:'course', practice:'practice', tones:'practice', sound:'practice', numbers:'practice', gemini:'practice', videos:'practice', mine:'practice', grammar:'practice', phrases:'phrases', progress:'progress'};
 
 function route(){
   stop(); document.querySelectorAll('dialog[open]').forEach(d => d.close());
   const h = decodeURIComponent(location.hash.slice(1)) || 'today', [name] = h.split('-'), arg = h.slice(name.length + 1);
-  document.body.classList.toggle('full', ['bite','review','scroll'].includes(name)); document.body.dataset.v = name;
+  document.body.classList.toggle('full', ['bite','hush','review','scroll'].includes(name)); document.body.classList.toggle('quiet', quiet()); document.body.dataset.v = name;
   nav.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.dataset.k === TABS[name]));
-  const bar = document.getElementById('pbar'), pc = Math.round(coursePct()*100); bar.querySelector('i').style.width = pc + '%'; bar.setAttribute('aria-valuenow', pc); bar.title = pc + '% of the course';
   const el = document.createElement('div'); el.className = 'view v-' + name; app.replaceChildren(el); scrollTo(0, 0);
   if (name === 'bite') return playBite(el, arg);
+  if (name === 'hush') return playBite(el, arg, true);
   if (name === 'review') return playReview(el, +arg || 0);
   if (name === 'scroll') return scrollFeed(el, go);
   (VIEWS[name] || VIEWS.today)(el, go, arg);
 }
 export function go(h){ if (h && location.hash !== h) location.hash = h; else route(); }
 
-function shell(el, back, label){
-  el.innerHTML = `<header class="ph"><a class="cl" href="${back}" aria-label="Close">${icon('close')}</a><span>${esc(label)}</span></header><main class="stage1"></main>`; return el.querySelector('main');
+// Every activity carries the quiet switch. `onQuiet` runs when switching changes what should be on the page.
+function shell(el, back, label, onQuiet, u){
+  el.innerHTML = `<header class="ph"><a class="cl" href="${back}" aria-label="Close">${icon('close')}</a><span>${esc(label)}</span><button class="qt" data-help>${icon('help')} Help</button><button class="qt" data-mute aria-pressed="${quiet()}">${icon('mute')} Can't talk</button></header><p class="hushed qn">Quiet mode: mouth the words instead.</p><main class="stage1"></main>`;
+  el.querySelector('[data-help]').onclick = () => helpBox(u); const q = el.querySelector('[data-mute]'); q.onclick = () => { setQuiet(!quiet()); q.setAttribute('aria-pressed', quiet()); onQuiet?.(); };
+  return el.querySelector('main');
 }
 // There is always something to go on to; `more` runs in place of a link when the next round is on the same page.
 function finish(box, title, msg, next, back, more){
-  stop(); box.innerHTML = `<div class="fin">${title}<p>${esc(msg)}</p>${more ? `<button class="btn go wide" data-more>${esc(more[0])}</button>` : ''}${next ? `<a class="btn${more ? '' : ' go'} wide" href="#bite-${next.id}">Next: ${esc(next.title)}<small> ${next.min} min</small></a>` : more ? '' : '<a class="btn go wide" href="#scroll">Keep scrolling in Vietnamese</a>'}<a class="btn wide" href="#today">Back to Today</a>${back ? `<a class="link" href="${back}">See the unit</a>` : ''}</div>`; if (more) box.querySelector('[data-more]').onclick = more[1]; scrollTo(0,0);
+  stop(); box.innerHTML = `<div class="fin">${title}<p>${esc(msg)}</p>${more ? `<button class="btn go wide" data-more>${esc(more[0])}</button>` : ''}${next ? `<a class="btn${more ? '' : ' go'} wide" href="${link(next)}">Next: ${esc(next.title)}<small> ${next.min} min</small></a>` : more ? '' : '<a class="btn go wide" href="#scroll">Keep scrolling in Vietnamese</a>'}<a class="btn wide" href="#today">Back to Today</a>${back ? `<a class="link" href="${back}">See the unit</a>` : ''}</div>`; if (more) box.querySelector('[data-more]').onclick = more[1]; scrollTo(0,0);
 }
-function playBite(el, id){
-  const b = C.bites.get(id); if (!b) return go('#today');
-  const u = C.byId[b.unit], main = shell(el, history.length > 1 ? '#unit-' + u.id : '#today', `${u.n}. ${u.title}`), time = clock();
-  SCREENS[b.type](main, b, (min, msg) => {
+function playBite(el, id, hush){
+  const spoken = C.bites.get(id), b = hush ? spoken && silent(spoken) : spoken; if (!b) return go('#today');
+  const u = C.byId[b.unit], main = shell(el, history.length > 1 ? '#unit-' + u.id : '#today', `${u.n}. ${u.title}`, () => { if (hush && !quiet()) go('#bite-' + id); else if (!hush && quiet() && speaks(b)) route(); }, u), time = clock();
+  if (!hush && quiet() && speaks(b)) return wait(main, b);
+  (hush ? SILENT : SCREENS)[b.type](main, b, (min, msg) => {
     if (!el.isConnected) return;
     const {used, passed:gone} = time(), spent = Math.max(min || .5, used, b.type === 'gemini' ? Math.min(gone, 60) : min ? 0 : Math.min(gone, b.min*2)); logMinutes(spent, b.strand);
-    if (b.type !== 'check' || passed(u)) S.done[b.id] ||= {t:Date.now()}; save();
-    const rest = required(u).filter(x => !isDone(x)), after = rest.find(x => x.day >= b.day) || rest[0], n2 = after || upcoming(1)[0];
-    finish(main, b.type === 'check' ? `<div class="laid">${tile(u, 150)}</div><h1>Tile ${u.n} laid</h1>` : '<h1>Done</h1>', msg || `${Math.max(1, Math.round(spent))} minute${Math.round(spent) > 1 ? 's' : ''} logged.`, n2, '#unit-' + u.id);
+    if (b.type !== 'check' || passed(u)) (hush ? S.hush : S.done)[b.id] ||= {t:Date.now()}; save();
+    const rest = todo(u), after = rest.find(x => x.day >= b.day) || rest[0], n2 = S.later[b.id]?.s && !quiet() ? saved()[0] || upcoming(1)[0] : after || upcoming(1)[0];
+    if (hush && !isDone(spoken)) msg = `${msg || 'Done.'} You still get to say this one out loud when you can talk.`;
+    finish(main, b.type === 'check' ? `<span class="bi won">${icon('check')}</span><h1>Checkpoint ${u.n} ${S.cp[u.id]?.soft ? 'done' : 'passed'}</h1>${courseBar()}` : '<h1>Done</h1>', msg || `${Math.max(1, Math.round(spent))} minute${Math.round(spent) > 1 ? 's' : ''} logged.`, n2, '#unit-' + u.id);
   });
+}
+// A speaking activity opened in quiet mode.
+function wait(main, b){
+  const s = silent(b), n = upcoming(1)[0];
+  main.innerHTML = `<div class="fin"><h1>This one needs your voice</h1><p>It'll still be here when you can talk. ${s ? 'Until then, you can practice the same thing silently.' : 'Until then, there\'s plenty you can do quietly.'}</p>${s ? `<a class="btn go wide" href="${link(s)}">${esc(s.title)}<small> ${s.min} min</small></a>` : ''}${n && n !== s ? `<a class="btn${s ? '' : ' go'} wide" href="${link(n)}">Something else: ${esc(n.title)}<small> ${n.min} min</small></a>` : ''}<button class="link" data-loud>I can talk now</button></div>`;
+  main.querySelector('[data-loud]').onclick = () => { setQuiet(false); route(); };
 }
 function playReview(el, n){
   const ids = dueIds().filter(i => C.cards.has(i)), main = shell(el, '#today', 'Reviews');

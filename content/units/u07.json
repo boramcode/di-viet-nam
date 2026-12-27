@@ -22,7 +22,7 @@
   ["tính tiền","the bill, please","Say it with ơi: Chị ơi, tính tiền!","thanh toán"]
  ],
  "lessons":[
-  {"day":1,"min":5,"title":"Adjectives need no \"is\"","body":[
+  {"day":1,"min":5,"title":"Adjectives need no \"is\"","topic":"Sentences","g":"thing + (không) + adjective","body":[
    ["p","In Vietnamese, adjectives behave like verbs. \"The phở is good\" is simply phở good."],
    ["ex","Phở ngon.","The phở is good."],["ex","Phở không ngon.","The phở isn't good."],["ex","Món này cay không?","Is this dish spicy?"],
    ["p","Turn the volume up with three small words. [[rất]] goes before. [[quá]] and [[lắm]] go after."],

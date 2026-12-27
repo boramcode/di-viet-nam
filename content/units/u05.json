@@ -17,6 +17,17 @@
    ["table",["Letters","Slide","Example"],[["ai","ah → ee, long","[[hai]] two"],["ay","ah → ee, short","[[tay]] hand"],["ây","uh → ee","[[đây]] here"],["ao","ah → oh","[[chào]] hello"],["au","ah → oo, short","[[rau]] greens"],["âu","uh → oo","[[đâu]] where"],["iê / ia","ee → uh","[[biết]] · [[bia]] beer"],["uô / ua","oo → uh","[[muốn]] want · [[mua]] buy"],["ươ / ưa","ư → uh","[[nước]] water · [[mưa]] rain"]]],
    ["tip","Southern shortcut: ươi is usually said ưi, and uôi is said ui. So người sounds like ngừi."],
    ["check","Which word has the short slide?",["tai (ear)","tay (hand)"],1,"With ay, you leave the ah quickly. With ai, you hold it."]
+  ]},
+  {"day":2,"min":5,"title":"The basic sentence","core":true,"topic":"Sentences","g":"who + (không) + verb + what","body":[
+   ["p", "Vietnamese grammar is short. The order is the same as in English: who, then the verb, then what. Verbs have no endings, and there's no a, no the and no plural -s."],
+   ["ex", "Em học tiếng Việt.", "I'm learning Vietnamese."],
+   ["ex", "Bạn em ăn phở.", "My friend is having phở.", "It could also be my friends. The words don't change, so the situation tells you."],
+   ["p", "To say no, put [[không]] right before the verb. Before a noun, use [[không phải là]]."],
+   ["ex", "Em không hiểu.", "I don't understand."],
+   ["ex", "Anh Minh không phải là sinh viên.", "Minh isn't a student."],
+   ["p", "Describing words come **after** the noun: [[người Mỹ]] is \"person America\", and [[cà phê đen]] is \"coffee black\"."],
+   ["check", "\"I don't drink coffee\" is…", ["Em uống không cà phê", "Em không uống cà phê", "Không em uống cà phê"], 1, "không goes right before the verb."],
+   ["check", "\"Vietnamese person\" is…", ["Việt người", "người Việt", "người là Việt"], 1, "The thing first, the description second."]
   ]}
  ],
  "videos":[

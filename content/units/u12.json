@@ -22,6 +22,17 @@
    ["p","Days are numbered, and Monday is number **two**: [[thứ hai]], [[thứ ba]], [[thứ tư]], [[thứ năm]], [[thứ sáu]], [[thứ bảy]], [[chủ nhật]]. Watch out for Wednesday, which is tư and not bốn."],
    ["check","thứ năm is…",["Friday","Thursday","Wednesday"],1,"Monday is 2, Tuesday 3, Wednesday 4 (tư), so 5 is Thursday."],
    ["check","\"mấy giờ rồi?\" asks…",["How many hours?","What time is it?","When did it start?"],1,"Literally: how many o'clock already?"]
+  ]},
+  {"day":2,"min":4,"title":"Mine, yours, whose","topic":"Sentences","g":"thing + của + owner","body":[
+   ["p", "Say the thing first, then who it belongs to. [[của]] links them, like \"of\"."],
+   ["ex", "Đây là điện thoại của em.", "This is my phone."],
+   ["ex", "Cái này của ai?", "Whose is this?"],
+   ["ex", "Dạ, của em.", "It's mine."],
+   ["p", "With words for people close to you, like bạn or má, của is usually dropped. You'll need this in the next unit."],
+   ["ex", "Đây là bạn em.", "This is my friend."],
+   ["ex", "Má em ở California.", "My mom lives in California."],
+   ["check", "\"Your phone\", to an older guy, is…", ["anh của điện thoại", "điện thoại của anh", "của anh điện thoại"], 1, "The thing first, then của, then the owner."],
+   ["check", "You say \"Bạn em\". It means…", ["my friend", "your friend and me", "a young friend"], 0, "It's short for bạn của em."]
   ]}
  ],
  "videos":[

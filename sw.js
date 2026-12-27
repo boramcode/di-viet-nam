@@ -1,15 +1,16 @@
 // Network first, so updates always show; falls back to the saved copy offline.
-const CACHE = 'dvn-3', AUDIO = 'dvn-audio-1';
+const CACHE = 'dvn-4', AUDIO = 'dvn-audio-1';
 const units = Array.from({length: 24}, (_, i) => `content/units/u${String(i+1).padStart(2,'0')}.json`);
 const CORE = ['./','index.html','css/app.css','manifest.webmanifest','icons/icon.svg','icons/icon-192.png','audio/manifest.json','content/course.json','content/kit.json',
   ...['main','views','bites','quiz','plan','store','audio','pitch','viet','sync','tonecheck'].map(f => `js/${f}.js`), ...units];
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(f => new Request(f, {cache:'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dvn-') && k !== CACHE && k !== AUDIO).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method === 'GET' && u.origin === location.origin && /\/audio\/.+\.m4a$/.test(u.pathname)) { e.respondWith(sound(e.request)); return; }
   if (e.request.method !== 'GET' || u.origin !== location.origin || e.request.headers.has('range')) return;
-  e.respondWith(fetch(e.request).then(r => { if (r.ok && r.status === 200) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); } return r; }).catch(() => caches.match(e.request, {ignoreSearch:true}).then(r => r || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
+  // no-cache asks the server whether each file changed, so an update never mixes old files with new ones.
+  e.respondWith(fetch(e.request, {cache:'no-cache'}).then(r => { if (r.ok && r.status === 200) { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); } return r; }).catch(() => caches.match(e.request, {ignoreSearch:true}).then(r => r || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
 });
 
 // Recordings never change under the same name, so they are kept after the first play. Phones ask for them in ranges.

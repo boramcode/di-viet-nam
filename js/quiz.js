@@ -9,6 +9,8 @@ export const shuffle = a => { a = [...a]; for (let i=a.length-1;i>0;i--){ const 
 export const pick = (a, n = 1) => shuffle(a).slice(0, n);
 export const vi = t => ruby(fill(t), S.settings.showTones);
 export const icon = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+// Two wordings, one for each mode. The page's quiet class decides which one shows, so switching never restarts an activity.
+export const both = (loud, hushed) => `<span class="loud">${loud}</span><span class="hushed">${hushed}</span>`;
 export const speaker = (t, big, north) => `<button class="spk${big?' big':''}" data-say="${esc(fill(t))}"${north ? ' data-north' : ''} aria-label="Listen">${icon('sound')}</button>`;
 
 function others(card, key, n = 3){
@@ -18,26 +20,31 @@ function others(card, key, n = 3){
   for (const c of [...shuffle(same), ...shuffle(learned), ...shuffle([...C.cards.values()])]) { if (out.length === n) break; if (!seen.has(c[key])) { seen.add(c[key]); out.push(c[key]); } }
   return out;
 }
+// Punctuation and capitals would give the order away. Two sentences in one line keep them, or the order would be a guess.
+const bare = v => { if (/[.?!]\s/.test(v)) return v; const s = v.replace(/[.,!?]/g, '').trim(); return /^(Vy|Minh|Lan|Sài|Hà|Tết|Việt|Mỹ|Nam) /.test(s) ? s : s[0].toLowerCase() + s.slice(1); };
 const mc = (right, wrong) => { const o = shuffle([right, ...wrong]); return {opts:o, a:o.indexOf(right)}; };
 
 export const Q = {
   read: c => ({kind:'mc', card:c.id, ask:'What does this mean?', big:vi(c.vi), voice:c.vi, after:true, ...mc(c.en, others(c,'en'))}),
   hear: c => canListen() ? ({kind:'mc', card:c.id, ask:'What did you hear?', voice:c.vi, auto:true, hide:c.vi, ...mc(c.en, others(c,'en'))}) : Q.read(c),
   recall: c => ({kind:'mc', card:c.id, ask:'How do you say this?', big:`<span class="en">${esc(fill(c.en))}</span>`, voice:c.vi, after:true, viet:true, ...mc(c.vi, others(c,'vi'))}),
-  speak: c => ({kind:'say', card:c.id, ask:'Say it out loud', big:`<span class="en">${esc(fill(c.en))}</span>`, vi:c.vi}),
-  sayIt: ([v, en]) => ({kind:'say', ask:'Say it out loud', big:`<span class="en">${esc(fill(en))}</span>`, vi:v, en}),
+  speak: c => ({kind:'say', card:c.id, ask:'Say it out loud', mute:'Say it in your head and move your lips', big:`<span class="en">${esc(fill(c.en))}</span>`, vi:c.vi}),
+  sayIt: ([v, en]) => ({kind:'say', ask:'Say it out loud', mute:'Say it in your head and move your lips', big:`<span class="en">${esc(fill(en))}</span>`, vi:v, en}),
   // Same letters, different tone marks.
   spell(c){
     const words = fill(c.vi).split(' '), idx = shuffle(words.map((_,i)=>i)).find(i => /^\p{L}+$/u.test(words[i]) && parse(words[i])); if (idx === undefined) return Q.read(c);
     const {base, tone} = splitTone(words[idx].toLowerCase()), stop = /(p|t|c|ch)$/.test(base);
     const keys = shuffle(stop ? ['sac','nang'] : ['ngang','huyen','sac','hoi','nang']).filter(k => k !== tone && !(tone === 'nga' && k === 'hoi'));
-    const wrong = keys.slice(0,3).map(k => words.map((w,i) => i === idx ? withTone(base, k) : w).join(' '));
+    const caps = x => words[idx][0] === words[idx][0].toLowerCase() ? x : x[0].toUpperCase() + x.slice(1); // a capital would give the answer away
+    const wrong = keys.slice(0,3).map(k => words.map((w,i) => i === idx ? caps(withTone(base, k)) : w).join(' '));
     return {kind:'mc', card:c.id, ask:'Which tone marks are right?', big:`<span class="en">${esc(fill(c.en))}</span>`, voice:c.vi, after:true, viet:true, ...mc(fill(c.vi), wrong)};
   },
   text: ([ask, opts, a], unit) => { const o = shuffle(opts); return {kind:'mc', ask, opts:o, a:o.indexOf(opts[a]), unit}; },
   build: ([v, en]) => ({kind:'build', ask:'Put it in order', big:`<span class="en">${esc(fill(en))}</span>`, vi:v, en}),
-  // Hear a sentence and put it together. Punctuation and capitals would give the order away.
-  dictate: ([v, en]) => { if (!canListen()) return Q.build([v, en]); const s = v.replace(/[.,!?]/g, '').trim(); return {kind:'build', listen:true, ask:'Listen, then rebuild what you heard', voice:v, en, vi: /^(Vy|Minh|Lan|Sài|Hà|Tết|Việt|Mỹ|Nam) /.test(s) ? s : s[0].toLowerCase() + s.slice(1)}; },
+  // Hear a sentence and put it together.
+  dictate: ([v, en]) => canListen() ? {kind:'build', listen:true, ask:'Listen, then rebuild what you heard', voice:v, en, vi:bare(v)} : Q.build([v, en]),
+  // A line from a lesson or a conversation, as tiles.
+  line: ([v, en]) => ({...Q.build([bare(v), en]), voice:v}),
   north: c => ({kind:'mc', ask:'What did the Hanoi speaker say?', voice:c.north, north:true, auto:true, why:`${c.north}. In the South: ${c.vi}.`, ...mc(c.en, others(c,'en'))}),
   tone(k = TONE_KEYS[Math.random()*5|0]){ return {kind:'tone', ask:'Which shape did you hear?', tone:k, voiceN:Math.random()*5|0}; },
   pair([a, b]){ const i = Math.random()*2|0; return {kind:'mc', ask:'Which one did you hear?', voice:[a,b][i], auto:true, viet:true, opts:[a,b], a:i, drill:true}; },
@@ -60,19 +67,23 @@ export function run(el, qs, {onAnswer, onEnd, retry = true} = {}){
   };
   function frame(q, body){
     el.innerHTML = `<div class="q"><div class="qbar"><i style="width:${Math.round((i-1)/list.length*100)}%"></i></div>
-      <p class="ask">${q.again ? 'Once more. ' : ''}${esc(q.ask)}</p>${q.big ? `<div class="qbig">${q.big}</div>` : ''}${body}<div class="fb" aria-live="polite"></div></div>`;
+      <p class="ask">${q.again ? 'Once more. ' : ''}${q.mute ? both(q.ask, q.mute) : esc(q.ask)}</p>${q.big ? `<div class="qbig">${q.big}</div>` : ''}${body}<div class="fb" aria-live="polite"></div></div>`;
   }
   const fb = html => { const f = el.querySelector('.fb'); f.innerHTML = html + `<button class="btn go" data-next>Continue</button>`; const b = f.querySelector('[data-next]'); b.onclick = next; b.focus({preventScroll:true}); f.scrollIntoView({block:'nearest', behavior:'smooth'}); };
+  // Asking for the answer counts as a miss, so the question comes back.
+  const stuck = f => { const b = el.querySelector('[data-stuck]'); if (b) b.onclick = () => { b.remove(); f(); }; };
+  const STUCK = '<button class="link" data-stuck>I\'m stuck, show me</button>', gone = () => el.querySelector('[data-stuck]')?.remove();
   function show(q){
     if (q.kind === 'mc') {
-      frame(q, `${q.auto ? `<div class="qbig">${speaker(q.voice, true, q.north)}</div>` : ''}<div class="opts">${q.opts.map((o,k) => `<button class="opt" data-k="${k}">${q.viet ? vi(o) : esc(fill(o))}</button>`).join('')}</div>`);
+      frame(q, `${q.auto ? `<div class="qbig">${speaker(q.voice, true, q.north)}</div>` : ''}<div class="opts">${q.opts.map((o,k) => `<button class="opt" data-k="${k}">${q.viet ? vi(o) : esc(fill(o))}</button>`).join('')}</div>${STUCK}`);
       if (q.auto) say(fill(q.voice), {north:q.north});
-      el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
-        const k = +b.dataset.k, ok = k === q.a; el.querySelectorAll('.opt').forEach((x,j) => { x.disabled = true; if (j === q.a) x.classList.add('ok'); else if (j === k) x.classList.add('no'); });
+      const answer = k => {
+        const ok = k === q.a; gone(); el.querySelectorAll('.opt').forEach((x,j) => { x.disabled = true; if (j === q.a) x.classList.add('ok'); else if (j === k) x.classList.add('no'); });
         settle(q, ok); if (q.after) say(fill(q.voice));
         const c = q.card && C.cards.get(q.card);
-        fb(`<p class="${ok?'yes':'nope'}">${ok ? 'Right.' : 'Not this time.'}</p>${c ? `<div class="recap">${vi(c.vi)} ${speaker(c.vi)}<span>${esc(fill(c.en))}</span>${c.note ? `<small>${esc(c.note)}</small>` : ''}</div>` : q.why ? `<p>${esc(q.why)}</p>` : ''}`);
-      });
+        fb(`<p class="${ok?'yes':'nope'}">${ok ? 'Right.' : k < 0 ? 'Here\'s the answer.' : 'Not this time.'}</p>${c ? `<div class="recap">${vi(c.vi)} ${speaker(c.vi)}<span>${esc(fill(c.en))}</span>${c.note ? `<small>${esc(c.note)}</small>` : ''}</div>` : q.why ? `<p>${esc(q.why)}</p>` : ''}`);
+      };
+      el.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k)); stuck(() => answer(-1));
     } else if (q.kind === 'say') {
       frame(q, `<button class="btn go" data-rev>Show me</button>`);
       el.querySelector('[data-rev]').onclick = e => {
@@ -83,7 +94,7 @@ export function run(el, qs, {onAnswer, onEnd, retry = true} = {}){
     } else if (q.kind === 'build') {
       const words = fill(q.vi).split(' '), pool = shuffle(words.map((w,k) => ({w,k}))), used = [];
       if (q.listen) say(q.voice);
-      frame(q, `${q.listen ? `<div class="qbig">${speaker(q.voice, true)}</div>` : ''}<div class="slots" aria-label="Your sentence"></div><div class="pool"></div><button class="btn go" data-chk disabled>Check</button>`);
+      frame(q, `${q.listen ? `<div class="qbig">${speaker(q.voice, true)}</div>` : ''}<div class="slots" aria-label="Your sentence"></div><div class="pool"></div><button class="btn go" data-chk disabled>Check</button>${STUCK}`);
       const draw = () => {
         el.querySelector('.slots').innerHTML = used.map((x,j) => `<button class="tok" data-j="${j}" lang="vi">${esc(x.w)}</button>`).join('');
         el.querySelector('.pool').innerHTML = pool.map((x,j) => `<button class="tok${used.includes(x)?' gone':''}" data-p="${j}" lang="vi" ${used.includes(x)?'disabled':''}>${esc(x.w)}</button>`).join('');
@@ -92,25 +103,28 @@ export function run(el, qs, {onAnswer, onEnd, retry = true} = {}){
         el.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { used.push(pool[+b.dataset.p]); draw(); });
       };
       draw();
-      el.querySelector('[data-chk]').onclick = e => {
-        const ok = used.map(x=>x.w).join(' ') === words.join(' '); e.target.remove(); el.querySelectorAll('.tok').forEach(b => b.disabled = true);
+      const check = () => {
+        const ok = used.map(x=>x.w).join(' ') === words.join(' '); el.querySelector('[data-chk]').remove(); gone(); el.querySelectorAll('.tok').forEach(b => b.disabled = true);
         el.querySelector('.slots').classList.add(ok ? 'ok' : 'no'); settle(q, ok); say(fill(q.voice || q.vi));
-        fb(`<p class="${ok?'yes':'nope'}">${ok ? 'Right. Now say it once.' : 'Here is the usual order. Say it once.'}</p><div class="recap">${vi(q.voice || q.vi)} ${speaker(q.voice || q.vi)}${q.listen ? `<span>${esc(fill(q.en))}</span>` : ''}</div>`);
+        fb(`<p class="${ok?'yes':'nope'}">${ok ? `Right. ${both('Now say it once.', 'Now mouth it once.')}` : `Here is the usual order. ${both('Say it once.', 'Mouth it once.')}`}</p><div class="recap">${vi(q.voice || q.vi)} ${speaker(q.voice || q.vi)}${q.listen ? `<span>${esc(fill(q.en))}</span>` : ''}</div>`);
       };
+      el.querySelector('[data-chk]').onclick = check; stuck(check);
     } else if (q.kind === 'tone') {
-      frame(q, `<div class="qbig"><button class="spk big" data-tone aria-label="Play the tone">${icon('sound')}</button></div><div class="tones5">${TONE_KEYS.map(k => `<button class="opt tn" data-k="${k}">${contour(k, 52, 30)}<b>${TONES[k].name}</b><small>${TONES[k].mark}</small></button>`).join('')}</div>`);
+      frame(q, `<div class="qbig"><button class="spk big" data-tone aria-label="Play the tone">${icon('sound')}</button></div><div class="tones5">${TONE_KEYS.map(k => `<button class="opt tn" data-k="${k}">${contour(k, 52, 30)}<b>${TONES[k].name}</b><small>${TONES[k].mark}</small></button>`).join('')}</div>${STUCK}`);
       const play = () => playTone(q.tone, q.voiceN); el.querySelector('[data-tone]').onclick = play; play();
-      el.querySelectorAll('.tn').forEach(b => b.onclick = () => {
-        const k = b.dataset.k, ok = k === q.tone; el.querySelectorAll('.tn').forEach(x => { x.disabled = true; if (x.dataset.k === q.tone) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
+      const answer = k => {
+        const ok = k === q.tone; gone(); el.querySelectorAll('.tn').forEach(x => { x.disabled = true; if (x.dataset.k === q.tone) x.classList.add('ok'); else if (x.dataset.k === k) x.classList.add('no'); });
         const st = S.tones[q.tone] || (S.tones[q.tone] = {n:0, ok:0}); st.n++; if (ok) st.ok++; settle(q, ok);
         fb(`<p class="${ok?'yes':'nope'}">${ok ? 'Right.' : `It was ${TONES[q.tone].name}.`} ${esc(TONES[q.tone].desc)}</p>`);
         if (!ok) setTimeout(play, 250);
-      });
+      };
+      el.querySelectorAll('.tn').forEach(b => b.onclick = () => answer(b.dataset.k)); stuck(() => answer(null));
     } else if (q.kind === 'num') {
-      frame(q, `<div class="qbig">${speaker(q.vi, true)}</div><form class="numf"><input id="num-in" inputmode="numeric" autocomplete="off" aria-label="Your number" placeholder="0"><button class="btn go">Check</button></form>`);
+      frame(q, `<div class="qbig">${speaker(q.vi, true)}</div><form class="numf"><input id="num-in" inputmode="numeric" autocomplete="off" aria-label="Your number" placeholder="0"><button class="btn go">Check</button></form>${STUCK}`);
       say(q.vi); const f = el.querySelector('form'), inp = f.querySelector('input'); inp.focus({preventScroll:true});
-      f.onsubmit = e => { e.preventDefault(); const v = +inp.value.replace(/\D/g,''); if (!inp.value.trim()) return; const ok = v === q.n; f.querySelector('button').remove(); inp.disabled = true; settle(q, ok);
+      const mark = v => { const ok = v === q.n; gone(); f.querySelector('button').remove(); inp.disabled = true; settle(q, ok);
         fb(`<p class="${ok?'yes':'nope'}">${ok ? 'Right.' : `It was ${q.n.toLocaleString('en-US')}.`}</p><div class="recap">${vi(q.vi)} ${speaker(q.vi)}</div>`); };
+      f.onsubmit = e => { e.preventDefault(); if (inp.value.trim()) mark(+inp.value.replace(/\D/g,'')); }; stuck(() => mark(null));
     }
   }
   next();

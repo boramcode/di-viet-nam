@@ -35,6 +35,20 @@ Inside lesson text, `[[xin chào]]` makes tappable Vietnamese, `**word**` makes 
 
 `load` in `course.json` is `normal` or `light`. A light block shows only the essentials. Give a unit a `build` list and the activity “Build on earlier lessons” brings it back in later units by itself. You can also switch any unit to essentials from its own page.
 
+A lesson with a `topic` and a `g` pattern (such as `"g": "thing + của + owner"`) appears on Practice → Grammar and in its quiz. The topics are the six in `GRAM` in `js/views.js`. Add `"core": true` if a light week should keep the lesson.
+
+## Quiet mode
+
+"I can't talk right now" on Today, or **Can't talk** at the top of any activity, turns off speaking on that device until 4 am.
+
+- Speaking activities (`shadow`, `say`, `gemini` and `mission`) wait in a list on Today, and a checkpoint can be passed without them. Whatever is left when it's passed is saved in `later`, which syncs between devices.
+- `shadow`, `say` and `gemini` each have a silent version at `#hush-…`: build your replies from word tiles, pick the right tone marks, or type to Gemini. Finishing one never marks the spoken one as done.
+- A mission that needs no talking gets `"quiet": true` in its unit file.
+
+## When someone gets stuck
+
+**Help** at the top of every activity searches every word and lesson without leaving the page. **I'm stuck, show me** on a question gives the answer and brings the question back later in the same quiz.
+
 ## How the wording was checked
 
 - Every word and phrase was looked up in Google and YouTube search suggestions for Vietnam, and in Wiktionary. Most course words appear in at least one of them.

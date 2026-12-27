@@ -36,6 +36,7 @@ for i, u in units.items():
         seen[k[0]] = i
     core += round(len(u['cards'])*.7)
     for n, l in enumerate(u.get('lessons', [])):
+        if bool(l.get('g')) != bool(l.get('topic')): bad.append(f'{i}: a grammar lesson needs both "topic" and "g": {l["title"]}')
         core += l['min']; q([k[1:4] for k in l['body'] if k[0] == 'check'], i)
     for v in u.get('videos', []):
         m = -(-v['sec']//60)
@@ -67,7 +68,7 @@ for i, u in units.items():
         if part['day'] > days: bad.append(f'{i}: day {part["day"]} in a {days}-day unit: {part.get("title")}')
     rev = 6*days; w = D(b['from']) - dt.timedelta(D(b['from']).weekday())
     if b['load'] == 'light':                                    # only essentials count
-        core = (5 if n > 20 else 0) + round(len(u['cards'])*.7) + u['lessons'][0]['min'] + (4 if d else 0) + (u['gemini'][-1]['min'] if u.get('gemini') else 0) + 6 + (u['mission']['min'] if (u.get('mission') or {}).get('core') else 0)
+        core = (5 if n > 20 else 0) + round(len(u['cards'])*.7) + sum(l['min'] for n, l in enumerate(u['lessons']) if not n or l.get('core')) + (4 if d else 0) + (u['gemini'][-1]['min'] if u.get('gemini') else 0) + 6 + (u['mission']['min'] if (u.get('mission') or {}).get('core') else 0)
     week[w][0] += core + rev; week[w][1] += bonus
 print(f'{len(units)} units, {len(seen)} cards, {len(vids)} videos')
 for w, (a, b) in sorted(week.items()):

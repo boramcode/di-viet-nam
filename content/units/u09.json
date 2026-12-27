@@ -21,7 +21,7 @@
   ["bớt chút được không?","can you lower it a bit?","bớt = reduce."]
  ],
  "lessons":[
-  {"day":1,"min":5,"title":"cái, con, trái: words that hold things","body":[
+  {"day":1,"min":5,"title":"cái, con, trái: words that hold things","topic":"Counting","g":"counter + thing + color + này","body":[
    ["p","You met ly and tô. Everyday objects have counters too. When you don't know the right one, use [[cái]]."],
    ["table",["Word","For","Example"],[["cái","most objects","[[cái áo này]] this shirt"],["con","animals","[[một con mèo]] a cat"],["trái","fruit","[[hai trái xoài]] two mangoes"],["đôi","pairs","[[một đôi giày]] a pair of shoes"],["cuốn","books","[[cuốn sách này]] this book"]]],
    ["p","Word order runs the opposite way from English: **counter + thing + color + this**."],

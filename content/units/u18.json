@@ -13,13 +13,23 @@
   ["nhanh","fast"]
  ],
  "lessons":[
-  {"day":1,"min":4,"title":"One pattern for every comparison","body":[
+  {"day":1,"min":4,"title":"One pattern for every comparison","topic":"Sentences","g":"A + adjective + hơn + B","body":[
    ["p","A + adjective + [[hơn]] + B. No irregular forms, and no -er or -est."],
    ["ex","Phở này ngon hơn phở kia.","This phở is better than that one."],
    ["ex","Sài Gòn nóng hơn California.","Saigon is hotter than California."],
    ["ex","Món này ngon nhất!","This dish is the best!"],
    ["ex","Phòng này lớn bằng phòng kia.","This room is as big as that one."],
    ["check","\"Bigger\" is…",["hơn lớn","lớn hơn","lớn nhất"],1,"hơn follows the adjective."]
+  ]},
+  {"day":2,"min":4,"title":"When, before, after","topic":"Time and stories","g":"khi / trước khi / sau khi + what happens","body":[
+   ["p", "Join two events with [[khi]] (when), [[trước khi]] (before) or [[sau khi]] (after). The time part often comes first, as in English."],
+   ["ex", "Khi tới Sài Gòn, em sẽ gọi cho anh.", "When I get to Saigon, I'll call you."],
+   ["ex", "Trước khi đi, em phải đổi tiền.", "Before I go, I have to change money."],
+   ["ex", "Sau khi ăn, em uống thuốc.", "After eating, I take my medicine."],
+   ["ex", "Ăn xong mình đi uống cà phê nha!", "Let's get coffee after we eat!", "For an invitation, verb + xong sounds more relaxed than sau khi."],
+   ["tip", "To ask \"when?\", use [[chừng nào]], not khi. You'll also hear chừng nào or khi nào inside a sentence about the future: [[Khi nào tới thì gọi anh nha]], call me when you get there."],
+   ["check", "\"Before I go to sleep\" is…", ["khi đi ngủ", "sau khi đi ngủ", "trước khi đi ngủ"], 2, "trước is before, and sau is after."],
+   ["check", "\"When I'm in Hanoi, …\" starts with…", ["Khi em ở Hà Nội", "Nếu em ở Hà Nội", "Sau em ở Hà Nội"], 0, "khi is when, and nếu is if. sau needs khi with it: sau khi."]
   ]}
  ],
  "videos":[

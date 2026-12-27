@@ -1,28 +1,29 @@
 // The pages: Today, Course, Unit, Practice, Phrasebook, Progress.
-import {S, save, resetAll, setPref, setBusy, dropMine, today, addDays, diff, nice, fromIso, weekStart, weekMinutes, minutesOn, dueIds, strong, exportCode, importCode, logMinutes, clock} from './store.js';
-import {C, current, calendarUnit, behind, required, isDone, passed, unitPct, coursePct, isBusy, overdue, need, todayList, upcoming, suggest, tripDate, geminiPrompt, introduced, mountMine} from './plan.js';
+import {S, save, resetAll, setPref, setBusy, dropMine, today, addDays, diff, nice, fromIso, weekStart, weekMinutes, minutesOn, dueIds, strong, exportCode, importCode, logMinutes, clock, quiet, setQuiet} from './store.js';
+import {C, current, calendarUnit, behind, required, isDone, passed, unitPct, coursePct, isBusy, overdue, need, todayList, upcoming, suggest, tripDate, geminiPrompt, introduced, mountMine, link, speaks, saved, dropSpeaking} from './plan.js';
 import {esc, TONES, TONE_KEYS, contour, parse, spoken} from './viet.js';
 import {say, playTone, canListen, canRecord, hasRecorded} from './audio.js';
 import * as P from './pitch.js';
 import {toneCheck, canCheck, wordFor} from './tonecheck.js';
 import {isOn, status, lastSync, syncNow, connect, disconnect, copyKey} from './sync.js';
-import {Q, run, vi, fill, speaker, icon, pick, shuffle, cardQ} from './quiz.js';
+import {Q, run, vi, fill, speaker, both, icon, pick, shuffle, cardQ} from './quiz.js';
 import {SCREENS, tonesTable, notes, bindNotes, geminiView, review, player, parseFixes} from './bites.js';
 
 const $ = (el, s) => el.querySelector(s), $$ = (el, s) => [...el.querySelectorAll(s)];
 const TYPE = {cards:['cards','Words'], lesson:['book','Lesson'], video:['video','Video'], dialogue:['ear','Listening'], shadow:['mic','Speaking'], say:['mic','Tone check'], dictate:['ear','Listening'], reading:['eye','Reading'], drill:['ear','Ear training'], again:['blocks','Revision'], build:['blocks','Grammar'], gemini:['chat','Gemini Live'], mission:['flag','Mission'], check:['tile','Checkpoint']};
 const range = u => `${nice(u.from)} – ${fromIso(u.from).getMonth() === fromIso(u.to).getMonth() ? fromIso(u.to).getDate() : nice(u.to)}`;
 
-// ---- The floor: one cement tile per checkpoint --------------------------
-export function tile(u, size = 44){
-  const p = unitPct(u), st = C.course.stages.indexOf(u.stage) + 1, on = passed(u);
-  const now = !on && calendarUnit() === u;
-  return `<svg class="tl s${st}${on ? ' on' : p > 0 ? ' part' : ''}${now ? ' now' : ''}" viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true" style="--p:${p.toFixed(2)}">
-    <rect class="b" width="40" height="40"/><g class="m"><path class="q" d="M0 0h14a14 14 0 0 1-14 14zM40 0v14a14 14 0 0 1-14-14zM0 40v-14a14 14 0 0 1 14 14zM40 40h-14a14 14 0 0 1 14-14z"/><path class="f" d="M20 4c5 6 5 10 0 16c-5-6-5-10 0-16zM20 36c-5-6-5-10 0-16c5 6 5 10 0 16zM4 20c6-5 10-5 16 0c-6 5-10 5-16 0zM36 20c-6 5-10 5-16 0c6-5 10-5 16 0z"/><circle class="c" cx="20" cy="20" r="3.4"/></g><rect class="r" x=".75" y=".75" width="38.5" height="38.5"/></svg>`;
-}
-export const floor = (link = true) => `<div class="floor" role="img" aria-label="${C.units.filter(passed).length} of ${C.units.length} checkpoints passed">${C.units.map(u => link ? `<a href="#unit-${u.id}" title="Checkpoint ${u.n}: ${esc(u.title)}">${tile(u)}</a>` : tile(u)).join('')}</div>`;
+// ---- Progress: the same plain, labelled bar on every page ----------------
+const progressBar = (label, note, share) => { const pc = Math.round(share*100); return `<div class="prog"><p><b>${label}</b><span>${note}</span><strong>${pc}%</strong></p><div class="track" role="progressbar" aria-label="${label}" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div></div>`; };
+export const courseBar = () => progressBar('Course progress', `${C.units.filter(passed).length} of ${C.units.length} checkpoints`, coursePct());
 
-const biteRow = b => { const [ic, label] = TYPE[b.type]; return `<a class="bite${isDone(b) ? ' done' : ''}" href="#bite-${b.id}"><span class="bi">${icon(isDone(b) ? 'check' : ic)}</span><span class="bt"><b>${esc(b.title)}</b><small>${label} · ${b.min} min${b.p === 3 ? ' · bonus' : ''}</small></span></a>`; };
+const kind = b => b.hush ? [b.type === 'gemini' ? 'chat' : b.type === 'say' ? 'eye' : 'blocks', 'Silent practice'] : b.type === 'lesson' && b.data.g ? ['book', 'Grammar'] : TYPE[b.type];
+const biteRow = (b, held) => { const [ic, label] = kind(b); return `<a class="bite${isDone(b) ? ' done' : ''}" href="${link(b)}"><span class="bi">${icon(isDone(b) ? 'check' : ic)}</span><span class="bt"><b>${esc(b.title)}</b><small>${held ? `Checkpoint ${C.byId[b.unit].n} · ` : ''}${label} · ${b.min} min${b.p === 3 ? ' · bonus' : ''}${!held && quiet() && speaks(b) && !b.hush && !isDone(b) ? ' · waiting until you can talk' : ''}</small></span></a>`; };
+// The quiet switch, and the speaking it has put aside.
+const talkBox = () => {
+  const list = saved(), q = quiet(), min = list.reduce((a,b) => a + b.min, 0), n = list.length;
+  return `<label class="sw"><input type="checkbox" id="quiet" ${q ? 'checked' : ''}><span><b>I can't talk right now</b><small>${q ? 'Speaking is on hold, and silent practice takes its place. Listening still makes sound, so use headphones. This turns itself off overnight.' : 'Swaps speaking for silent practice, and keeps the speaking for later.'}</small></span></label>${n && !q ? `<a class="feedlink" href="${link(list[0])}">${icon('mic')}<span><b>Catch up on speaking</b><small>${n} saved, about ${min} min. Doing them late works as revision.</small></span></a>` : ''}${n ? `<details class="more"><summary>${q ? `Waiting until you can talk (${n})` : `See ${n === 1 ? 'it' : `all ${n}`}`}</summary>${list.map(b => `<div class="held">${biteRow(b, true)}${S.later[b.id]?.s ? `<button class="x" data-drop="${b.id}" aria-label="Take ${esc(b.title)} off this list">${icon('close')}</button>` : ''}</div>`).join('')}</details>` : ''}`;
+};
 
 function paceLine(){
   const n = behind(), cal = calendarUnit(), cur = current(), lead = cur.n - cal.n;
@@ -35,27 +36,54 @@ function paceLine(){
 // The plan is a minimum to stay on schedule, never a limit: past it, the bar simply keeps its marker and grows.
 const goalBar = () => { const m = Math.round(weekMinutes()), h = m/60, max = Math.max(300, m*1.1), t = m < 60 ? m + ' min' : h.toFixed(1) + ' h'; return `<div class="wk"><div class="wkb" role="img" aria-label="${m} minutes this week"><i style="width:${m/max*100}%"></i><em style="left:${240/max*100}%"></em></div><p>${h >= 4 ? `<b>${t}</b> this week. That's past the plan, and everything extra counts.` : `<b>${t}</b> this week. The plan needs about 3 to 4 hours. Do as much more as you like.`}</p></div>`; };
 
+const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+const row = (v, e, n) => `<div class="ph"><button class="pv" data-show="${esc(fill(v))}" data-en="${esc(fill(e))}"><b lang="vi">${esc(fill(v))}</b><span>${esc(fill(e))}</span>${n && S.settings.north ? `<small>North: <span lang="vi">${esc(n)}</span></small>` : ''}</button>${speaker(v)}</div>`;
+// Whole words first, so "no" finds không before it finds "noisy". Tone marks are optional.
+function lookup(q, max = 60){
+  const seen = new Set(), hit = c => { const t = ` ${plain(c.vi + ' ' + c.en + ' ' + c.north).replace(/[^a-z0-9]+/g, ' ')} `; return t.includes(` ${q} `) ? 2 : t.includes(q) ? 1 : 0; };
+  return [...C.cards.values(), ...C.kit.groups.flatMap(g => g.items.map(([v,e]) => ({vi:v, en:e, north:''})))].map(c => [hit(c), c]).filter(([h, c]) => h && !seen.has(plain(c.vi)) && seen.add(plain(c.vi))).sort((a,b) => b[0]-a[0]).slice(0, max).map(x => x[1]);
+}
+const GRAM = ['Sentences','Questions and answers','People and requests','Counting','Time and stories','Small words'];
+
+// Help without leaving the activity: search every word, or reread this unit's lessons.
+export function helpBox(u){
+  const d = document.createElement('dialog'); d.className = 'dlg wide help';
+  d.innerHTML = `<button class="cl" aria-label="Close">${icon('close')}</button><div class="hb"></div>`; document.body.append(d); d.querySelector('.cl').onclick = () => d.close(); d.onclose = () => d.remove(); d.showModal();
+  const box = $(d, '.hb'), ls = [...(u ? u.bites.filter(b => b.type === 'lesson') : []), ...C.units.flatMap(x => x === u ? [] : x.bites.filter(b => b.type === 'lesson' && b.data.g))];
+  const lesson = b => `<button class="bite" data-l="${b.id}"><span class="bi">${icon('book')}</span><span class="bt"><b>${esc(b.title)}</b>${b.data.g ? `<span class="pat">${esc(b.data.g)}</span>` : ''}</span></button>`;
+  const home = (q0 = '') => {
+    box.innerHTML = `<h2>Look it up</h2><label class="nt" for="hq">A word, in English or Vietnamese, or a grammar idea</label><input id="hq" type="search" autocomplete="off" placeholder="bill, không, how to ask…"><div class="hr"></div>`;
+    const inp = $(box, '#hq'), out = $(box, '.hr');
+    const draw = () => { const q = plain(inp.value.trim()), hits = q ? lookup(q, 25) : [], gs = q ? ls.filter(b => plain(`${b.title} ${b.data.g || ''} ${b.data.topic || ''} ${b.data.body.map(k => JSON.stringify(k)).join(' ')}`).includes(q)).slice(0, 5) : [];
+      out.innerHTML = q ? (hits.length || gs.length ? hits.map(c => row(c.vi, c.en, c.north)).join('') + (gs.length ? `<h2>Lessons</h2>${gs.map(lesson).join('')}` : '') : '<p>No match. Try one shorter word.</p>') : u ? `<h2>Lessons in this checkpoint</h2>${ls.filter(b => b.unit === u.id).map(lesson).join('')}${u.cards.length ? `<h2>Its words</h2>${u.cards.map(c => row(c[0], c[1], c[3])).join('')}` : ''}` : '';
+      $$(out, '[data-l]').forEach(b => b.onclick = () => { const x = C.bites.get(b.dataset.l), q1 = inp.value; box.innerHTML = `<button class="back link">${icon('back')} Back to search</button><div class="hl"></div>`; SCREENS.lesson($(box, '.hl'), x, () => home(q1)); $(box, '.hl [data-done]').textContent = 'Back to search'; $(box, '.back').onclick = () => home(q1); d.scrollTo(0, 0); }); };
+    inp.value = q0; inp.oninput = draw; draw();
+  };
+  home();
+}
+
 export const VIEWS = {
   today(el, go){
     const {u, now, ahead} = todayList(), due = dueIds().length, trip = diff(today(), tripDate()), list = now.length ? now : upcoming(5), more = now.length ? upcoming(now.length + 5).filter(b => !now.includes(b)) : [];
     const allDone = !list.length;
-    el.innerHTML = `<section class="band"><div class="in"><div class="hello"><p class="date">${fromIso(today()).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'})}</p><h1>${trip > 0 ? `${trip} days to Vietnam` : trip === 0 ? 'Today is the day' : 'Welcome back'}</h1><p>Checkpoint ${u.n} of ${C.units.length}: <a href="#unit-${u.id}">${esc(u.title)}</a>. Finish it by ${fromIso(u.to).toLocaleDateString('en-US',{weekday:'long'})}, ${nice(u.to)}. ${paceLine()}</p></div>${floor()}</div></section>
-      <div class="in two"><section class="gap"><h2>How long have you got?</h2><div class="chips" role="group" aria-label="Minutes available">${[2,5,10,20,0].map(m => `<button class="chip" data-m="${m}" aria-pressed="false">${m ? m + ' min' : 'No limit'}</button>`).join('')}</div><div class="sug" aria-live="polite"></div>
+    el.innerHTML = `<section class="band"><div class="in"><div class="hello"><p class="date">${fromIso(today()).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'})}</p><h1>${trip > 0 ? `${trip} days to Vietnam` : trip === 0 ? 'Today is the day' : 'Welcome back'}</h1><p>Checkpoint ${u.n} of ${C.units.length}: <a href="#unit-${u.id}">${esc(u.title)}</a>. Finish it by ${fromIso(u.to).toLocaleDateString('en-US',{weekday:'long'})}, ${nice(u.to)}. ${paceLine()}</p></div>${courseBar()}</div></section>
+      <div class="in two"><section class="gap"><h2>How long have you got?</h2><div class="chips" role="group" aria-label="Minutes available">${[2,5,10,20,0].map(m => `<button class="chip" data-m="${m}" aria-pressed="false">${m ? m + ' min' : 'No limit'}</button>`).join('')}</div><div class="sug" aria-live="polite"></div>${talkBox()}
       <a class="feedlink" href="#scroll">${icon('scroll')}<span><b>Scroll in Vietnamese</b><small>Same thumb movement as Reels, for as long as you like</small></span></a></section>
-      <section><h2>${allDone ? 'All done here' : now.length ? 'Today' : ahead ? 'A head start' : 'Today is done. Keep going'}</h2>${due ? `<a class="bite" href="#review"><span class="bi">${icon('cards')}</span><span class="bt"><b>Review ${due} card${due > 1 ? 's' : ''}</b><small>Spaced repetition · ${Math.max(1, Math.ceil(due/6))} min</small></span></a>` : ''}${list.map(biteRow).join('')}${allDone && !due ? '<p>You finished the whole course. The feed, the Tone lab and Gemini Live never run out.</p>' : ''}${more.length ? `<details class="more"><summary>Want to do more today?</summary>${more.map(biteRow).join('')}</details>` : ''}${goalBar()}${status.state === 'key' ? '<p class="nope"><a href="#progress">Sync has stopped. Connect it again.</a></p>' : ''}</section></div>`;
+      <section><h2>${allDone ? 'All done here' : now.length ? 'Today' : ahead ? 'A head start' : 'Today is done. Keep going'}</h2>${due ? `<a class="bite" href="#review"><span class="bi">${icon('cards')}</span><span class="bt"><b>Review ${due} card${due > 1 ? 's' : ''}</b><small>Spaced repetition · ${Math.max(1, Math.ceil(due/6))} min</small></span></a>` : ''}${list.map(b => biteRow(b)).join('')}${allDone && !due ? '<p>You finished the whole course. The feed, the Tone lab and Gemini Live never run out.</p>' : ''}${more.length ? `<details class="more"><summary>Want to do more today?</summary>${more.map(b => biteRow(b)).join('')}</details>` : ''}${goalBar()}${status.state === 'key' ? '<p class="nope"><a href="#progress">Sync has stopped. Connect it again.</a></p>' : ''}</section></div>`;
     const pickM = m => { try { localStorage.setItem('dvn-gap', m); } catch {} $$(el, '.chip').forEach(c => c.setAttribute('aria-pressed', +c.dataset.m === m)); const s = suggest(m, due), box = $(el, '.sug');
-      const [href, t, sub] = s.kind === 'review' ? [`#review-${s.n}`, `Review ${s.n} card${s.n > 1 ? 's' : ''}`, m ? 'The best use of a short gap' : 'First up, then one activity after another'] : s.kind === 'scroll' ? ['#scroll', 'Scroll in Vietnamese', 'A few cards, no commitment'] : [`#bite-${s.b.id}`, s.b.title, m ? `${TYPE[s.b.type][1]} · ${s.b.min} min` : 'First up, then one activity after another'];
+      const [href, t, sub] = s.kind === 'review' ? [`#review-${s.n}`, `Review ${s.n} card${s.n > 1 ? 's' : ''}`, m ? 'The best use of a short gap' : 'First up, then one activity after another'] : s.kind === 'scroll' ? ['#scroll', 'Scroll in Vietnamese', 'A few cards, no commitment'] : [link(s.b), s.b.title, m ? `${kind(s.b)[1]} · ${s.b.min} min` : 'First up, then one activity after another'];
       box.innerHTML = `<a class="start" href="${href}"><span><small>${esc(sub)}</small><b>${esc(t)}</b></span>${icon('play')}</a>`; };
     let m0 = 5; try { m0 = +(localStorage.getItem('dvn-gap') ?? 5); } catch {}
     $$(el, '.chip').forEach(c => c.onclick = () => pickM(+c.dataset.m)); pickM([0,2,5,10,20].includes(m0) ? m0 : 5);
+    $(el, '#quiet').onchange = e => { setQuiet(e.target.checked); VIEWS.today(el, go); $(el, '#quiet').focus(); };
+    $$(el, '[data-drop]').forEach(b => b.onclick = () => { dropSpeaking(b.dataset.drop); VIEWS.today(el, go); });
     if (!S.settings.welcomed) welcome(el, () => go());
   },
 
   course(el){
-    const pct = Math.round(coursePct()*100);
-    el.innerHTML = `<div class="in page"><h1>The course</h1><p class="lead">24 checkpoints, two a week, Monday–Thursday and Friday–Sunday. Each one you pass lays a tile. ${paceLine()}</p>
-      <div class="cbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress"><i style="width:${pct}%"></i><b>${pct}%</b></div>
-      ${C.course.stages.map((s,i) => `<section class="stage"><h2>${esc(s.title)}</h2><p>${esc(s.goal)}</p><div class="ulist">${s.units.map(id => { const u = C.byId[id], r = required(u), left = r.filter(b => !isDone(b)).reduce((a,b) => a+b.min, 0); return `<a class="urow${passed(u) ? ' ok' : ''}${overdue(u) ? ' late' : ''}" href="#unit-${id}">${tile(u, 52)}<span><b>${u.n}. ${esc(u.title)}</b><small>${range(u)} · ${esc(u.why)}</small></span><em>${passed(u) ? 'Passed ' + S.cp[u.id].score + '%' : overdue(u) ? 'Overdue' : left + ' min' + (isBusy(u) ? ', light' : '')}</em></a>`; }).join('')}</div></section>`).join('')}
+    el.innerHTML = `<div class="in page"><h1>The course</h1><p class="lead">24 checkpoints, two a week, Monday–Thursday and Friday–Sunday. ${paceLine()}</p>
+      ${courseBar()}
+      ${C.course.stages.map((s,i) => `<section class="stage"><h2>${esc(s.title)}</h2><p>${esc(s.goal)}</p><div class="ulist">${s.units.map(id => { const u = C.byId[id], r = required(u), left = r.filter(b => !isDone(b)).reduce((a,b) => a+b.min, 0); return `<a class="urow${passed(u) ? ' ok' : ''}${overdue(u) ? ' late' : ''}" href="#unit-${id}"><span class="bi">${passed(u) ? icon('check') : u.n}</span><span><b>${esc(u.title)}</b><small>${range(u)} · ${esc(u.why)}</small></span><em>${passed(u) ? 'Passed ' + S.cp[u.id].score + '%' : overdue(u) ? 'Overdue' : left + ' min left' + (isBusy(u) ? ', light' : '')}</em></a>`; }).join('')}</div></section>`).join('')}
       <section class="stage"><h2>After the trip</h2><p>There's room for more. Each unit is one small content file, so new stages can be added without touching the site's code.</p></section></div>`;
   },
 
@@ -63,11 +91,11 @@ export const VIEWS = {
     const u = C.byId[id]; if (!u) return go('#course');
     const busy = isBusy(u), lv = need(u), byDay = Array.from({length:u.days}, (_,i) => u.bites.filter(b => b.day === i+1 && b.p <= lv)), extra = u.bites.filter(b => b.p > lv), prev = C.units[u.n-2], next = C.units[u.n];
     const mins = required(u).reduce((a,b) => a+b.min, 0);
-    el.innerHTML = `<div class="in page"><a class="back" href="#course">${icon('back')} Course</a><header class="uh">${tile(u, 96)}<div><p class="date">${range(u)} · ${esc(u.why)}</p><h1>${u.n}. ${esc(u.title)}</h1><p>${mins} minutes over ${u.days} days, plus daily reviews.${passed(u) ? ` <b>Passed with ${S.cp[u.id].score}%.</b>` : ''}</p></div></header>
+    el.innerHTML = `<div class="in page"><a class="back" href="#course">${icon('back')} Course</a><header class="uh"><div><p class="date">${range(u)} · ${esc(u.why)}</p><h1>${u.n}. ${esc(u.title)}</h1><p>${mins} minutes over ${u.days} days, plus daily reviews.${passed(u) ? ` <b>Passed with ${S.cp[u.id].score}%.</b>` : ''}</p></div></header>${passed(u) ? '' : (r => progressBar('This checkpoint', `${r.filter(isDone).length} of ${r.length} activities`, unitPct(u)))(required(u))}
       <h2>By the end you can</h2><ul class="can">${u.can.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
       <label class="sw"><input type="checkbox" id="busy" ${busy ? 'checked' : ''} ${overdue(u) ? 'disabled' : ''}><span><b>Busy week: essentials only</b><small>${overdue(u) ? 'This unit is overdue, so it already shows only the essentials.' : 'Turn on for midterms or travel. Everything else moves to optional.'}</small></span></label>
-      ${byDay.map((bs,i) => bs.length ? `<section class="day"><h2>${fromIso(addDays(u.from, i)).toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric'})}</h2>${bs.map(biteRow).join('')}</section>` : '').join('')}
-      ${extra.length ? `<section class="day"><h2>Optional extras</h2>${extra.map(biteRow).join('')}</section>` : ''}
+      ${byDay.map((bs,i) => bs.length ? `<section class="day"><h2>${fromIso(addDays(u.from, i)).toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric'})}</h2>${bs.map(b => biteRow(b)).join('')}</section>` : '').join('')}
+      ${extra.length ? `<section class="day"><h2>Optional extras</h2>${extra.map(b => biteRow(b)).join('')}</section>` : ''}
       ${u.cards.length ? `<section class="day"><h2>Words in this unit</h2><div class="wl">${u.cards.map(c => `<div>${vi(c[0])}${speaker(c[0])}<span>${esc(fill(c[1]))}</span></div>`).join('')}</div></section>` : ''}
       <section class="day">${notes(u.id)}</section>
       <nav class="pn">${prev ? `<a class="btn" href="#unit-${prev.id}">${icon('back')} ${prev.n}. ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn" href="#unit-${next.id}">${next.n}. ${esc(next.title)}</a>` : ''}</nav></div>`;
@@ -76,8 +104,20 @@ export const VIEWS = {
 
   practice(el){
     const due = dueIds().length, seen = introduced().length;
-    const items = [['#review','cards', due ? `Review ${due} due card${due>1?'s':''}` : 'Reviews', due ? 'The most valuable minutes on this site' : 'Nothing due, but you can practice ahead'],['#scroll','scroll','Scroll in Vietnamese','Quick cards in a feed, for as long as you like'],['#tones','wave','Tone lab','Hear the tones, test your ear and get your voice checked'],['#sound','eye','Sound it out','Type any word and see how to read it'],['#numbers','hash','Number dictation','Prices and numbers at speed'],['#gemini','chat','Gemini Live library','Every conversation prompt, plus a free-talk one'],['#videos','video','Video library','All course videos in one place'],['#mine','pen','My cards',`${S.mine.length} of your own. Add words you meet`]];
+    const items = [['#review','cards', due ? `Review ${due} due card${due>1?'s':''}` : 'Reviews', due ? 'The most valuable minutes on this site' : 'Nothing due, but you can practice ahead'],['#scroll','scroll','Scroll in Vietnamese','Quick cards in a feed, for as long as you like'],['#grammar','blocks','Grammar','Every pattern in one place, with practice'],['#tones','wave','Tone lab','Hear the tones, test your ear and get your voice checked'],['#sound','eye','Sound it out','Type any word and see how to read it'],['#numbers','hash','Number dictation','Prices and numbers at speed'],['#gemini','chat','Gemini Live library','Every conversation prompt, plus a free-talk one'],['#videos','video','Video library','All course videos in one place'],['#mine','pen','My cards',`${S.mine.length} of your own. Add words you meet`]];
     el.innerHTML = `<div class="in page"><h1>Practice</h1><p class="lead">For any gap in the day. None of this is required, and all of it counts. ${seen ? `You've met ${seen} words so far.` : ''}</p><div class="grid">${items.map(([h,i,t,s]) => `<a class="pc" href="${h}">${icon(i)}<b>${t}</b><small>${s}</small></a>`).join('')}</div></div>`;
+  },
+
+  // Every pattern the course teaches, and a quiz on the ones already met.
+  grammar(el, go){
+    const G = C.units.flatMap(u => u.bites.filter(b => b.type === 'lesson' && b.data.g)), met = G.filter(b => isDone(b) || passed(C.byId[b.unit]));
+    el.innerHTML = `<div class="in page"><a class="back" href="#practice">${icon('back')} Practice</a><h1>Grammar</h1><p class="lead">Vietnamese grammar is mostly word order and small words. Verbs never change. These ${G.length} patterns cover the course, and each one arrives in its checkpoint. You can look one up any time.</p>
+      <div class="z">${met.length ? `<button class="btn go" data-q>Practice the ${met.length === 1 ? 'one' : met.length} you've met</button>` : '<p class="hint">Mixed practice opens here once you finish your first grammar lesson, in checkpoint 2.</p>'}</div>
+      ${GRAM.map(t => `<section class="day"><h2>${t}</h2>${G.filter(b => b.data.topic === t).map(b => `<a class="bite${isDone(b) ? ' done' : ''}" href="${link(b)}"><span class="bi">${icon(isDone(b) ? 'check' : 'book')}</span><span class="bt"><b>${esc(b.title)}</b><span class="pat">${esc(b.data.g)}</span><small>Checkpoint ${C.byId[b.unit].n} · ${b.min} min</small></span></a>`).join('')}</section>`).join('')}</div>`;
+    const q = $(el, '[data-q]'); if (q) q.onclick = () => {
+      const z = $(el, '.z'), time = clock(), lines = met.flatMap(b => b.data.body.filter(k => k[0] === 'ex' && !/[…–\/{]/.test(k[1]) && k[1].split(' ').length > 2 && k[1].split(' ').length < 10)), asks = met.flatMap(b => b.data.body.filter(k => k[0] === 'check'));
+      $$(el, '.day').forEach(d => d.hidden = true); run(z, shuffle([...pick(asks, 5).map(k => ({...Q.text([k[1], k[2], k[3]]), why:k[4]})), ...pick(lines, 5).map(k => Q.line([k[1], k[2]]))]), {onEnd: r => { logMinutes(Math.max(.3, time().used), 'study'); VIEWS.grammar(el, go); $(el, '.z').insertAdjacentHTML('afterbegin', `<p class="yes">${r.right} of ${r.total} right first time.</p>`); }});
+    };
   },
 
   tones(el){
@@ -108,8 +148,8 @@ export const VIEWS = {
 
   gemini(el, go){
     const cur = current(); const free = {title:'Free talk', role:'a friendly Saigon local a little older than me', goal:'Chat about whatever comes up: my day, food, the trip, your life in Saigon. Keep the topics changing.', must:['Sao vậy?','Còn anh?','Thiệt hả?'], push:'Teach me one everyday Southern expression per conversation.', min:10};
-    el.innerHTML = `<div class="in page"><a class="back" href="#practice">${icon('back')} Practice</a><h1>Gemini Live library</h1><p>Every prompt lists the words you've covered up to that unit, so the conversation stays at your level.</p><section class="day"><h2>Any time</h2><button class="bite" data-free><span class="bi">${icon('chat')}</span><span class="bt"><b>Free talk</b><small>10 min · uses everything up to checkpoint ${cur.n}</small></span></button></section>${C.units.filter(u => u.gemini?.length).map(u => `<section class="day"><h2>${u.n}. ${esc(u.title)}</h2>${u.bites.filter(b => b.type === 'gemini').map(biteRow).join('')}</section>`).join('')}</div>`;
-    $(el,'[data-free]').onclick = () => { el.innerHTML = `<div class="in page narrow"><a class="back" href="#practice">${icon('back')} Practice</a><div class="z"></div></div>`; geminiView($(el,'.z'), cur, free, geminiPrompt(cur, free, S.settings.name), 10, m => { logMinutes(m || 10, 'fluency'); go('#today'); }); scrollTo(0,0); };
+    el.innerHTML = `<div class="in page"><a class="back" href="#practice">${icon('back')} Practice</a><h1>Gemini Live library</h1><p>Every prompt lists the words you've covered up to that unit, so the conversation stays at your level.</p><section class="day"><h2>Any time</h2><button class="bite" data-free><span class="bi">${icon('chat')}</span><span class="bt"><b>Free talk</b><small>10 min · uses everything up to checkpoint ${cur.n}</small></span></button></section>${C.units.filter(u => u.gemini?.length).map(u => `<section class="day"><h2>${u.n}. ${esc(u.title)}</h2>${u.bites.filter(b => b.type === 'gemini').map(b => biteRow(b)).join('')}</section>`).join('')}</div>`;
+    $(el,'[data-free]').onclick = () => { el.innerHTML = `<div class="in page narrow"><a class="back" href="#practice">${icon('back')} Practice</a><div class="z"></div></div>`; geminiView($(el,'.z'), cur, free, geminiPrompt(cur, free, S.settings.name, quiet()), 10, m => { logMinutes(m || 10, 'fluency'); go('#today'); }, quiet()); scrollTo(0,0); };
   },
 
   videos(el){
@@ -126,10 +166,7 @@ export const VIEWS = {
   phrases(el){
     const all = [...C.cards.values()];
     el.innerHTML = `<div class="in page"><h1>Phrasebook</h1><p class="lead">Your trip kit first, then every word in the course. Tap a phrase to show it full screen to someone.</p><label class="nt" for="find">Search Vietnamese or English</label><input id="find" type="search" autocomplete="off" placeholder="bill, bathroom, ngon…"><div class="kit">${C.kit.groups.map(g => `<section><h2>${esc(g.title)}</h2>${g.items.map(([v,e]) => row(v,e)).join('')}</section>`).join('')}</div><div class="found" hidden></div><section class="allw"><h2>All ${all.length} course words</h2>${C.units.filter(u => u.cards.length).map(u => `<details><summary>${u.n}. ${esc(u.title)}</summary>${u.cards.map(c => row(c[0],c[1],c[3])).join('')}</details>`).join('')}</section></div>`;
-    const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
-    const pool = [...C.kit.groups.flatMap(g => g.items.map(([v,e]) => ({vi:v, en:e, north:''}))), ...all];
-    $(el,'#find').oninput = e => { const q = plain(e.target.value.trim()), f = $(el,'.found'); $(el,'.kit').hidden = $(el,'.allw').hidden = !!q; f.hidden = !q; if (q) { const r = pool.filter(c => plain(c.vi + ' ' + c.en + ' ' + c.north).includes(q)).slice(0, 60); f.innerHTML = r.length ? r.map(c => row(c.vi, c.en, c.north)).join('') : '<p>No match. Try a shorter word, or add it under My cards.</p>'; } };
-    function row(v, e, n){ return `<div class="ph"><button class="pv" data-show="${esc(fill(v))}" data-en="${esc(fill(e))}"><b lang="vi">${esc(fill(v))}</b><span>${esc(fill(e))}</span>${n && S.settings.north ? `<small>North: <span lang="vi">${esc(n)}</span></small>` : ''}</button>${speaker(v)}</div>`; }
+    $(el,'#find').oninput = e => { const q = plain(e.target.value.trim()), f = $(el,'.found'); $(el,'.kit').hidden = $(el,'.allw').hidden = !!q; f.hidden = !q; if (q) { const r = lookup(q); f.innerHTML = r.length ? r.map(c => row(c.vi, c.en, c.north)).join('') : '<p>No match. Try a shorter word, or add it under My cards.</p>'; } };
   },
 
   progress(el, go){
@@ -137,7 +174,7 @@ export const VIEWS = {
     const mx = 300, tot = Object.keys(S.log).reduce((a,d) => a + minutesOn(d), 0), st = {input:0, output:0, study:0, fluency:0}; for (const d in S.log) for (const k in S.log[d]) if (k in st) st[k] += S.log[d][k];
     const sum = Object.values(st).reduce((a,b)=>a+b,0), days = [...Array(7)].filter((_,i) => minutesOn(addDays(weekStart(today()), i)) > 0).length;
     const names = {input:'Listening and reading', output:'Speaking and writing', study:'Words, sounds, grammar', fluency:'Fast practice with known words'};
-    el.innerHTML = `<div class="in page"><h1>Progress</h1><div class="nums"><div><b>${C.units.filter(passed).length}<i>/${C.units.length}</i></b><span>checkpoints</span></div><div><b>${introduced().length}</b><span>words met</span></div><div><b>${strong()}</b><span>words that stuck (a week or more)</span></div><div><b>${(tot/60).toFixed(1)}</b><span>hours in total</span></div><div><b>${days}<i>/7</i></b><span>days this week</span></div></div>
+    el.innerHTML = `<div class="in page"><h1>Progress</h1>${courseBar()}<div class="nums"><div><b>${introduced().length}</b><span>words met</span></div><div><b>${strong()}</b><span>words that stuck (a week or more)</span></div><div><b>${(tot/60).toFixed(1)}</b><span>hours in total</span></div><div><b>${days}<i>/7</i></b><span>days this week</span></div></div>
       <h2>Minutes per week</h2><div class="bars">${wk.map(([w,m]) => `<div class="${w === weekStart(today()) ? 'cur' : ''}"><span>${m || ''}</span><i style="height:${Math.max(m ? 3 : 1, Math.min(100, m/mx*100))}%"></i><small>${nice(w,{month:'numeric',day:'numeric'})}</small></div>`).join('')}</div>
       <h2>Balance</h2>${sum ? `<p>A good course splits time roughly evenly across four kinds of practice.</p><div class="acc">${Object.entries(st).map(([k,v]) => `<div><span>${names[k]}</span><i><b style="width:${v/sum*100}%"></b></i><em>${Math.round(v/sum*100)}%</em></div>`).join('')}</div>` : '<p>Your split between listening, speaking, study and fast practice shows up here after the first few bites.</p>'}
       ${S.talks.length ? `<h2>Conversations</h2>${[...S.talks].reverse().slice(0,8).map(t => `<details><summary>${nice(t.d)}: ${esc(t.title)}</summary><p class="pre">${esc(t.fixes || 'No corrections saved.')}</p></details>`).join('')}` : ''}
@@ -185,6 +222,8 @@ function about(){
   return `<details><summary>Why the Southern accent?</summary><p>Most Vietnamese speakers in the Bay Area have Southern roots, so you can practice here before you fly. Southern speech also has five spoken tones instead of six. Speakers across the country understand it. You learn Northern words by ear in checkpoint 21, and the Northern version sits next to each card.</p></details>
   <details><summary>Why short bites?</summary><p>Spread-out practice beats cramming for language learning. <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/lang.12479" target="_blank" rel="noopener">A 2022 meta-analysis of 48 experiments</a> covers the evidence. Cards come back after 1 day, 3 days, about a week, and then longer, and every card returns once just before the trip.</p></details>
   <details><summary>How does revision work?</summary><p>In four ways. Words come back as cards after 1 day, 3 days, about a week, two weeks, and then every three weeks. Lessons come back in “Build on earlier lessons”, about half a week, a week and a half, and three and a half weeks after you first saw them. Older words are steered back into your Gemini talks, and older conversations return with the text hidden. About a third of each checkpoint is older material.</p></details>
+  <details><summary>What if I can't talk?</summary><p>Tap “I can't talk right now” on Today, or “Can't talk” at the top of any activity. Speaking turns into silent practice of the same material, and the spoken version waits until you can do it, even after you pass the checkpoint. Moving your lips is worth it: in <a href="https://pubmed.ncbi.nlm.nih.gov/20438265/" target="_blank" rel="noopener">a set of memory experiments</a>, people remembered words better after silently mouthing them than after only reading them. It doesn't replace speaking, so clear the list when you get a private minute.</p></details>
+  <details><summary>What if I get stuck?</summary><p>Tap “I'm stuck” under any question to see the answer. It counts as missed, so it comes back later. The Help button at the top of every activity searches all the words and lessons without losing your place.</p></details>
   <details><summary>Why the tone training?</summary><p>Identifying sounds across many voices reliably improves perception, and tones respond well, according to <a href="https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/high-variability-phonetic-training-hvpt-a-metaanalysis-of-l2-perceptual-training-studies/6ABB8C1F32D88D53EA8D05A4565E76F6" target="_blank" rel="noopener">a meta-analysis of this method</a>. That's why the quiz switches voices.</p></details>
   <details><summary>Why repeat the same story three times?</summary><p>Retelling the same thing in less time each round builds speed without new words getting in the way. Many Gemini prompts use it.</p></details>
   <details><summary>What can I expect by March?</summary><p>The plan adds up to about 35 to 40 hours, and you can do as much more as you like. The plan alone is enough to order, bargain, introduce yourself, get around, make small talk and fix misunderstandings. It isn't enough for fast group conversation or the news. For English speakers, Vietnamese is a long road, and this is a strong first stretch.</p></details>
@@ -210,7 +249,7 @@ export function scrollFeed(el, go){
     for (const x of b) { const i = items.push(x) - 1; feed.insertAdjacentHTML('beforeend', `<section class="fi" data-i="${i}"><div class="fc"></div><small class="fn">${i+1}</small></section>`); io.observe(feed.lastElementChild); }
   };
   const draw = (sec, x, i) => { const b = $(sec, '.fc'); if (sec.dataset.d) return; sec.dataset.d = 1;
-    if (x.t === 'c') b.innerHTML = `<p class="ask">Say it, then tap</p><button class="line xl" data-say="${esc(fill(x.c.vi))}" data-peek>${vi(x.c.vi)}</button><p class="en pk">${esc(fill(x.c.en))}</p>${x.c.note ? `<p class="note pk">${esc(x.c.note)}</p>` : ''}`, $$(b,'.pk').forEach(p => p.style.visibility = 'hidden'), $(b,'[data-peek]').addEventListener('click', () => $$(b,'.pk').forEach(p => p.style.visibility = ''));
+    if (x.t === 'c') b.innerHTML = `<p class="ask">${both('Say it, then tap', 'Mouth it, then tap')}</p><button class="line xl" data-say="${esc(fill(x.c.vi))}" data-peek>${vi(x.c.vi)}</button><p class="en pk">${esc(fill(x.c.en))}</p>${x.c.note ? `<p class="note pk">${esc(x.c.note)}</p>` : ''}`, $$(b,'.pk').forEach(p => p.style.visibility = 'hidden'), $(b,'[data-peek]').addEventListener('click', () => $$(b,'.pk').forEach(p => p.style.visibility = ''));
     else if (x.t === 'f') b.innerHTML = `<p class="ask">Good to know</p><p class="fact">${esc(x.f[0])}</p><button class="line xl" data-say="${esc(x.f[1])}">${vi(x.f[1])}</button>`;
     else if (x.t === 'v') { b.innerHTML = `<p class="ask">${esc(x.s[1])}</p><button class="thumb" aria-label="Play ${esc(x.s[1])}"><img src="https://i.ytimg.com/vi/${x.s[0]}/hqdefault.jpg" alt="">${icon('play')}</button><small>${esc(x.s[2])}</small>`; $(b,'.thumb').onclick = e => e.currentTarget.outerHTML = player(x.s[0], x.s[1]); }
     else { const q = x.t === 'tone' ? Q.tone() : pick([Q.read, Q.recall, Q.spell])[0](x.c); if (q.kind === 'tone') { b.innerHTML = '<p class="ask">Ready for a tone?</p><button class="btn go">Play it</button>'; $(b,'button').onclick = () => go1(q); } else go1(q); }

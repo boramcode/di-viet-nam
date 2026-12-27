@@ -1,10 +1,10 @@
 // The screens for each kind of bite. Each returns nothing and calls done(minutes) when finished.
 import {S, save, addCard, grade, today, setNote} from './store.js';
-import {C, geminiPrompt, tripDate, mountMine, sentences} from './plan.js';
+import {C, geminiPrompt, tripDate, mountMine, sentences, keepSpeaking} from './plan.js';
 import {esc, TONES, TONE_KEYS, contour} from './viet.js';
 import {say, playTone, stop, canRecord, recorder} from './audio.js';
 import {toneCheck, toneSet} from './tonecheck.js';
-import {Q, run, vi, fill, speaker, icon, pick, shuffle, cardQ, checkpoint} from './quiz.js';
+import {Q, run, vi, fill, speaker, both, icon, pick, shuffle, cardQ, checkpoint} from './quiz.js';
 
 const $ = (el, s) => el.querySelector(s), $$ = (el, s) => [...el.querySelectorAll(s)];
 const ytUrl = (id, s) => `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1${s ? '&start=' + s : ''}`;
@@ -44,7 +44,7 @@ export const SCREENS = {
     const show = () => {
       if (i >= cs.length) return test();
       const c = cs[i];
-      el.innerHTML = `<div class="meet"><div class="qbar"><i style="width:${i/cs.length*50}%"></i></div><p class="ask">New ${i+1} of ${cs.length}. Listen, then say it twice.</p>
+      el.innerHTML = `<div class="meet"><div class="qbar"><i style="width:${i/cs.length*50}%"></i></div><p class="ask">New ${i+1} of ${cs.length}. ${both('Listen, then say it twice.', 'Listen, then mouth it twice.')}</p>
         <div class="bigcard">${vi(c.vi)}${speaker(c.vi, true)}<p class="en">${esc(fill(c.en))}</p>${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}${c.north && S.settings.north ? `<p class="north">In the North: <button class="w" lang="vi" data-north data-say="${esc(c.north)}">${esc(c.north)}</button></p>` : ''}<button class="link" data-sound="${esc(fill(c.vi))}">Sound it out</button></div>
         <div class="row2"><button class="btn" data-b ${i ? '' : 'disabled'}>Back</button><button class="btn go" data-n>${i === cs.length-1 ? 'Quick test' : 'Next'}</button></div></div>`;
       say(fill(c.vi)); $(el, '[data-n]').onclick = () => { i++; show(); }; $(el, '[data-b]').onclick = () => { i--; show(); };
@@ -105,7 +105,7 @@ export const SCREENS = {
 
   reading(el, b, done){
     const x = b.data;
-    el.innerHTML = `<h1>${esc(x.title)}</h1><p class="scene">${esc(x.intro)}</p><ol class="read">${x.lines.map(([v,e]) => `<li><button class="line" data-peek data-say="${esc(fill(v))}">${vi(v)}</button><span class="tr" hidden>${esc(fill(e))}</span></li>`).join('')}</ol><p class="hint">Read a line aloud, then tap it to hear it and see the meaning.</p><div class="qs"></div>`;
+    el.innerHTML = `<h1>${esc(x.title)}</h1><p class="scene">${esc(x.intro)}</p><ol class="read">${x.lines.map(([v,e]) => `<li><button class="line" data-peek data-say="${esc(fill(v))}">${vi(v)}</button><span class="tr" hidden>${esc(fill(e))}</span></li>`).join('')}</ol><p class="hint">${both('Read a line aloud', 'Read a line with your lips moving')}, then tap it to hear it and see the meaning.</p><div class="qs"></div>`;
     $$(el, '[data-peek]').forEach(l => l.addEventListener('click', () => l.nextElementSibling.hidden = false));
     run($(el, '.qs'), x.q.map(q => Q.text(q)), {retry:false, onEnd: () => done()});
   },
@@ -165,37 +165,53 @@ export const SCREENS = {
     $(el, '[data-done]').onclick = () => run(el, qs, {
       onAnswer: (q, ok) => { if (q.card && !ok) { grade(q.card, 0, tripDate()); } },
       onEnd: r => {
-        const sc = Math.round(r.right / r.total * 100), pass = sc >= 80, old = S.cp[u.id];
+        const sc = Math.round(r.right / r.total * 100), pass = sc >= 80, old = S.cp[u.id], keep = () => { const n = old?.pass ? 0 : keepSpeaking(u); return n ? ` ${n === 1 ? 'One speaking activity is' : `${n} speaking activities are`} saved for when you can talk.` : ''; }, owed = pass ? keep() : '';
         S.cp[u.id] = {score: Math.max(sc, old?.score || 0), pass: pass || !!old?.pass, t: old?.pass ? old.t : Date.now()}; save();
-        if (pass) return done(null, `${sc}%. That tile is yours.`);
+        if (pass) return done(null, `You got ${sc}%.${owed}`);
         el.innerHTML = `<div class="fin"><h1>${sc}%</h1><p>You need 80% to pass. The ${r.missed.length} you missed are in today's reviews. Do those, then try again whenever you like.</p><div class="missed">${r.missed.filter(q => q.card).map(q => { const c = C.cards.get(q.card); return `<div>${vi(c.vi)}${speaker(c.vi)}<span>${esc(fill(c.en))}</span></div>`; }).join('')}</div>
           <div class="stack"><button class="btn go wide" data-again>Try again now</button><button class="btn wide" data-any>Move on anyway</button></div></div>`;
         $(el, '[data-again]').onclick = () => SCREENS.check(el, b, done);
-        $(el, '[data-any]').onclick = () => { S.cp[u.id].pass = true; S.cp[u.id].soft = true; save(); done(null, `${sc}%. Marked as done. Come back to it when you have time.`); };
+        $(el, '[data-any]').onclick = () => { const o = keep(); S.cp[u.id].pass = true; S.cp[u.id].soft = true; save(); done(null, `${sc}%. Marked as done. Come back to it when you have time.${o}`); };
       }
     });
   }
+};
+
+// The same material with no voice: a conversation as word tiles, tones as marks, a Gemini talk as text.
+export const SILENT = {
+  shadow(el, b, done){
+    const x = b.data, mine = x.lines.map((l,i) => [l, x.lines[i-1]]).filter(([l]) => l[0] === x.you && fill(l[1]).split(' ').length > 1);
+    el.innerHTML = `<h1>${esc(b.title)}</h1><p class="scene">${esc(x.scene)}</p><p>You see what the other person says and what you want to answer. Build your line, then mouth it, following the melody.</p>${footer('Start')}`;
+    $(el, '[data-done]').onclick = () => run(el, mine.map(([l, p]) => ({...Q.line([l[1], l[2]]), ask:'Build your reply', big:`${p && p[0] !== x.you ? `<div class="prev"><b>${esc(p[0])}</b><span>${vi(p[1])}</span>${speaker(p[1])}</div>` : ''}<span class="en">${esc(fill(l[2]))}</span>`})), {onEnd: r => done(null, `${r.right} of ${r.total} right first time.`)});
+  },
+  say(el, b, done){
+    const n = C.byId[b.unit].n, all = [...C.cards.values()].filter(c => c.unit !== 'mine' && /^\p{L}+( \p{L}+)?$/u.test(c.vi)), qs = [...pick(all.filter(c => c.unit === b.unit), 6), ...pick(all.filter(c => C.byId[c.unit].n < n), 4)].map(Q.spell);
+    el.innerHTML = `<h1>${esc(b.title)}</h1><p>The letters are the same and only the tone marks change. Pick the right word, then mouth it and draw its pitch in the air.</p>${footer('Start')}`;
+    $(el, '[data-done]').onclick = () => run(el, shuffle(qs), {onEnd: r => done(null, `${r.right} of ${r.total} right first time.`)});
+  },
+  gemini(el, b, done){ const u = C.byId[b.unit], g = b.data; geminiView(el, u, g, geminiPrompt(u, g, S.settings.name, true), b.min, done, true); }
 };
 
 export const notes = (id, ph = 'Anything you want to remember') => `<label class="nt" for="note-${id}">Your notes</label><textarea id="note-${id}" data-note="${id}" rows="3" placeholder="${esc(ph)}">${esc(S.notes[id] || '')}</textarea>`;
 export const bindNotes = el => $$(el, '[data-note]').forEach(t => t.oninput = () => setNote(t.dataset.note, t.value));
 
 // Shared by unit bites and the free-talk library.
-export function geminiView(el, u, g, prompt, min, done){
+export function geminiView(el, u, g, prompt, min, done, typed){
+  const end = typed ? 'Type' : 'Say';
   el.innerHTML = `<h1>${esc(g.title)}</h1><p class="lead"><b>Gemini plays</b> ${esc(g.role)}.</p><p>${esc(g.goal)}</p><h2>Try to use</h2><p class="must">${g.must.map(m => /^Everything /.test(m) ? esc(m) : `<button class="w" lang="vi" data-say="${esc(m)}">${esc(m)}</button>`).join(' ')}</p>
-    <ol class="steps"><li><b>Copy the prompt.</b><button class="btn go" data-copy>${icon('copy')} Copy prompt</button></li><li><b>Paste it into a new Gemini chat and send it.</b><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">${icon('ext')} Open Gemini</a></li><li><b>In that same chat on your phone, tap the Live button</b> and start talking.</li><li><b>Say “kết thúc” when you're finished.</b> Then end Live and read the corrections in the chat.</li></ol>
+    <ol class="steps"><li><b>Copy the prompt.</b><button class="btn go" data-copy>${icon('copy')} Copy prompt</button></li><li><b>Paste it into a new Gemini chat and send it.</b><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">${icon('ext')} Open Gemini</a></li>${typed ? '<li><b>Type your replies in Vietnamese</b>, right there in the chat. No microphone needed.</li><li><b>Type “kết thúc” when you\'re finished</b> and read the corrections.</li>' : '<li><b>In that same chat on your phone, tap the Live button</b> and start talking.</li><li><b>Say “kết thúc” when you\'re finished.</b> Then end Live and read the corrections in the chat.</li>'}</ol>
     <details><summary>See the full prompt</summary><pre class="prompt" tabindex="0">${esc(prompt)}</pre></details>
     <div class="timer"><button class="btn" data-timer>Start ${min}-minute timer</button><span aria-live="polite"></span></div>
-    <p class="hint">Gemini turns your speech into text before it answers, so it can understand you even when a tone was off. Use it for conversation, and use the Tone lab for tones.</p>
-    <h2>After you talk</h2><p>Paste Gemini's corrections here, one per line, as <b>Vietnamese = English</b>. Each line becomes a review card.</p>
+    <p class="hint">${typed ? 'You can type without tone marks, and Gemini will write them back for you. To type them yourself, add the Vietnamese keyboard: on an iPhone in Settings › General › Keyboard › Keyboards, on a Mac in System Settings › Keyboard › Input Sources.' : 'Gemini turns your speech into text before it answers, so it can understand you even when a tone was off. Use it for conversation, and use the Tone lab for tones.'}</p>
+    <h2>${typed ? 'Afterwards' : 'After you talk'}</h2><p>Paste Gemini's corrections here, one per line, as <b>Vietnamese = English</b>. Each line becomes a review card.</p>
     <textarea id="fixes" rows="4" placeholder="Em muốn uống cà phê = I want to drink coffee"></textarea><p class="made" aria-live="polite"></p>${footer('Save and finish')}`;
   let tick;
   $(el, '[data-copy]').onclick = async e => { const bt = e.currentTarget; try { await navigator.clipboard.writeText(prompt); bt.innerHTML = `${icon('check')} Copied`; } catch { const d = $(el, 'details'); d.open = true; const r = document.createRange(); r.selectNodeContents($(el, '.prompt')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); bt.textContent = 'Selected. Copy it by hand'; } };
-  $(el, '[data-timer]').onclick = e => { let left = min*60; e.target.hidden = true; const o = $(el, '.timer span'); clearInterval(tick); const show = () => { o.textContent = left > 0 ? `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} left` : 'Time. Say “kết thúc” when you reach a good stopping point.'; if (left-- <= 0 || !el.isConnected) clearInterval(tick); }; show(); tick = setInterval(show, 1000); };
+  $(el, '[data-timer]').onclick = e => { let left = min*60; e.target.hidden = true; const o = $(el, '.timer span'); clearInterval(tick); const show = () => { o.textContent = left > 0 ? `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} left` : `Time. ${end} “kết thúc” when you reach a good stopping point.`; if (left-- <= 0 || !el.isConnected) clearInterval(tick); }; show(); tick = setInterval(show, 1000); };
   $(el, '[data-done]').onclick = () => {
     clearInterval(tick); const txt = $(el, '#fixes').value, made = parseFixes(txt);
     made.forEach(m => { S.mine.push(m); }); mountMine(); made.forEach(m => addCard('mine:' + m.vi));
-    S.talks.push({t:Date.now(), d:today(), title:g.title, fixes:txt.trim().slice(0, 2000)}); save();
+    S.talks.push({t:Date.now(), d:today(), title:g.title + (typed ? ' (typed)' : ''), fixes:txt.trim().slice(0, 2000)}); save();
     done(min, made.length ? `${made.length} correction${made.length > 1 ? 's' : ''} added to your reviews.` : 'Conversation logged.');
   };
 }

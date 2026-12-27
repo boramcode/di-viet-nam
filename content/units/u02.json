@@ -29,7 +29,7 @@
    ["check","Which letter is ăn's first letter?",["a with a tone","a short a, its own letter","a long a"],1,"The curved hat makes it a different, shorter vowel. It is not a tone mark."],
    ["check","Your lips for ư should be…",["rounded","spread, like a smile","closed"],1,"Rounding turns it into u, which is a different word."]
   ]},
-  {"day":2,"min":6,"title":"You, I, and the family trick","body":[
+  {"day":2,"min":6,"title":"You, I, and the family trick","topic":"People and requests","g":"words for you and I, picked by age","body":[
    ["p","Vietnamese has no single word for \"you\". You call people by family words, based on their age compared with yours. The same word can mean I or you, depending on who is talking."],
    ["table",["They look…","Call them","Call yourself"],[["Your age","[[bạn]]","[[mình]]"],["A bit older, man","[[anh]]","[[em]]"],["A bit older, woman","[[chị]]","[[em]]"],["Parents' age, man","[[chú]]","[[con]]"],["Parents' age, woman","[[cô]]","[[con]]"],["Clearly younger","[[em]]","anh or chị"]]],
    ["ex","Anh khỏe không?","How are you? (to an older guy)"],

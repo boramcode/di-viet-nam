@@ -30,6 +30,17 @@
    ["p","To find something, use thing + [[ở đâu]]. To describe where it is, use ở + position: [[ở gần chợ]], [[ở bên trái]]."],
    ["tip","trái means left, and it's also the counter for fruit. Context makes it clear."],
    ["check","The driver should turn left. You say…",["Quẹo phải","Quẹo trái","Đi thẳng"],1,"trái is left. phải is right, as in \"right, correct\"."]
+  ]},
+  {"day":2,"min":5,"title":"Need to, have to, should, can","topic":"Sentences","g":"who + cần / phải / nên + verb · verb + được","body":[
+   ["p", "These go straight in front of the verb, like [[muốn]]. The exception is [[được]], can, which comes after."],
+   ["table", ["Word", "Meaning", "Example"], [["cần", "need to", "[[Em cần đi sân bay]] I need to go to the airport"], ["phải", "have to", "[[Em phải đi rồi]] I have to go now"], ["nên", "should", "[[Mình nên đi sớm]] We should go early"], ["… được", "can, it's possible", "[[Đi bộ được]] You can walk there"]]],
+   ["ex", "Dạ, em phải đi rồi. Cảm ơn anh!", "I have to go now. Thank you!", "A polite way to end any chat."],
+   ["ex", "Đi bộ tới đó được không?", "Can I walk there?"],
+   ["p", "For a skill you've learned, use [[biết]]: [[Em biết chạy xe máy]], I can ride a motorbike."],
+   ["p", "**Before** a verb, được means \"allowed to\". You'll see it on signs: [[Không được hút thuốc]], no smoking."],
+   ["tip", "phải has three jobs: have to, right (the side) and correct. [[Quẹo phải]] is about the side, and [[dạ phải]] means \"that's right\"."],
+   ["check", "\"I have to go back to the hotel\" is…", ["Em về phải khách sạn", "Em phải về khách sạn", "Em về khách sạn phải"], 1, "phải goes before the verb. về means going back to where you're staying, so use it for your hotel."],
+   ["check", "You want to know if you can sit somewhere. You ask…", ["Được không ngồi đây?", "Ngồi đây được không?", "Ngồi đây phải không?"], 1, "The action first, then được không. The last one asks \"You're sitting here, right?\""]
   ]}
  ],
  "videos":[

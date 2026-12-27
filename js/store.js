@@ -1,6 +1,6 @@
 // Everything the learner does lives here, in this browser only.
 const KEY = 'di-viet-nam-v1';
-const blank = () => ({v:1, done:{}, cp:{}, cards:{}, log:{}, busy:{}, mine:[], talks:[], tones:{}, notes:{}, base:0, epoch:0, gone:{}, noteT:{}, busyT:{}, setT:0, say:{},
+const blank = () => ({v:1, done:{}, cp:{}, cards:{}, log:{}, busy:{}, mine:[], talks:[], tones:{}, notes:{}, base:0, epoch:0, gone:{}, noteT:{}, busyT:{}, setT:0, say:{}, later:{}, hush:{},
   settings:{name:'', showTones:true, north:true, rate:.85, trip:'', welcomed:false}});
 export let S = load();
 let saveFail = false;
@@ -18,6 +18,15 @@ export function setPref(k, v){ S.settings[k] = v; S.setT = Date.now(); save(); }
 export function setBusy(id, on){ S.busy[id] = on; S.busyT[id] = Date.now(); save(); }
 export function setNote(id, t){ S.notes[id] = t; S.noteT[id] = Date.now(); save(); }
 export function dropMine(vi){ S.mine = S.mine.filter(m => m.vi !== vi); delete S.cards['mine:' + vi]; S.gone[vi] = Date.now(); save(); }
+
+// "I can't talk right now" belongs to this device, not to your progress. It ends at 4 in the morning, so a forgotten switch never hides speaking for good.
+const QUIET = 'dvn-quiet'; let quietTo = 0; try { quietTo = +localStorage.getItem(QUIET) || 0; } catch {}
+export const quiet = () => quietTo > Date.now();
+export function setQuiet(on){
+  const d = new Date(); if (d.getHours() >= 4) d.setDate(d.getDate()+1); d.setHours(4,0,0,0); quietTo = on ? +d : 0;
+  try { localStorage.setItem(QUIET, quietTo); } catch {} document.body.classList.toggle('quiet', on);
+}
+addEventListener('storage', e => { if (e.key === QUIET) { quietTo = +e.newValue || 0; document.body.classList.toggle('quiet', quiet()); } });
 
 export const pad = n => String(n).padStart(2,'0');
 export const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -79,6 +88,8 @@ export function importCode(txt){
   for (const d in n.log) { const a = S.log[d] || {}; for (const s in n.log[d]) a[s] = Math.max(a[s] || 0, n.log[d][s]); S.log[d] = a; }
   for (const k in n.tones) if (!S.tones[k] || n.tones[k].n > S.tones[k].n) S.tones[k] = n.tones[k];
   for (const k in n.say) if (!S.say[k] || n.say[k].n > S.say[k].n) S.say[k] = n.say[k];
+  for (const k in n.later) if (!S.later[k] || n.later[k].t > S.later[k].t) S.later[k] = n.later[k];
+  for (const k in n.hush) S.hush[k] ||= n.hush[k];
   for (const k in n.notes) if (!S.notes[k] && !S.noteT[k] || (n.noteT[k]||0) > (S.noteT[k]||0)) { S.notes[k] = n.notes[k]; S.noteT[k] = n.noteT[k] || 0; }
   for (const k in n.gone) S.gone[k] = Math.max(S.gone[k]||0, n.gone[k]);
   const seen = new Set(S.mine.map(m => m.vi)); for (const m of n.mine) if (m && typeof m.vi === 'string' && !seen.has(m.vi)) S.mine.push(m);

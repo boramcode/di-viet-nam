@@ -28,6 +28,15 @@
    ["tip","Emergency numbers in Vietnam: **113** police, **114** fire, **115** ambulance. Vietnam plans to merge all three into 113 during 2027, so check before you fly and save your hotel's number too."],
    ["check","How do you \"take\" medicine in Vietnamese?",["ăn thuốc","uống thuốc","lấy thuốc"],1,"You drink it, pill or not."],
    ["check","Someone has collapsed. You shout…",["Giúp em với, nha!","Cứu với! Gọi cấp cứu!","Xin lỗi!"],1,"cứu is rescue. cấp cứu is emergency medical care."]
+  ]},
+  {"day":2,"min":4,"title":"Do it, don't, let's","topic":"People and requests","g":"verb + đi · đừng + verb · verb + giùm em","body":[
+   ["p", "There's no special command form. A small word before or after the verb sets the tone."],
+   ["table", ["Pattern", "Feeling", "Example"], [["verb + đi", "go ahead", "[[Ăn đi!]] Eat!"], ["đừng + verb", "don't", "[[Đừng lo!]] Don't worry!"], ["verb + giùm em", "please, for me", "[[Coi giùm em]] Take a look for me"], ["verb + nha", "OK?", "[[Đi ăn nha!]] Let's go eat!"]]],
+   ["ex", "Ngồi đi con.", "Have a seat, dear.", "You'll hear this from older people. It's warm, not bossy."],
+   ["ex", "Đừng ăn đồ cay nha.", "Don't eat spicy food, OK?"],
+   ["ex", "Mình đi thôi!", "Let's go!"],
+   ["check", "The pharmacist tells you not to drink coffee. You hear…", ["Đừng uống cà phê nha", "Không uống cà phê hả?", "Chưa uống cà phê"], 0, "In speech, đừng tells someone not to do something. Signs and labels often use không or không được. The second option asks \"You don't drink coffee?\""],
+   ["check", "\"Ăn đi!\" means…", ["Let's leave and eat later", "Go ahead, eat!", "I already ate"], 1, "At the end of a command, đi is a friendly push."]
   ]}
  ],
  "videos":[
