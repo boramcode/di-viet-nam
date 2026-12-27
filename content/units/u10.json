@@ -1,0 +1,61 @@
+{
+ "id":"u10","title":"The question machine",
+ "can":["Turn any sentence into a yes/no question","Ask who, what, where, when, why and how","Answer yes and no like a native speaker"],
+ "cards":[
+  ["có…không?","yes/no question frame","Wrap it around the verb: Anh có thích cà phê không?"],
+  ["phải không?","right? isn't it?"],
+  ["…chưa?","…yet?","Ăn cơm chưa? = Have you eaten yet? It's also a friendly hello."],
+  ["rồi","already","The yes answer to a chưa question."],
+  ["chưa","not yet","Kinder than không for things you might still do."],
+  ["ai","who"],
+  ["ở đâu","where"],
+  ["đi đâu","going where"],
+  ["chừng nào","when","","bao giờ"],
+  ["tại sao","why","Short form: sao."],
+  ["tại vì","because","vì on its own is fine too."],
+  ["làm sao","how (to do something)","","làm thế nào"],
+  ["nào","which","Goes after the noun: món nào = which dish."],
+  ["được","can, OK, able to","After the verb: nói được = can speak."],
+  ["được không?","is it OK? can I?"],
+  ["đúng rồi","that's right"],
+  ["hỏi","to ask","Its tone mark is also named hỏi."],
+  ["trả lời","to answer"]
+ ],
+ "lessons":[
+  {"day":1,"min":6,"title":"Questions keep their word order","body":[
+   ["p","In English, words jump around: \"You go where?\" becomes \"Where do you go?\" In Vietnamese they stay put. Say the statement and put the question word where the answer will go."],
+   ["ex","Em sống ở California.","I live in California."],["ex","Em sống ở đâu?","Where do you live?"],
+   ["ex","Anh ăn phở.","You're eating phở."],["ex","Anh ăn gì?","What are you eating?"],
+   ["p","Two exceptions: [[tại sao]] always goes at the front, and [[chừng nào]] goes at the front when you ask about the future."],
+   ["ex","Chừng nào em đi Việt Nam?","When are you going to Vietnam?","With the time word at the front, it's about the future."],
+   ["check","Make a question about the bold part: Chị Lan mua **áo**.",["Gì chị Lan mua?","Chị Lan mua gì?","Chị Lan gì mua?"],1,"gì sits exactly where áo was."]
+  ]},
+  {"day":2,"min":5,"title":"There is no single yes","body":[
+   ["p","Answer with the verb or adjective from the question. Add dạ to be polite."],
+   ["table",["Question","Yes","No"],[["Anh có thích phở không?","Dạ, thích.","Dạ, không thích."],["Em ăn chưa?","Dạ, ăn rồi.","Dạ, chưa."],["Em là sinh viên, phải không?","Dạ, phải.","Dạ, không phải."],["Ngồi đây được không?","Được.","Không được."]]],
+   ["tip","For life events people might still have, say chưa and not không. \"Are you married?\" \"Dạ, chưa.\" A flat không sounds like never."],
+   ["check","Em ăn cơm chưa? You have. You say…",["Dạ, có.","Dạ, ăn rồi.","Dạ, phải."],1,"A chưa question is answered with rồi or chưa."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"VIQ8b1mKk7w","title":"Yes/no questions (Southern)","ch":"Learn Vietnamese With SVFF","sec":650,"core":true,"do":"For each pattern, make one question you'd ask a new friend."},
+  {"day":2,"yt":"XKj0TebQLCs","title":"Tag questions with phải không","ch":"Learn Vietnamese With SVFF","sec":314,"core":true,"do":"Turn three facts about yourself into phải không questions."},
+  {"day":3,"yt":"Veo2LrlZ1ic","title":"Question words (Southern)","ch":"Learn Vietnamese With SVFF","sec":803,"core":true,"do":"Good for a longer lunch. Skip any part you already know."}
+ ],
+ "drill":{"day":3,"kind":"tones","min":4,"title":"Tone ear training"},
+ "dialogue":{"day":2,"title":"Twenty questions","scene":"Vy is curious about your trip.","you":"Mình","lines":[
+   ["Vy","Bạn ăn cơm chưa?","Have you eaten yet?"],
+   ["Mình","Mình ăn rồi. Còn bạn?","I have. And you?"],
+   ["Vy","Chưa. Chừng nào bạn đi Việt Nam?","Not yet. When are you going to Vietnam?"],
+   ["Mình","Tháng ba. Bạn có muốn đi không?","In March. Do you want to go?"],
+   ["Vy","Muốn chứ! Bạn đi với ai?","Of course! Who are you going with?"],
+   ["Mình","Mình đi với một người bạn. Sao bạn hỏi?","I'm going with a friend. Why do you ask?"],
+   ["Vy","Tại vì mình muốn ăn bánh mì ở Sài Gòn!","Because I want to eat bánh mì in Saigon!"]],
+  "q":[["Has Vy eaten?",["Yes","Not yet","She doesn't say"],1],["When is the trip?",["In March","In February","Tomorrow"],0]]},
+ "reading":{"day":3,"title":"Text messages","intro":"Read the chat aloud. Every line ends in a question or answers one.","lines":[["Em đang ở đâu?","Where are you?"],["Em ở quán cà phê.","I'm at the café."],["Quán nào?","Which café?"],["Quán gần trường, anh biết không?","The one near school, do you know it?"],["Biết rồi. Chừng nào em về?","I know it. When are you heading home?"],["Chưa biết. Tại sao anh hỏi?","Not sure yet. Why do you ask?"]],
+  "q":[["Where is em?",["At school","At a café","At home"],1]]},
+ "build":[["anh có thích cà phê không","Do you like coffee?"],["em ăn cơm chưa","Have you eaten yet?"],["nhà vệ sinh ở đâu","Where is the bathroom?"],["chừng nào chị đi Việt Nam","When are you going to Vietnam?"],["em ngồi đây được không","Can I sit here?"]],
+ "gemini":[
+  {"day":3,"min":8,"title":"You only get questions","role":"someone with a secret job","goal":"I have to find out your job, city, age and favorite food by asking questions in Vietnamese. You answer in short sentences.","must":["có…không?","ở đâu","tại sao","phải không?"],"push":"Don't volunteer anything I didn't ask for."},
+  {"day":4,"min":10,"title":"Rapid interview","role":"a radio host interviewing a student who is learning Vietnamese","goal":"You ask me ten quick questions that mix có…không, chưa, phải không and the question words. I answer with full short sentences. Then we switch and I interview you.","must":["Dạ, rồi","Dạ, chưa","Tại vì…"],"push":"If I answer with a bare có when it doesn't fit, stop me and have me answer with the verb."}]
+}

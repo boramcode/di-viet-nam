@@ -1,0 +1,34 @@
+{
+ "id":"u22","title":"Rehearsal: arrival day",
+ "can":["Get from the plane to dinner in Vietnamese"],
+ "cards":[
+  ["em đi du lịch","I'm here as a tourist"],
+  ["em ở hai tuần","I'm staying for two weeks","Change the number to match your trip."],
+  ["hành lý","luggage"],
+  ["nhập cảnh","immigration (entering the country)"]
+ ],
+ "lessons":[
+  {"day":1,"min":4,"title":"Your first three hours","body":[
+   ["p","Only four new words this week. Everything else is a rerun. Say each line before you tap to hear it."],
+   ["ex","Dạ, em đi du lịch. Em ở hai tuần.","I'm here as a tourist. I'm staying two weeks."],
+   ["ex","Anh ơi, cho em tới khách sạn này.","Please take me to this hotel."],
+   ["ex","Em có đặt phòng, tên {name}.","I have a booking under {name}."],
+   ["ex","Gần đây có quán nào ngon không?","Is there a good place to eat nearby?"],
+   ["check","\"Is there … nearby?\" starts with…",["Gần đây có…","Ở đâu có…","Bao xa…"],0,"gần đây = near here."]
+  ]}
+ ],
+ "videos":[
+  {"day":2,"yt":"wUVtlBWp-6s","title":"Slow vlog: a day in Saigon","ch":"Lil' Chào","sec":650,"core":true,"do":"Treat this as a study break. Just listen."},
+  {"day":3,"yt":"fAdYuImT7xQ","title":"Airport phrases","ch":"Learn Vietnamese With SVFF","sec":730,"do":"Only if you have time. Skip to the parts you need."}
+ ],
+ "dialogue":{"day":2,"title":"Front desk tip","scene":"You've dropped your bags and you're hungry.","you":"Em","lines":[
+   ["Em","Chị ơi, gần đây có quán nào ngon không?","Is there a good place to eat nearby?"],
+   ["Lễ tân","Dạ có. Mình ra cửa, quẹo phải, đi thẳng một chút.","Yes. Go out the door, turn right, straight a little."],
+   ["Em","Quán đó bán gì vậy chị?","What do they sell?"],
+   ["Lễ tân","Dạ, cơm tấm. Ngon mà rẻ lắm!","Broken rice. Good and very cheap!"],
+   ["Em","Quẹo phải rồi đi thẳng, đúng không?","Turn right then straight, correct?"],
+   ["Lễ tân","Dạ đúng rồi!","That's right!"]],
+  "q":[["Which way do you turn?",["Left","Right","You don't"],1]]},
+ "build":[["em đi du lịch hai tuần","I'm traveling for two weeks"],["gần đây có quán nào ngon không","Is there a good place nearby?"]],
+ "gemini":[{"day":3,"min":10,"title":"Plane to dinner","role":"in order: an airport officer, a driver, a hotel receptionist and a street-food cook","goal":"I go through my whole arrival day without stopping. You move to the next person as soon as each scene is done.","must":["Em đi du lịch","Cho em tới…","Em có đặt phòng","Cho em một dĩa cơm tấm"],"push":"No English at all. If I freeze, wait five seconds, then repeat more simply."}]
+}

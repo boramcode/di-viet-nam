@@ -1,0 +1,43 @@
+{
+ "id":"u12","title":"Time and days",
+ "can":["Tell the time","Name the days","Make a simple plan"],
+ "cards":[
+  ["bây giờ","now"],
+  ["mấy giờ rồi?","what time is it?"],
+  ["giờ","o'clock, hour"],
+  ["hôm nay","today"],
+  ["hôm qua","yesterday"],
+  ["ngày mai","tomorrow"],
+  ["buổi sáng","morning"],
+  ["buổi chiều","afternoon","About 1 to 6 pm."],
+  ["buổi tối","evening"],
+  ["thứ hai","Monday","thứ hai = the second day. Counting starts from Sunday."],
+  ["chủ nhật","Sunday"],
+  ["cuối tuần","weekend"]
+ ],
+ "lessons":[
+  {"day":1,"min":5,"title":"Clock and calendar","body":[
+   ["p","Time is number + [[giờ]] + minutes. Half past is [[rưỡi]]. Then add the part of the day."],
+   ["ex","tám giờ rưỡi sáng","8:30 in the morning"],["ex","ba giờ mười lăm chiều","3:15 in the afternoon"],["ex","bảy giờ tối","7 in the evening"],
+   ["p","Days are numbered, and Monday is number **two**: [[thứ hai]], [[thứ ba]], [[thứ tư]], [[thứ năm]], [[thứ sáu]], [[thứ bảy]], [[chủ nhật]]. Watch out for Wednesday, which is tư and not bốn."],
+   ["check","thứ năm is…",["Friday","Thursday","Wednesday"],1,"Monday is 2, Tuesday 3, Wednesday 4 (tư), so 5 is Thursday."],
+   ["check","\"mấy giờ rồi?\" asks…",["How many hours?","What time is it?","When did it start?"],1,"Literally: how many o'clock already?"]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"QphXN7SvbNI","title":"Days of the week","ch":"Learn Vietnamese With SVFF","sec":379,"core":true,"do":"Say today's day, then tomorrow's, before you close it."},
+  {"day":3,"yt":"yEMArEoz5Ks","title":"How to talk about time","ch":"Learn Vietnamese With SVFF","sec":436,"core":true,"do":"Pause and answer: Bây giờ là mấy giờ?"}
+ ],
+ "dialogue":{"day":2,"title":"Making a plan","scene":"Texting Vy between classes.","you":"Mình","lines":[
+   ["Vy","Cuối tuần này bạn làm gì?","What are you doing this weekend?"],
+   ["Mình","Thứ bảy mình học. Chủ nhật mình rảnh.","I'm studying Saturday. I'm free Sunday."],
+   ["Vy","Chủ nhật đi uống cà phê không?","Want to get coffee on Sunday?"],
+   ["Mình","Được! Mấy giờ?","Sure! What time?"],
+   ["Vy","Mười giờ rưỡi sáng.","10:30 am."],
+   ["Mình","OK, hẹn gặp bạn chủ nhật!","OK, see you Sunday!"]],
+  "q":[["When are they meeting?",["Saturday 10:30","Sunday 10:30","Sunday 10:00"],1]]},
+ "build":[["bây giờ là mấy giờ","What time is it now?"],["hôm nay là thứ ba","Today is Tuesday"],["ngày mai em rảnh","I'm free tomorrow"]],
+ "gemini":[
+  {"day":2,"min":7,"title":"My week","role":"Vy, a friend who is curious about my schedule","goal":"You ask what I do in the morning, afternoon and evening on different days. I answer, then ask you the same.","must":["buổi sáng","buổi tối","thứ hai","cuối tuần"],"push":"Now and then repeat my schedule back with one mistake, and see if I catch it."},
+  {"day":3,"min":7,"title":"Find a time","role":"Vy, a friend with a very full calendar","goal":"We try to find one hour to meet this week. I suggest days and times and you turn down the first three.","must":["Thứ mấy?","Mấy giờ?","Ngày mai","Hẹn gặp bạn"],"push":"Keep it under seven minutes, and turn down one time that would work, just to test me."}]
+}

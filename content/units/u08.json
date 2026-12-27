@@ -1,0 +1,54 @@
+{
+ "id":"u08","title":"Money and big numbers",
+ "can":["Understand a price the first time","Pay by cash or card","Say any number up to a million"],
+ "cards":[
+  ["bao nhiêu tiền?","how much is it?"],
+  ["tiền","money"],
+  ["trăm","hundred"],
+  ["ngàn","thousand","","nghìn"],
+  ["triệu","million"],
+  ["đồng","đồng (Vietnamese currency)"],
+  ["chục","a set of ten","năm chục = 50, and in a market it means 50,000."],
+  ["rưỡi","and a half","một triệu rưỡi = 1.5 million."],
+  ["mắc","expensive","","đắt"],
+  ["rẻ","cheap"],
+  ["trả tiền","to pay"],
+  ["tiền mặt","cash"],
+  ["quẹt thẻ","to pay by card (swipe)"],
+  ["chuyển khoản","bank transfer","How most locals pay now, by scanning a QR code."],
+  ["thối tiền","to give change","","trả lại tiền"],
+  ["tất cả","all, in total"],
+  ["hai mươi lăm ngàn","25,000"],
+  ["một trăm năm chục ngàn","150,000"]
+ ],
+ "lessons":[
+  {"day":1,"min":6,"title":"Everything is in thousands","body":[
+   ["p","Prices have a lot of zeros, so people count in thousands and often drop the word [[ngàn]]. If a seller says [[năm chục]] (fifty), the price is 50,000 đồng."],
+   ["table",["You hear","It means"],[["hai chục","20,000 đ"],["bốn lăm","45,000 đ"],["một trăm","100,000 đ"],["trăm rưỡi","150,000 đ"],["hai trăm mốt","210,000 đ, not 201,000"],["một triệu hai","1,200,000 đ"]]],
+   ["p","Fill a gap with **lẻ**: 105 is [[một trăm lẻ năm]]. In the North you'll hear linh."],
+   ["tip","For a rough price in dollars, check the current rate before you fly, learn what 100,000 đ is worth, and scale from there."],
+   ["check","A fruit seller says \"ba chục\". You pay…",["3,000 đ","30,000 đ","300,000 đ"],1,"ba chục is thirty, and thousands are assumed."],
+   ["check","\"một triệu rưỡi\" is…",["1,050,000","1,500,000","2,000,000"],1,"rưỡi is half of the last unit named."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"8o7cNAHDo2A","title":"Count from 1 to 100 (Southern)","ch":"Learn Southern Vietnamese with Thanh","sec":422,"core":true,"do":"Pause at random and say the next number first."},
+  {"day":3,"yt":"vMblXIS6kEY","title":"Numbers from 100 to a billion","ch":"Learn Vietnamese With SVFF","sec":468,"core":true,"do":"Stop after the millions. You won't need billions."}
+ ],
+ "drill":{"day":2,"kind":"numbers","max":1000000,"min":5,"title":"Price dictation"},
+ "dialogue":{"day":2,"title":"Paying the bill","scene":"You are finishing coffee and snacks. The cashier is about your age.","you":"Mình","lines":[
+   ["Mình","Bạn ơi, tính tiền. Tất cả bao nhiêu?","The bill please. How much in total?"],
+   ["Thu ngân","Dạ, tất cả một trăm ba mươi lăm ngàn.","135,000 in total."],
+   ["Mình","Quẹt thẻ được không?","Can I pay by card?"],
+   ["Thu ngân","Dạ không. Tiền mặt hoặc chuyển khoản.","No. Cash or bank transfer."],
+   ["Mình","Mình trả tiền mặt. Đây, hai trăm ngàn.","I'll pay cash. Here's 200,000."],
+   ["Thu ngân","Dạ, thối lại bạn sáu mươi lăm ngàn.","Here's 65,000 back."],
+   ["Mình","Cảm ơn bạn!","Thanks!"]],
+  "q":[["Was the change right?",["Yes","No, too much","No, too little"],0],["What does hoặc mean?",["and","or","only"],1]]},
+ "reading":{"day":3,"title":"Price tags","intro":"Say each price out loud in Vietnamese before you tap.","lines":[["Mười lăm ngàn đồng","15,000 đ"],["Bảy mươi lăm ngàn đồng","75,000 đ"],["Một trăm hai mươi ngàn đồng","120,000 đ"],["Hai trăm năm mươi ngàn đồng","250,000 đ"],["Một triệu tám trăm ngàn đồng","1,800,000 đ"]],
+  "q":[["Which is the highest price?",["bảy mươi lăm ngàn","một trăm hai mươi ngàn","chín mươi chín ngàn"],1]]},
+ "build":[["tất cả bao nhiêu tiền","How much is everything?"],["quẹt thẻ được không","Can I pay by card?"],["cái này hai mươi lăm ngàn","This one is 25,000"],["em trả tiền mặt","I'll pay in cash"]],
+ "gemini":[
+  {"day":2,"min":7,"title":"Price machine","role":"a market cashier who speaks quickly","goal":"You say a price in Vietnamese and I repeat it in English. Start with 10,000 to 90,000, then hundreds of thousands. After ten, switch: you say an English price and I say it in Vietnamese.","must":["ngàn","trăm","chục","rưỡi"],"push":"Drop the word ngàn half the time, the way real sellers do."},
+  {"day":4,"min":10,"title":"The wrong bill","role":"a cashier at a busy restaurant","goal":"You give me a bill that includes a dish I didn't order. I ask the total, notice the problem, explain it politely and pay by cash.","must":["Tất cả bao nhiêu?","Em không có kêu món này","Em trả tiền mặt"],"push":"Give me the wrong change once and see if I catch it."}]
+}

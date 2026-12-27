@@ -1,0 +1,214 @@
+{
+ "title": "Đi Việt Nam",
+ "subtitle": "Southern Vietnamese, from zero to conversational",
+ "accent": "Southern (Saigon)",
+ "start": "2026-12-26",
+ "tripDate": "2027-03-18",
+ "stages": [
+  {
+   "id": "s1",
+   "title": "Sounds",
+   "goal": "Read any Vietnamese word aloud and say who you are.",
+   "units": [
+    "u01",
+    "u02",
+    "u03",
+    "u04",
+    "u05"
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Survival",
+   "goal": "Order, pay, bargain and ask questions without English.",
+   "units": [
+    "u06",
+    "u07",
+    "u08",
+    "u09",
+    "u10",
+    "u11"
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Connect",
+   "goal": "Talk about your days, your family and what you like, and get around town.",
+   "units": [
+    "u12",
+    "u13",
+    "u14",
+    "u15",
+    "u16",
+    "u17"
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Real life",
+   "goal": "Handle problems, make friends and tell a short story.",
+   "units": [
+    "u18",
+    "u19",
+    "u20",
+    "u21"
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Taper",
+   "goal": "No new material during finals. Rehearse the trip and stay warm.",
+   "units": [
+    "u22",
+    "u23",
+    "u24"
+   ]
+  }
+ ],
+ "blocks": {
+  "u01": {
+   "from": "2026-12-26",
+   "to": "2026-12-27",
+   "load": "normal",
+   "why": "Kick-off weekend"
+  },
+  "u02": {
+   "from": "2026-12-28",
+   "to": "2026-12-31",
+   "load": "normal",
+   "why": "Winter break, so the most time you will have"
+  },
+  "u03": {
+   "from": "2027-01-01",
+   "to": "2027-01-03",
+   "load": "normal",
+   "why": "Last weekend of break"
+  },
+  "u04": {
+   "from": "2027-01-04",
+   "to": "2027-01-07",
+   "load": "normal",
+   "why": "Winter quarter starts"
+  },
+  "u05": {
+   "from": "2027-01-08",
+   "to": "2027-01-10",
+   "load": "light",
+   "why": "Travel weekend: short, listen-in-the-car bites"
+  },
+  "u06": {
+   "from": "2027-01-11",
+   "to": "2027-01-14",
+   "load": "normal",
+   "why": "Regular week"
+  },
+  "u07": {
+   "from": "2027-01-15",
+   "to": "2027-01-17",
+   "load": "normal",
+   "why": "Long weekend (MLK Day is Monday)"
+  },
+  "u08": {
+   "from": "2027-01-18",
+   "to": "2027-01-21",
+   "load": "normal",
+   "why": "Holiday Monday"
+  },
+  "u09": {
+   "from": "2027-01-22",
+   "to": "2027-01-24",
+   "load": "normal",
+   "why": "Regular weekend"
+  },
+  "u10": {
+   "from": "2027-01-25",
+   "to": "2027-01-28",
+   "load": "normal",
+   "why": "Regular week"
+  },
+  "u11": {
+   "from": "2027-01-29",
+   "to": "2027-01-31",
+   "load": "light",
+   "why": "San José weekend: use it on real people"
+  },
+  "u12": {
+   "from": "2027-02-01",
+   "to": "2027-02-04",
+   "load": "normal",
+   "why": "Regular week"
+  },
+  "u13": {
+   "from": "2027-02-05",
+   "to": "2027-02-07",
+   "load": "normal",
+   "why": "Tết is Saturday, February 6"
+  },
+  "u14": {
+   "from": "2027-02-08",
+   "to": "2027-02-11",
+   "load": "normal",
+   "why": "Regular week"
+  },
+  "u15": {
+   "from": "2027-02-12",
+   "to": "2027-02-14",
+   "load": "normal",
+   "why": "Long weekend (Presidents' Day is Monday)"
+  },
+  "u16": {
+   "from": "2027-02-15",
+   "to": "2027-02-18",
+   "load": "normal",
+   "why": "Holiday Monday"
+  },
+  "u17": {
+   "from": "2027-02-19",
+   "to": "2027-02-21",
+   "load": "normal",
+   "why": "Regular weekend"
+  },
+  "u18": {
+   "from": "2027-02-22",
+   "to": "2027-02-25",
+   "load": "normal",
+   "why": "Regular week"
+  },
+  "u19": {
+   "from": "2027-02-26",
+   "to": "2027-02-28",
+   "load": "normal",
+   "why": "Regular weekend"
+  },
+  "u20": {
+   "from": "2027-03-01",
+   "to": "2027-03-04",
+   "load": "normal",
+   "why": "Last full week"
+  },
+  "u21": {
+   "from": "2027-03-05",
+   "to": "2027-03-07",
+   "load": "normal",
+   "why": "Last new material"
+  },
+  "u22": {
+   "from": "2027-03-08",
+   "to": "2027-03-11",
+   "load": "light",
+   "why": "End-quarter period: review only"
+  },
+  "u23": {
+   "from": "2027-03-12",
+   "to": "2027-03-14",
+   "load": "light",
+   "why": "Weekend before finals: one real speaking test"
+  },
+  "u24": {
+   "from": "2027-03-15",
+   "to": "2027-03-18",
+   "load": "light",
+   "why": "Finals: five minutes a day, then go"
+  }
+ }
+}

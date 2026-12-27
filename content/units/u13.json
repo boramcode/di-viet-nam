@@ -1,0 +1,63 @@
+{
+ "id":"u13","title":"Tết and family",
+ "can":["Give three real Tết wishes","Talk about your family","Understand questions about siblings"],
+ "cards":[
+  ["Tết","Lunar New Year","Vietnam's biggest holiday."],
+  ["chúc","to wish"],
+  ["chúc anh nhiều sức khỏe","wishing you good health","Swap anh for whoever you're speaking to."],
+  ["vạn sự như ý","may everything go as you wish","A classic Tết wish."],
+  ["lì xì","lucky money in a red envelope","","mừng tuổi"],
+  ["bánh tét","sticky-rice log cake eaten at Tết in the South","","bánh chưng"],
+  ["hoa mai","yellow apricot blossom, the Southern Tết flower","","hoa đào"],
+  ["gia đình","family"],
+  ["ba em","my dad","On its own, ba is dad, and it also means three.","bố em"],
+  ["má em","my mom","mẹ is understood everywhere.","mẹ em"],
+  ["anh trai","older brother"],
+  ["chị gái","older sister"],
+  ["em trai","younger brother"],
+  ["em gái","younger sister"],
+  ["ông","grandfather; elderly man"],
+  ["bà","grandmother; elderly woman"],
+  ["nhà em có bốn người","there are four people in my family","nhà = house, and also family."]
+ ],
+ "lessons":[
+  {"day":1,"min":5,"title":"How to wish someone a good year","body":[
+   ["p","A Tết wish has a simple frame: **chúc + person + good things**. Stack as many good things as you like."],
+   ["ex","Con chúc cô chú năm mới nhiều sức khỏe.","I wish you both good health in the new year."],
+   ["ex","Chúc anh chị vạn sự như ý.","May everything go as you wish."],
+   ["ex","Chúc bạn học giỏi và vui vẻ!","Wishing you good studies and happiness!"],
+   ["p","Children wish first, then the older person hands over a red envelope. Take it with **both hands**."],
+   ["tip","In 2027, Tết is Saturday, February 6. It starts Đinh Mùi, the Year of the Goat (con dê)."],
+   ["check","You are wishing your friend's grandmother. You start with…",["Mình chúc bạn…","Con chúc bà…","Anh chúc em…"],1,"You are con, and she is bà."]
+  ]},
+  {"day":2,"min":4,"title":"Family words sort by age","body":[
+   ["p","There is no plain word for brother. You have to say older or younger: [[anh trai]] and [[em trai]], [[chị gái]] and [[em gái]]."],
+   ["ex","Em có một chị gái và một em trai.","I have an older sister and a younger brother."],
+   ["ex","Nhà anh có mấy người?","How many people are in your family?"],
+   ["check","Your brother is 15 and you're 20. He is your…",["anh trai","em trai","ông"],1,"Younger, so em."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"_kMy7DP7-Jc","title":"Common Vietnamese New Year wishes","ch":"HowToVietnamese","sec":351,"core":true,"do":"Pick two wishes and learn them by heart. Use them on a real person today."},
+  {"day":2,"yt":"Ukx0O1nXgPw","title":"Vietnamese family pronouns in the South","ch":"Hi Vietnamese - Southern Dialect","sec":203,"core":true,"do":"Sketch your own family tree and label it as you listen."},
+  {"day":3,"yt":"SJbFjrYvR08","title":"Chúc Tết: greetings and wishes","ch":"Learn With Thanh","sec":490,"core":true,"do":"Repeat each wish with a smile. It changes the sound."}
+ ],
+ "drill":{"day":2,"kind":"tones","min":3,"title":"Tone ear training"},
+ "dialogue":{"day":2,"title":"Visiting on mùng một","scene":"First day of Tết at your friend's house. Her mother opens the door.","you":"Con","lines":[
+   ["Con","Dạ, con chào cô. Chúc mừng năm mới!","Hello. Happy New Year!"],
+   ["Cô","Chúc mừng năm mới con! Vô nhà đi con.","Happy New Year! Come on in."],
+   ["Con","Con chúc cô nhiều sức khỏe, vạn sự như ý.","I wish you good health and all you wish for."],
+   ["Cô","Cảm ơn con. Lì xì cho con nè!","Thank you. Here's lucky money for you!"],
+   ["Con","Dạ, con cảm ơn cô.","Thank you."],
+   ["Cô","Nhà con có mấy người?","How many are in your family?"],
+   ["Con","Dạ, nhà con có bốn người. Ba má con sống ở Mỹ.","There are four of us. My parents live in the US."],
+   ["Cô","Ăn bánh tét nha con!","Have some bánh tét!"]],
+  "q":[["What does she offer at the end?",["Tea","Sticky-rice cake","Phở"],1],["What does nè do in \"lì xì cho con nè\"?",["Makes it negative","Means \"here, look\"","Makes it a question"],1]]},
+ "reading":{"day":3,"title":"A Tết card","intro":"Read the whole card aloud in one go.","lines":[["Chúc mừng năm mới 2027!","Happy New Year 2027!"],["Chúc cô chú và gia đình nhiều sức khỏe.","Wishing you and your family good health."],["Chúc các em học giỏi.","Wishing the kids success at school."],["Năm mới vui vẻ, vạn sự như ý!","A joyful new year, and may all go as you wish!"]],
+  "q":[["Who gets the wish about studying?",["The parents","The kids","The grandparents"],1]]},
+ "build":[["con chúc bà nhiều sức khỏe","I wish you good health (to a grandmother)"],["nhà em có bốn người","There are four people in my family"],["em có một chị gái","I have an older sister"],["ba má em sống ở Mỹ","My parents live in the US"]],
+ "gemini":[
+  {"day":2,"min":8,"title":"Family photos","role":"cô Hoa, a neighbor of about 50 who is showing me her family album","goal":"You describe three people in your photos and I ask about each one. Then I describe my own family and you ask questions.","must":["gia đình","anh trai","em gái","Nhà con có…"],"push":"Use the right family words for the South, and check that I pick a pronoun that fits your age."},
+  {"day":3,"min":10,"title":"Meet the family","role":"your friend's mother, then her grandfather, at a Tết party","goal":"I arrive, give each of you a fitting wish, accept lucky money politely and answer questions about my family. I also ask about yours.","must":["Con chúc…","vạn sự như ý","Nhà con có…","Con cảm ơn cô"],"push":"Ask me the classic Tết questions: how old I am, whether I'm married, whether I've eaten."}],
+ "mission":{"day":2,"min":15,"title":"Find Tết near you","text":"San José's visitor site lists a Lunar New Year night market at Grand Century Mall on February 5–6, 2027. Check the hours before you go. If you can't make it, send one Tết wish to someone who speaks Vietnamese."}
+}

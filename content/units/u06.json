@@ -1,0 +1,63 @@
+{
+ "id":"u06","title":"Order a coffee",
+ "can":["Get a server's attention politely","Order a drink the way you like it","Say here or to go"],
+ "cards":[
+  ["em ơi","hey, excuse me (to a younger server)","ơi calls someone. Anh ơi, chị ơi, cô ơi work the same way."],
+  ["cho em…","can I have… (give me…)","Polite and normal when you add dạ or a title. Swap em for con with older people."],
+  ["cà phê sữa đá","iced coffee with condensed milk","The Saigon classic.","cà phê nâu đá"],
+  ["cà phê đen","black coffee"],
+  ["ly","glass, cup (also counts drinks)","một ly = one glass of.","cốc"],
+  ["nước","water, drink"],
+  ["trà đá","iced tea","Often free or almost free at street stalls."],
+  ["uống","to drink"],
+  ["muốn","to want","For ordering, cho em sounds more natural than em muốn."],
+  ["nóng","hot"],
+  ["đá","ice, iced"],
+  ["đường","sugar; street"],
+  ["sữa","milk"],
+  ["ít đường","less sugar"],
+  ["không đường","no sugar"],
+  ["nhiều","a lot, many"],
+  ["uống ở đây","drink here"],
+  ["mang đi","to go, takeaway","mang về works too."]
+ ],
+ "lessons":[
+  {"day":1,"min":5,"title":"The ordering formula","body":[
+   ["p","Almost every order in Vietnam fits one line: **title + ơi, cho + your word for \"I\" + number + container + thing**."],
+   ["ex","Anh ơi, cho em một ly cà phê sữa đá.","Excuse me, one iced milk coffee please."],
+   ["ex","Chị ơi, cho em hai ly trà đá.","Excuse me, two iced teas please."],
+   ["p","Add how you like it at the end: [[ít đường]], [[không đường]], [[nhiều đá]]."],
+   ["ex","Cho em một ly cà phê đen, không đường.","One black coffee, no sugar."],
+   ["tip","\"Em muốn một cà phê\" is understandable but sounds like a translation. Use cho em, and don't skip ly."],
+   ["check","Which order sounds local?",["Tôi muốn một cà phê","Cho em một ly cà phê đá","Một cà phê cho tôi muốn"],1,"cho em + một ly + the drink."]
+  ]},
+  {"day":3,"min":4,"title":"Why there's a word between the number and the thing","body":[
+   ["p","English says \"two **glasses** of water\". Vietnamese does this with nearly everything. The middle word is called a classifier. For food and drink, it is usually just the container."],
+   ["table",["Word","Counts","Example"],[["ly","glasses, cups","[[một ly nước]]"],["tô","big bowls (soup)","[[một tô phở]]"],["dĩa","plates","[[một dĩa cơm]]"],["ổ","loaves","[[một ổ bánh mì]]"],["chai","bottles","[[hai chai nước]]"]]],
+   ["check","Fill the gap: Cho em hai ___ trà đá.",["ly","tô","ổ"],0,"Tea comes in a glass."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"CxYIB-UB_UE","title":"Fix my sentence: Tôi muốn một cà phê","ch":"Learn Vietnamese With SVFF","sec":533,"core":true,"do":"Say the corrected sentence five times before you close the video."},
+  {"day":2,"yt":"vNaBjurjzVM","title":"Listening: at a coffee shop","ch":"Hi Vietnamese - Southern Dialect","sec":151,"core":true,"do":"Skip to 0:44 for the slow version. Then listen at normal speed from 1:44."},
+  {"day":3,"yt":"WnYzgtuHbpQ","title":"Order coffee like a local in Saigon","ch":"Sketch & Speak Vietnamese","sec":66,"core":true,"do":"One minute long. Shadow it twice."},
+  {"day":4,"yt":"xZMRzCoaboA","title":"Slow Vietnamese: coffee","ch":"HowToVietnamese","sec":258,"core":true,"do":"Don't translate. Count how many words you recognize."}
+ ],
+ "drill":{"day":2,"kind":"tones","min":4,"title":"Tone ear training"},
+ "dialogue":{"day":2,"voice":"m","title":"Quán cà phê","scene":"A sidewalk café, low plastic stools. The server is about 30.","you":"Em","lines":[
+   ["Em","Anh ơi! Cho em một ly cà phê đen đá.","Excuse me! One iced black coffee, please."],
+   ["Anh","Uống ở đây hay mang đi em?","For here or to go?"],
+   ["Em","Dạ, uống ở đây.","For here."],
+   ["Anh","Có đường không em?","Sugar?"],
+   ["Em","Dạ, ít đường thôi. Anh có trà đá không?","Just a little. Do you have iced tea?"],
+   ["Anh","Có. Trà đá miễn phí.","Yes. Iced tea is free."],
+   ["Em","Dạ, cảm ơn anh.","Thank you."]],
+  "q":[["What does hay mean in \"uống ở đây hay mang đi\"?",["and","or","but"],1],["What costs nothing?",["The coffee","The sugar","The iced tea"],2]]},
+ "reading":{"day":3,"title":"A drinks menu","intro":"Read it aloud, then choose something you'd order.","lines":[["Cà phê đen đá","iced black coffee"],["Cà phê sữa nóng","hot milk coffee"],["Bạc xỉu","mostly milk, a little coffee"],["Trà đào","peach tea"],["Nước mía","sugarcane juice"],["Nước dừa","coconut water"],["Sinh tố bơ","avocado smoothie"],["Nước cam","orange juice"]],
+  "q":[["You don't want caffeine. Choose:",["Bạc xỉu","Nước dừa","Cà phê đen đá"],1]]},
+ "build":[["cho em một ly cà phê sữa đá","One iced milk coffee, please"],["cho em hai ly trà đá","Two iced teas, please"],["uống ở đây hay mang đi","For here or to go?"],["cho em một ly cà phê đen không đường","One black coffee, no sugar"]],
+ "gemini":[
+  {"day":3,"min":8,"title":"Five fast orders","role":"a busy café server around 30","goal":"I order five different drinks, one after another, each with a change (less sugar, no ice, hot, to go). You repeat each order back.","must":["Anh ơi","Cho em một ly…","ít đường","mang đi"],"push":"Once, repeat my order back wrong so that I have to correct you."},
+  {"day":4,"min":10,"title":"A slow morning at the café","role":"anh Tuấn, the café owner, who is curious about foreigners","goal":"I order, then you make small talk: name, where I'm from, what I study and whether I like the coffee. I order one more drink to go before leaving.","must":["Uống ở đây","Em đến từ Mỹ","Cho em thêm một ly"],"push":"Mix in one question I learned in earlier weeks each turn."}],
+ "mission":{"day":4,"min":5,"title":"Label your week","text":"Order your next real coffee in your head, in Vietnamese, while you stand in line. Then whisper it."}
+}

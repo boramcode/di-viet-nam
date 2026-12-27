@@ -1,0 +1,57 @@
+{
+ "id":"u16","title":"Get around town",
+ "can":["Tell a driver where to go","Ask for and follow directions","Find a bathroom fast"],
+ "cards":[
+  ["đi","to go"],
+  ["tới","to arrive, to","","đến"],
+  ["xe máy","motorbike"],
+  ["xe hơi","car","","ô tô"],
+  ["quẹo trái","turn left","","rẽ trái"],
+  ["quẹo phải","turn right","","rẽ phải"],
+  ["đi thẳng","go straight"],
+  ["ngừng ở đây","stop here","","dừng ở đây"],
+  ["bên trái","on the left"],
+  ["bên phải","on the right"],
+  ["gần","near"],
+  ["xa","far"],
+  ["bao xa?","how far?"],
+  ["sân bay","airport"],
+  ["khách sạn","hotel"],
+  ["chợ","market"],
+  ["nhà vệ sinh ở đâu?","where is the bathroom?"],
+  ["kẹt xe","traffic jam","","tắc đường"]
+ ],
+ "lessons":[
+  {"day":1,"min":5,"title":"Talking to a driver","body":[
+   ["p","Ride apps already know the route, so you mostly need three things: confirm who you are, fix the last hundred meters, and be friendly."],
+   ["ex","Anh ơi, cho em tới chợ Bến Thành.","Please take me to Bến Thành market."],
+   ["ex","Tới đèn đỏ thì quẹo phải.","At the red light, turn right.","thì links the condition to the action."],
+   ["ex","Ngừng ở đây được rồi, anh.","Here is fine."],
+   ["p","To find something, use thing + [[ở đâu]]. To describe where it is, use ở + position: [[ở gần chợ]], [[ở bên trái]]."],
+   ["tip","trái means left, and it's also the counter for fruit. Context makes it clear."],
+   ["check","The driver should turn left. You say…",["Quẹo phải","Quẹo trái","Đi thẳng"],1,"trái is left. phải is right, as in \"right, correct\"."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"sFqetG3p5rI","title":"Asking for directions","ch":"Learn Vietnamese With SVFF","sec":421,"core":true,"do":"Point left, right or straight each time you hear it."},
+  {"day":2,"yt":"pG3OyGuG-Xs","title":"Listening: in a Grab","ch":"Hi Vietnamese - Southern Dialect","sec":110,"core":true,"do":"Under two minutes. Listen twice and catch the destination."},
+  {"day":3,"yt":"Z0WJDdbS2v8","title":"Asking where: đâu / ở đâu","ch":"Learn Vietnamese With SVFF","sec":242,"do":"Ask where five things in your room are."}
+ ],
+ "drill":{"day":3,"kind":"tones","min":4,"title":"Tone ear training"},
+ "dialogue":{"day":2,"voice":"m","title":"In the car","scene":"Your driver, about 35, has just picked you up.","you":"Em","lines":[
+   ["Tài xế","Em đi chợ Bến Thành, phải không?","You're going to Bến Thành market, right?"],
+   ["Em","Dạ phải. Có xa không anh?","Right. Is it far?"],
+   ["Tài xế","Không xa, nhưng giờ này kẹt xe.","Not far, but there's traffic at this hour."],
+   ["Em","Dạ, không sao.","That's OK."],
+   ["Tài xế","Em ở khách sạn nào?","Which hotel are you staying at?"],
+   ["Em","Dạ, khách sạn ở gần chợ. Anh đi thẳng rồi quẹo trái.","It's near the market. Go straight, then turn left."],
+   ["Tài xế","Ở đây hả em?","Here?"],
+   ["Em","Dạ, ngừng ở đây được rồi. Cảm ơn anh!","Yes, here is fine. Thank you!"]],
+  "q":[["What slows them down?",["Rain","Traffic","A wrong turn"],1],["Where is the hotel?",["Near the market","Near the airport","Far away"],0]]},
+ "reading":{"day":3,"title":"Street and station signs","intro":"Say each one out loud, then what you'd do.","lines":[["Nhà vệ sinh nam / nữ","men's / women's restroom"],["Cấm hút thuốc","no smoking"],["Cấm đậu xe","no parking"],["Lối đi bộ","pedestrian way"],["Trạm xe buýt","bus stop"],["Đường một chiều","one-way street"],["Quầy vé","ticket counter"],["Khu vực chờ","waiting area"]],
+  "q":[["cấm on a sign means…",["please","forbidden","exit"],1]]},
+ "build":[["anh ơi cho em tới sân bay","Please take me to the airport"],["đi thẳng rồi quẹo trái","Go straight, then turn left"],["khách sạn ở gần chợ","The hotel is near the market"],["từ đây tới đó bao xa","How far is it from here to there?"]],
+ "gemini":[
+  {"day":3,"min":8,"title":"Blind directions","role":"a passerby who knows the neighborhood well","goal":"I ask how to get to the market, a pharmacy and the bus stop. You give two or three steps and I repeat them back to confirm.","must":["…ở đâu?","quẹo trái","đi thẳng","bao xa?"],"push":"Change one step when you repeat it and see if I notice."},
+  {"day":4,"min":10,"title":"The chatty driver","role":"a friendly ride-share driver of about 35 in Saigon","goal":"You confirm where I'm going, then chat: where I'm from, how long I'm staying and what I've eaten. I steer you for the last two turns.","must":["Em đi…","Quẹo phải ở đây","Ngừng ở đây được rồi"],"push":"Talk about traffic and food at the same time, the way drivers do."}]
+}

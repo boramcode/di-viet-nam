@@ -1,0 +1,62 @@
+import {S, save, today, dueIds, logMinutes} from './store.js';
+import {C, loadCourse, coursePct, passed, required, isDone, todayList, unitPct} from './plan.js';
+import {esc} from './viet.js';
+import {say, stop, playTone} from './audio.js';
+import {icon} from './quiz.js';
+import {SCREENS, review} from './bites.js';
+import {VIEWS, scrollFeed, tile} from './views.js';
+import {startSync} from './sync.js';
+
+const app = document.getElementById('app'), nav = document.getElementById('nav');
+const TABS = {today:'today', course:'course', unit:'course', practice:'practice', tones:'practice', sound:'practice', numbers:'practice', gemini:'practice', videos:'practice', mine:'practice', phrases:'phrases', progress:'progress'};
+
+function route(){
+  stop(); document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  const h = decodeURIComponent(location.hash.slice(1)) || 'today', [name] = h.split('-'), arg = h.slice(name.length + 1);
+  document.body.classList.toggle('full', ['bite','review','scroll'].includes(name)); document.body.dataset.v = name;
+  nav.querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.dataset.k === TABS[name]));
+  const bar = document.getElementById('pbar'), pc = Math.round(coursePct()*100); bar.querySelector('i').style.width = pc + '%'; bar.setAttribute('aria-valuenow', pc); bar.title = pc + '% of the course';
+  const el = document.createElement('div'); el.className = 'view v-' + name; app.replaceChildren(el); scrollTo(0, 0);
+  if (name === 'bite') return playBite(el, arg);
+  if (name === 'review') return playReview(el, +arg || 0);
+  if (name === 'scroll') return scrollFeed(el, go);
+  (VIEWS[name] || VIEWS.today)(el, go, arg);
+}
+export function go(h){ if (h && location.hash !== h) location.hash = h; else route(); }
+
+function shell(el, back, label){
+  el.innerHTML = `<header class="ph"><a class="cl" href="${back}" aria-label="Close">${icon('close')}</a><span>${esc(label)}</span></header><main class="stage1"></main>`; return el.querySelector('main');
+}
+function finish(box, title, msg, next, back){
+  stop(); box.innerHTML = `<div class="fin">${title}<p>${esc(msg)}</p>${next ? `<a class="btn go wide" href="#bite-${next.id}">Next: ${esc(next.title)}<small> ${next.min} min</small></a>` : ''}<a class="btn wide" href="#today">That's enough for now</a>${back ? `<a class="link" href="${back}">See the unit</a>` : ''}</div>`; scrollTo(0,0);
+}
+function playBite(el, id){
+  const b = C.bites.get(id); if (!b) return go('#today');
+  const u = C.byId[b.unit], main = shell(el, history.length > 1 ? '#unit-' + u.id : '#today', `${u.n}. ${u.title}`), t0 = Date.now();
+  SCREENS[b.type](main, b, (min, msg) => {
+    if (!el.isConnected) return;
+    const spent = min || Math.max(.5, Math.min((Date.now()-t0)/6e4, b.min*2)); logMinutes(spent, b.strand);
+    if (b.type !== 'check' || passed(u)) S.done[b.id] ||= {t:Date.now()}; save();
+    const rest = required(u).filter(x => !isDone(x)), after = rest.find(x => x.day >= b.day) || rest[0], n2 = after || (passed(u) && C.units[u.n] ? required(C.units[u.n]).find(x => !isDone(x)) : null);
+    finish(main, b.type === 'check' ? `<div class="laid">${tile(u, 150)}</div><h1>Tile ${u.n} laid</h1>` : '<h1>Done</h1>', msg || `${Math.max(1, Math.round(spent))} minute${Math.round(spent) > 1 ? 's' : ''} logged.`, n2, '#unit-' + u.id);
+  });
+}
+function playReview(el, n){
+  const ids = dueIds().filter(i => C.cards.has(i)), take = ids.slice(0, n || 30), main = shell(el, '#today', 'Reviews'), t0 = Date.now();
+  if (!take.length) { finish(main, '<h1>Nothing due</h1>', 'New cards come back tomorrow. Learn a new set, or try the Tone lab.', todayList().now[0]); return; }
+  review(main, take, (m, msg) => { logMinutes(Math.max(.5, Math.min((Date.now()-t0)/6e4, take.length*.6)), 'study'); const left = dueIds().length; finish(main, '<h1>Reviewed</h1>', msg + (left ? ` ${left} still due today.` : ' All clear for today.'), todayList().now[0]); });
+}
+
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-say]'); if (s) { say(s.dataset.say, {north:'north' in s.dataset, voice:s.dataset.voice}); return; }
+  const h = e.target.closest('[data-hum]'); if (h) { playTone(h.dataset.hum, Math.random()*5|0); return; }
+  const o = e.target.closest('[data-sound]'); if (o) { const d = document.createElement('dialog'); d.className = 'dlg wide'; d.innerHTML = `<button class="cl" aria-label="Close">${icon('close')}</button><div></div>`; document.body.append(d); VIEWS.sound(d.lastElementChild, go, o.dataset.sound); d.querySelector('.back').remove(); d.querySelector('.cl').onclick = () => d.close(); d.onclose = () => d.remove(); d.showModal(); return; }
+  const p = e.target.closest('[data-show]'); if (p) { const d = document.createElement('dialog'); d.className = 'dlg show'; d.innerHTML = `<button class="cl" aria-label="Close">${icon('close')}</button><p class="sv" lang="vi">${esc(p.dataset.show)}</p><p>${esc(p.dataset.en)}</p><button class="btn go" data-say="${esc(p.dataset.show)}">${icon('sound')} Play</button>`; document.body.append(d); d.querySelector('.cl').onclick = () => d.close(); d.onclose = () => d.remove(); d.showModal(); }
+});
+let warned = false;
+document.addEventListener('novoice', () => { if (warned) return; warned = true; const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); t.textContent = 'This device has no Vietnamese voice. On a Mac, add one in System Settings › Accessibility › Spoken Content. On Android, install Vietnamese in the text-to-speech settings.'; document.body.append(t); setTimeout(() => t.remove(), 9000); });
+document.addEventListener('keydown', e => { if (e.target.matches('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return; const n = +e.key; if (n >= 1 && n <= 5) app.querySelectorAll('.q .opt:not(:disabled)')[n-1]?.click(); });
+
+try { await loadCourse(); addEventListener('hashchange', route); route(); startSync(() => { if (!document.body.classList.contains('full') && !document.querySelector('dialog[open]') && !document.activeElement?.matches?.('input,textarea,select')) { const y = scrollY; route(); scrollTo(0, y); } }); }
+catch (err) { console.error(err); app.innerHTML = '<div class="in page"><h1>The course didn\'t load</h1><p>If you opened this file directly, start it through the small server instead. The README has the one-line command. Otherwise, check your connection and reload.</p></div>'; }
+if ('serviceWorker' in navigator && (location.protocol === 'https:' )) navigator.serviceWorker.register('sw.js').catch(() => {});

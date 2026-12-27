@@ -1,0 +1,43 @@
+{
+ "id":"u01","title":"Five tones and a hello",
+ "can":["Hear that pitch changes the word","Say hello, thank you and sorry","Tell someone you don't understand"],
+ "cards":[
+  ["xin chào","hello","Neutral and safe. With people you can see, chào + their title is warmer (next unit)."],
+  ["dạ","yes / polite opener","Starts almost every polite answer in the South. The d sounds like English y.","vâng"],
+  ["cảm ơn","thank you","Often said cám ơn too. Both are fine."],
+  ["xin lỗi","sorry / excuse me"],
+  ["có","yes / to have","Used to answer có…không? questions."],
+  ["không","no / not","Goes before the verb: không hiểu = don't understand."],
+  ["em không hiểu","I don't understand","em = I, when talking to someone a bit older."],
+  ["nói chậm lại giùm em","please speak more slowly (for me)","giùm = do me a favor. Very Southern.","nói chậm lại giúp em"],
+  ["tiếng Việt","the Vietnamese language","tiếng = language."],
+  ["tạm biệt","goodbye","Friends more often just say bye."]
+ ],
+ "lessons":[
+  {"day":1,"min":5,"title":"Pitch is part of the spelling","body":[
+   ["p","English uses pitch for mood: \"really?\" goes up, \"really.\" goes down. Vietnamese uses it to tell words apart. [[ma]] is a ghost, [[má]] is mom, [[mà]] is but, and [[mạ]] is a rice seedling."],
+   ["p","Written Vietnamese has six tone marks. In the South, two of them sound the same, so you only need **five pitch shapes**. That is one fewer than in Hanoi."],
+   ["tones"],
+   ["p","Two of the shapes, sắc and huyền, are simple lines: one goes up and one goes down. Ngang just stays level. The other two both dip. Hỏi/ngã dips and climbs back high. Nặng sits at the very bottom, low and heavy, with only a small lift."],
+   ["tip","Exaggerate for the first two weeks. A tone that feels silly to you usually sounds about right to a native speaker."],
+   ["check","In the South, which two written marks share one sound?",["hỏi ( ̉ ) and ngã ( ̃ )","sắc ( ́ ) and huyền ( ̀ )","nặng ( ̣ ) and huyền ( ̀ )"],0,"They merged into one dip-and-rise shape. You still spell them differently."],
+   ["check","You see the word má. What does your voice do?",["Stays level","Rises","Dips, then rises"],1,"The acute mark ( ́ ) is sắc. It rises, like a surprised \"huh?\""]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"4V3dwSakqOU","title":"Southern Vietnamese tones and practice","ch":"The Nguyens Vietnamese","sec":293,"core":true,"do":"Repeat every tone out loud with the teacher. Trace the shape in the air with your finger as you say it."},
+  {"day":2,"yt":"YmTi-Ye1qSA","title":"North vs South: Vietnamese accents","ch":"Tieng Viet Oi - Vietnamese Lessons","sec":352,"do":"Write down two sounds that differ between the accents."}
+ ],
+ "drill":{"day":2,"kind":"tones","min":4,"title":"Tone ear training"},
+ "dialogue":{"day":2,"title":"First hello","scene":"You walk into a small shop. Chị Lan, a few years older than you, looks up.","you":"Em","lines":[
+   ["Lan","Chào em!","Hi! (to someone younger)"],
+   ["Em","Dạ, em chào chị.","Hello. (polite)"],
+   ["Lan","Em nói tiếng Việt hả?","Oh, you speak Vietnamese?"],
+   ["Em","Dạ, xin lỗi, em không hiểu.","Sorry, I don't understand."],
+   ["Em","Chị nói chậm lại giùm em.","Please speak slowly for me."],
+   ["Lan","Em có nói tiếng Việt không?","Do you speak Vietnamese?"],
+   ["Em","Dạ, có. Cảm ơn chị.","Yes. Thank you."]],
+  "q":[["What does the customer ask for?",["A discount","Slower speech","The bathroom"],1]]},
+ "build":[["em không hiểu","I don't understand"],["em chào chị","Hello (to an older woman)"],["nói chậm lại giùm em","Please speak slowly for me"]],
+ "gemini":[{"day":2,"min":5,"title":"Two-minute hello","role":"Lan, a friendly shop owner a few years older than me","goal":"I greet you, say I don't understand once, ask you to slow down, thank you and say goodbye. Run it three times and speak a little faster each time.","must":["Dạ, em chào chị","Em không hiểu","Nói chậm lại giùm em","Cảm ơn chị"],"push":"On the third round, don't let me use any English."}]
+}

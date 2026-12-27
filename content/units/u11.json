@@ -1,0 +1,43 @@
+{
+ "id":"u11","title":"Field mission: San José",
+ "can":["Do a whole restaurant visit in Vietnamese","Ask what something is and what's good","Tell people you're learning"],
+ "cards":[
+  ["cho em coi menu","can I see the menu?","","cho em xem thực đơn"],
+  ["món này là món gì?","what is this dish?"],
+  ["món nào ngon?","which dish is good?"],
+  ["cho em thêm…","can I have more…"],
+  ["cho em xin…","may I have… (small free things)","For napkins, chopsticks, water."],
+  ["khăn giấy","napkin, tissue"],
+  ["đủ rồi","that's enough"],
+  ["em đang học tiếng Việt","I'm learning Vietnamese","This sentence earns you patience and smiles."]
+ ],
+ "lessons":[
+  {"day":1,"min":4,"title":"The whole meal, start to finish","body":[
+   ["p","You already have every piece. Here they are in the order you'll use them."],
+   ["ex","Dạ, em chào chị. Cho em coi menu.","Hello. Can I see the menu?"],
+   ["ex","Món nào ngon, chị?","Which dish is good?"],
+   ["ex","Cho em một tô phở bò, không hành.","One beef phở, no onions."],
+   ["ex","Chị ơi, cho em xin khăn giấy.","Excuse me, may I have a napkin?"],
+   ["ex","Ngon quá! Tính tiền, chị ơi.","So good! The bill, please."],
+   ["tip","If they switch to English, smile and say: Dạ, em đang học tiếng Việt. Chị nói tiếng Việt với em được không?"],
+   ["check","You need a second pair of chopsticks. You start with…",["Cho em xin…","Em muốn…","Em có…"],0,"xin softens the request for small things."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"3PxrJADT4FM","title":"How to pronounce Nguyễn (Saigon)","ch":"Learn Vietnamese With SVFF","sec":204,"core":true,"do":"Roughly one in three Vietnamese people share this name. Get it right once and it lasts."},
+  {"day":2,"yt":"AkLq1rMcx7w","title":"Essential travel phrases (Southern)","ch":"Sylvia Nguyen","sec":590,"do":"This is a review. Tick off every phrase you already knew."}
+ ],
+ "dialogue":{"day":2,"title":"Phở in San José","scene":"A busy phở shop. The server, chị Hương, is about 35.","you":"Em","lines":[
+   ["Hương","Chào em, mấy người?","Hi, how many people?"],
+   ["Em","Dạ, hai người. Cho em coi menu.","Two. Can I see the menu?"],
+   ["Hương","Đây nha. Em nói tiếng Việt giỏi quá!","Here you go. Your Vietnamese is great!"],
+   ["Em","Dạ, em đang học. Món nào ngon, chị?","I'm still learning. Which dish is good?"],
+   ["Hương","Phở đặc biệt ngon lắm.","The special phở is very good."],
+   ["Em","Dạ, cho em hai tô phở đặc biệt.","Two special phở, please."],
+   ["Hương","Uống gì không em?","Anything to drink?"],
+   ["Em","Dạ, cho em xin hai ly trà đá.","Two iced teas, please."]],
+  "q":[["What does the server recommend?",["Chicken phở","The special phở","Bánh mì"],1]]},
+ "build":[["cho em coi menu","Can I see the menu?"],["món nào ngon chị","Which dish is good?"],["cho em xin khăn giấy","May I have a napkin?"],["em đang học tiếng Việt","I'm learning Vietnamese"]],
+ "gemini":[{"day":2,"min":8,"title":"Dress rehearsal","role":"chị Hương, a server at a busy phở shop in San José who tends to switch to English","goal":"Run the whole visit: seating, menu, recommendation, order, extra napkins, compliment, bill. If you speak English, I politely steer you back to Vietnamese.","must":["Cho em coi menu","Món nào ngon?","Cho em xin…","Tính tiền"],"push":"Switch to English twice and see if I bring you back."}],
+ "mission":{"day":3,"min":15,"core":true,"title":"Order for real","text":"You'll be in San José this weekend, home to one of the largest Vietnamese communities outside Vietnam, and most people there speak Southern Vietnamese. Stop at a café, a bánh mì shop or a phở place around Story Road or Tully Road. Order in Vietnamese and stay in Vietnamese for at least three turns. If you can't make it, order from anywhere Vietnamese near you. Afterwards, write down one thing you didn't catch in the notes for this unit."}
+}

@@ -1,0 +1,40 @@
+{
+ "id":"u05","title":"Gliding vowels, hands-free",
+ "can":["Read any Vietnamese word on a sign","Ask someone to repeat","Say you speak a little Vietnamese"],
+ "cards":[
+  ["nói","to speak, to say"],
+  ["nói lại","say it again"],
+  ["nghe","to hear, to listen"],
+  ["biết","to know"],
+  ["em không biết","I don't know","Add dạ in front, or it can sound blunt."],
+  ["một chút","a little bit"],
+  ["em nói được một chút tiếng Việt","I can speak a little Vietnamese"],
+  ["hiểu rồi","got it, I understand now","rồi = already. It marks the change."]
+ ],
+ "lessons":[
+  {"day":1,"min":5,"title":"When vowels travel in packs","body":[
+   ["p","Two or three vowels in a row are one smooth slide in one syllable. Read them left to right without stopping."],
+   ["table",["Letters","Slide","Example"],[["ai","ah → ee, long","[[hai]] two"],["ay","ah → ee, short","[[tay]] hand"],["ây","uh → ee","[[đây]] here"],["ao","ah → oh","[[chào]] hello"],["au","ah → oo, short","[[rau]] greens"],["âu","uh → oo","[[đâu]] where"],["iê / ia","ee → uh","[[biết]] · [[bia]] beer"],["uô / ua","oo → uh","[[muốn]] want · [[mua]] buy"],["ươ / ưa","ư → uh","[[nước]] water · [[mưa]] rain"]]],
+   ["tip","Southern shortcut: ươi is usually said ưi, and uôi is said ui. So người sounds like ngừi."],
+   ["check","Which word has the short slide?",["tai (ear)","tay (hand)"],1,"With ay, you leave the ah quickly. With ai, you hold it."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"mdJ5_fu_cbE","title":"Vowel clusters 1: ua ưa ia","ch":"The Nguyens Vietnamese","sec":182,"core":true,"do":"Listen and repeat. Audio alone is enough, so this works in the car."},
+  {"day":2,"yt":"c2Y7FLxsZqA","title":"Vowel clusters 2: ai ay ây","ch":"The Nguyens Vietnamese","sec":189,"do":"Focus on long ai against short ay."},
+  {"day":3,"yt":"B49L27UoXlg","title":"Vowel clusters 5: ao au âu eo êu","ch":"The Nguyens Vietnamese","sec":238,"do":"Say chào, rau and đâu after the matching sounds."}
+ ],
+ "drill":{"day":2,"kind":"pairs","min":4,"title":"Glide ears","items":[["tai","tay"],["mưa","mua"],["chia","chưa"],["hai","hay"],["cao","cau"],["đâu","đao"],["mây","may"],["chua","chưa"]]},
+ "dialogue":{"day":2,"voice":"m","title":"A little Vietnamese","scene":"A stranger on the bus hears you practicing. He is around 40.","you":"Con","lines":[
+   ["Chú","Con biết nói tiếng Việt hả?","You know how to speak Vietnamese?"],
+   ["Con","Dạ, con nói được một chút.","I can speak a little."],
+   ["Chú","Con học ở đâu?","Where do you study it?"],
+   ["Con","Dạ, xin lỗi, chú nói lại giùm con.","Sorry, please say that again."],
+   ["Chú","Con học tiếng Việt ở đâu?","Where do you study Vietnamese?"],
+   ["Con","Dạ, con hiểu rồi! Con học ở California.","Got it! I study in California."]],
+  "q":[["Why does he call you con?",["He is about a generation older","He knows your family","He is being rude"],0]]},
+ "reading":{"day":3,"title":"Sound out the city","intro":"Places and signs you'll see. Reading them aloud is the test for this stage.","lines":[["Sài Gòn","Saigon"],["Hà Nội","Hanoi"],["Đà Nẵng","Da Nang"],["Hội An","Hoi An"],["Cần Thơ","Can Tho"],["Nhà hàng","restaurant"],["Lối ra","exit"],["Cửa vào","entrance"]],
+  "q":[["Which sign takes you outside?",["Cửa vào","Lối ra","Nhà hàng"],1]]},
+ "build":[["em nói được một chút tiếng Việt","I can speak a little Vietnamese"],["chú nói lại giùm con","Please say that again (to an older man)"],["em không biết","I don't know"]],
+ "gemini":[{"day":3,"min":8,"title":"Stage 1 oral check","role":"chú Bình, a chatty man of about 45 on a long bus ride","goal":"Have a full first conversation with me: greeting, name, age, where I'm from and what I study. Speak at a normal speed once, so that I have to ask you to repeat or slow down.","must":["Dạ, con nói được một chút","Chú nói lại giùm con","Con hiểu rồi"],"push":"Rate my pronunciation of three words at the end and tell me which vowel was off."}]
+}

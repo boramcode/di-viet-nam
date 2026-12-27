@@ -1,0 +1,19 @@
+{
+ "id":"u24","title":"Pack your phrases",
+ "can":["Stay warm on five minutes a day","Know where your trip sheet is"],
+ "cards":[],
+ "lessons":[
+  {"day":1,"min":3,"title":"Finals week plan","body":[
+   ["p","Exams come first. Do your due cards while you eat, and nothing else unless you want to."],
+   ["p","On the plane, open the **Phrasebook** tab and the **Trip kit**. Add this site to your home screen before you leave so the text still loads offline."],
+   ["p","In Vietnam, set yourself one small dare a day: ask one question you don't strictly need to ask."],
+   ["ex","Đi chơi vui nha!","Have a great trip!"],
+   ["check","You're ready when…",["You know every word","You can keep going when you don't"],1,"Chúc em đi chơi vui!"]
+  ]}
+ ],
+ "videos":[
+  {"day":2,"yt":"vkZL94wVVEI","title":"Top 100 basic phrases (Southern)","ch":"Vietnami_84","sec":1106,"do":"Background listening while you pack."},
+  {"day":3,"yt":"knJVlNiXjhQ","title":"Easy Vietnamese: Hạnh Thông Tây market","ch":"Easy Languages","sec":313,"do":"Street interviews from Saigon. See how much more you catch now."}
+ ],
+ "gemini":[{"day":3,"min":5,"title":"Goodbye call","role":"Mai, calling the night before my flight","goal":"A short, happy call about when I arrive, what I want to eat first and where we'll meet.","must":["Chừng nào…?","Em muốn ăn…","Hẹn gặp lại"],"push":"Five minutes at most, then tell me to go to sleep."}]
+}

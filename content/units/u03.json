@@ -1,0 +1,55 @@
+{
+ "id":"u03","title":"Southern consonants, and where you're from",
+ "can":["Read d, đ, gi, v, nh, ng and th the Southern way","Say where you're from and what you study","Wish someone a happy New Year"],
+ "cards":[
+  ["chúc mừng năm mới","happy New Year","Use it today and again at Tết in February."],
+  ["Mỹ","the United States","Mỹ also means beautiful in older words."],
+  ["người","person","người Mỹ = an American."],
+  ["đến từ","to come from"],
+  ["em đến từ Mỹ","I'm from the US"],
+  ["anh là người nước nào?","what country are you from?","nước = country here. It also means water."],
+  ["sinh viên","university student"],
+  ["học","to study, to learn"],
+  ["đại học","university"],
+  ["em học kỹ thuật","I study engineering","kỹ thuật = engineering, technical field."],
+  ["làm","to do, to make, to work"],
+  ["anh làm nghề gì?","what do you do for work?"],
+  ["sống","to live"],
+  ["ở","at, in / to be somewhere","Use ở for places, là for what something is."]
+ ],
+ "lessons":[
+  {"day":1,"min":6,"title":"The letters that lie to English speakers","body":[
+   ["p","Most consonants are what you expect. These are the ones that will trip you up, with their Southern sounds."],
+   ["table",["Letters","Say","Try it"],[["đ","a normal English d","[[đi]] go"],["d, gi","y","[[dạ]] yes · [[giờ]] hour"],["v","y in relaxed speech, v in careful speech","[[vui]] happy"],["t","t with no puff of air (as in stop)","[[tên]] name"],["th","t with a puff of air (as in top)","[[thích]] like"],["c, k","k with no puff (as in sky)","[[cô]] aunt"],["kh","a breathy k from the throat","[[không]] no"],["ph","f","[[phở]]"],["nh","ny, as in canyon","[[nhà]] house"],["ng, ngh","the end of \"sing\", moved to the front","[[người]] person"],["tr, ch","close to English ch, no puff (some speakers curl the tongue back for tr)","[[trà]] tea"],["x, s","s (for s, many speakers move closer to sh)","[[xin]] · [[sữa]] milk"],["r","r, much like English r","[[rồi]] already"],["qu","w","[[quá]] too, very"]]],
+   ["tip","For ng: say \"singing\", then \"singing-ah\", then drop the \"singi\". What's left is ngah."],
+   ["check","How does a Saigon speaker start the word dạ?",["d","z","y"],2,"In the South d and gi both sound like y. In Hanoi they sound like z."],
+   ["check","Which one has a puff of air?",["t","th","đ"],1,"Hold your palm in front of your mouth. You should feel th but not t."]
+  ]},
+  {"day":2,"min":4,"title":"là or ở?","body":[
+   ["p","English \"to be\" splits into pieces. Use [[là]] between two nouns. Use [[ở]] for a place. Use **nothing** before an adjective."],
+   ["ex","Em là sinh viên.","I am a student."],["ex","Em ở California.","I am in California."],["ex","Em khỏe.","I am well.","No là. Em là khỏe is the classic beginner mistake."],
+   ["check","\"I'm tired\" uses the adjective mệt. Which is right?",["Em là mệt","Em mệt","Em ở mệt"],1,"Adjectives act like verbs, so they need no \"am\"."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"KOzMYGYAZoE","title":"Initial consonants in the Southern dialect","ch":"Vietnamese with Danh","sec":702,"core":true,"do":"Repeat out loud. Star the three sounds that feel worst. Those are your drill list this week."},
+  {"day":2,"yt":"OR0r6ncTj0Q","title":"Easy phrases to introduce yourself","ch":"HowToVietnamese","sec":474,"core":true,"do":"Pause after each phrase and say it about yourself."},
+  {"day":3,"yt":"b_ubzQhEVo8","title":"Consonant pairs: gi, th, ph, qu, ng, nh…","ch":"Vietnamese with Danh","sec":646,"core":true,"do":"Good for a longer lunch. Repeat each pair twice."}
+ ],
+ "drill":{"day":2,"kind":"pairs","min":4,"title":"Consonant ears","items":[["đi","ti"],["tô","thô"],["ba","pha"],["na","nga"],["na","nha"],["nga","nha"],["ca","kha"],["đa","ta"],["ta","tha"],["cô","khô"]]},
+ "dialogue":{"day":2,"title":"New Year small talk","scene":"A New Year get-together. Chị Thảo, about 28, sits next to you.","you":"Em","lines":[
+   ["Thảo","Chúc mừng năm mới! Em tên gì?","Happy New Year! What's your name?"],
+   ["Em","Dạ, chúc mừng năm mới! Em tên là {name}.","Happy New Year! My name is {name}."],
+   ["Thảo","Em là người nước nào?","What country are you from?"],
+   ["Em","Dạ, em đến từ Mỹ. Em sống ở California.","I'm from the US. I live in California."],
+   ["Thảo","Em làm nghề gì?","What do you do?"],
+   ["Em","Dạ, em là sinh viên. Em học kỹ thuật.","I'm a student. I study engineering."],
+   ["Thảo","Giỏi quá! Chị là giáo viên.","Impressive! I'm a teacher."]],
+  "q":[["What is Thảo's job?",["Engineer","Student","Teacher"],2],["Which word shows she is older than you?",["chị","giỏi","quá"],0]]},
+ "reading":{"day":3,"title":"A name tag","intro":"Read it aloud first. Then tap a line to hear it.","lines":[["Xin chào!","Hello!"],["Em tên là {name}.","My name is {name}."],["Em đến từ Mỹ.","I'm from the US."],["Em là sinh viên đại học.","I'm a university student."],["Em học tiếng Việt.","I'm learning Vietnamese."]],
+  "q":[["What is this person learning?",["Engineering","Vietnamese","English"],1]]},
+ "build":[["em là sinh viên","I am a student"],["em sống ở California","I live in California"],["em đến từ Mỹ","I'm from the US"],["anh là người nước nào","What country are you from?"],["em học kỹ thuật","I study engineering"]],
+ "gemini":[
+  {"day":2,"min":7,"title":"Guess who I am","role":"Vy, a student my age, at the first day of a language exchange","goal":"You and I each play three invented people. We take turns asking where the other person is from, where they live and what they do.","must":["Em đến từ Mỹ","học","làm","sống ở"],"push":"Change your job and hometown each round, so I have to listen instead of guessing."},
+  {"day":3,"min":10,"title":"The five-question chat","role":"chị Thảo, a 28-year-old teacher sitting next to me at a party","goal":"You ask my name, where I'm from, where I live, what I do and what I study. I answer, then ask you the same things.","must":["Em đến từ Mỹ","Em sống ở…","Em là sinh viên","Chị làm nghề gì?"],"push":"Check that I say đ as d, and d as y. If I mix them up, have me repeat the word."}]
+}

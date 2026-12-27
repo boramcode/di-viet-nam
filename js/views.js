@@ -1,0 +1,218 @@
+// The pages: Today, Course, Unit, Practice, Phrasebook, Progress.
+import {S, save, resetAll, setPref, setBusy, dropMine, today, addDays, diff, nice, fromIso, weekStart, weekMinutes, minutesOn, dueIds, strong, exportCode, importCode, logMinutes} from './store.js';
+import {C, current, calendarUnit, behind, required, isDone, passed, unitPct, coursePct, isBusy, overdue, need, todayList, suggest, tripDate, geminiPrompt, introduced, mountMine} from './plan.js';
+import {esc, TONES, TONE_KEYS, contour, parse, spoken} from './viet.js';
+import {say, playTone, canListen, canRecord, hasRecorded} from './audio.js';
+import * as P from './pitch.js';
+import {toneCheck, canCheck, wordFor} from './tonecheck.js';
+import {isOn, status, lastSync, syncNow, connect, disconnect, copyKey} from './sync.js';
+import {Q, run, vi, fill, speaker, icon, pick, shuffle, cardQ} from './quiz.js';
+import {SCREENS, tonesTable, notes, bindNotes, geminiView, review, player, parseFixes} from './bites.js';
+
+const $ = (el, s) => el.querySelector(s), $$ = (el, s) => [...el.querySelectorAll(s)];
+const TYPE = {cards:['cards','Words'], lesson:['book','Lesson'], video:['video','Video'], dialogue:['ear','Listening'], shadow:['mic','Speaking'], say:['mic','Tone check'], dictate:['ear','Listening'], reading:['eye','Reading'], drill:['ear','Ear training'], build:['blocks','Grammar'], gemini:['chat','Gemini Live'], mission:['flag','Mission'], check:['tile','Checkpoint']};
+const range = u => `${nice(u.from)} – ${fromIso(u.from).getMonth() === fromIso(u.to).getMonth() ? fromIso(u.to).getDate() : nice(u.to)}`;
+
+// ---- The floor: one cement tile per checkpoint --------------------------
+export function tile(u, size = 44){
+  const p = unitPct(u), st = C.course.stages.indexOf(u.stage) + 1, on = passed(u);
+  const now = !on && calendarUnit() === u;
+  return `<svg class="tl s${st}${on ? ' on' : p > 0 ? ' part' : ''}${now ? ' now' : ''}" viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true" style="--p:${p.toFixed(2)}">
+    <rect class="b" width="40" height="40"/><g class="m"><path class="q" d="M0 0h14a14 14 0 0 1-14 14zM40 0v14a14 14 0 0 1-14-14zM0 40v-14a14 14 0 0 1 14 14zM40 40h-14a14 14 0 0 1 14-14z"/><path class="f" d="M20 4c5 6 5 10 0 16c-5-6-5-10 0-16zM20 36c-5-6-5-10 0-16c5 6 5 10 0 16zM4 20c6-5 10-5 16 0c-6 5-10 5-16 0zM36 20c-6 5-10 5-16 0c6-5 10-5 16 0z"/><circle class="c" cx="20" cy="20" r="3.4"/></g><rect class="r" x=".75" y=".75" width="38.5" height="38.5"/></svg>`;
+}
+export const floor = (link = true) => `<div class="floor" role="img" aria-label="${C.units.filter(passed).length} of ${C.units.length} checkpoints passed">${C.units.map(u => link ? `<a href="#unit-${u.id}" title="Checkpoint ${u.n}: ${esc(u.title)}">${tile(u)}</a>` : tile(u)).join('')}</div>`;
+
+const biteRow = b => { const [ic, label] = TYPE[b.type]; return `<a class="bite${isDone(b) ? ' done' : ''}" href="#bite-${b.id}"><span class="bi">${icon(isDone(b) ? 'check' : ic)}</span><span class="bt"><b>${esc(b.title)}</b><small>${label} · ${b.min} min${b.p === 3 ? ' · bonus' : ''}</small></span></a>`; };
+
+function paceLine(){
+  const n = behind(), cal = calendarUnit(), cur = current(), lead = cur.n - cal.n;
+  if (n > 1) return `You're ${n} checkpoints behind the calendar. I've cut the overdue ones down to the essentials so you can catch up.`;
+  if (n === 1) return `One checkpoint is overdue. It's cut down to the essentials, so finish it first.`;
+  if (lead === 1 && passed(cal)) return "The last one is done early, so rest or get a head start.";
+  if (lead > 1) return `You're ${lead - 1} checkpoint${lead > 2 ? 's' : ''} ahead. Nice.`;
+  return "You're on schedule.";
+}
+const goalBar = () => { const m = Math.round(weekMinutes()), h = m/60, max = 300; return `<div class="wk"><div class="wkb" role="img" aria-label="${m} minutes this week"><i style="width:${Math.min(100, m/max*100)}%"></i><em style="left:${240/max*100}%"></em></div><p>${h >= 5 ? `<b>${h.toFixed(1)} hours this week.</b> That's the cap. Rest does the remaining work.` : `<b>${m < 60 ? m + ' min' : h.toFixed(1) + ' h'}</b> this week. The core plan is 3 to 4 hours, and the cap is 5.`}</p></div>`; };
+
+export const VIEWS = {
+  today(el, go){
+    const {u, now, later, ahead} = todayList(), due = dueIds().length, trip = diff(today(), tripDate()), list = now.length ? now : later.slice(0, 3);
+    const allDone = !now.length && !later.length;
+    el.innerHTML = `<section class="band"><div class="in"><div class="hello"><p class="date">${fromIso(today()).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'})}</p><h1>${trip > 0 ? `${trip} days to Vietnam` : trip === 0 ? 'Today is the day' : 'Welcome back'}</h1><p>Checkpoint ${u.n} of ${C.units.length}: <a href="#unit-${u.id}">${esc(u.title)}</a>. Finish it by ${fromIso(u.to).toLocaleDateString('en-US',{weekday:'long'})}, ${nice(u.to)}. ${paceLine()}</p></div>${floor()}</div></section>
+      <div class="in two"><section class="gap"><h2>How long have you got?</h2><div class="chips" role="group" aria-label="Minutes available">${[2,5,10,20].map(m => `<button class="chip" data-m="${m}" aria-pressed="false">${m} min</button>`).join('')}</div><div class="sug" aria-live="polite"></div>
+      <a class="feedlink" href="#scroll">${icon('scroll')}<span><b>Scroll in Vietnamese</b><small>Same thumb movement as Reels, but it stops itself after 12 cards</small></span></a></section>
+      <section><h2>${allDone ? 'All done here' : now.length ? 'Today' : ahead ? 'A head start' : "Today is done. Want tomorrow's?"}</h2>${due ? `<a class="bite" href="#review"><span class="bi">${icon('cards')}</span><span class="bt"><b>Review ${due} card${due > 1 ? 's' : ''}</b><small>Spaced repetition · ${Math.max(1, Math.ceil(due/6))} min</small></span></a>` : ''}${list.map(biteRow).join('')}${allDone && !due ? '<p>Nothing is waiting. Go outside, or call someone.</p>' : ''}${goalBar()}${status.state === 'key' ? '<p class="nope"><a href="#progress">Sync has stopped. Connect it again.</a></p>' : ''}</section></div>`;
+    const pickM = m => { try { localStorage.setItem('dvn-gap', m); } catch {} $$(el, '.chip').forEach(c => c.setAttribute('aria-pressed', +c.dataset.m === m)); const s = suggest(m, due), box = $(el, '.sug');
+      const [href, t, sub] = s.kind === 'review' ? [`#review-${s.n}`, `Review ${s.n} cards`, 'The best use of a short gap'] : s.kind === 'scroll' ? ['#scroll', 'Scroll in Vietnamese', 'A few cards, no commitment'] : [`#bite-${s.b.id}`, s.b.title, `${TYPE[s.b.type][1]} · ${s.b.min} min`];
+      box.innerHTML = `<a class="start" href="${href}"><span><small>${esc(sub)}</small><b>${esc(t)}</b></span>${icon('play')}</a>`; };
+    let m0 = 5; try { m0 = +localStorage.getItem('dvn-gap') || 5; } catch {}
+    $$(el, '.chip').forEach(c => c.onclick = () => pickM(+c.dataset.m)); pickM([2,5,10,20].includes(m0) ? m0 : 5);
+    if (!S.settings.welcomed) welcome(el, () => go());
+  },
+
+  course(el){
+    const pct = Math.round(coursePct()*100);
+    el.innerHTML = `<div class="in page"><h1>The course</h1><p class="lead">24 checkpoints, two a week, Monday–Thursday and Friday–Sunday. Each one you pass lays a tile. ${paceLine()}</p>
+      <div class="cbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress"><i style="width:${pct}%"></i><b>${pct}%</b></div>
+      ${C.course.stages.map((s,i) => `<section class="stage"><h2>${esc(s.title)}</h2><p>${esc(s.goal)}</p><div class="ulist">${s.units.map(id => { const u = C.byId[id], r = required(u), left = r.filter(b => !isDone(b)).reduce((a,b) => a+b.min, 0); return `<a class="urow${passed(u) ? ' ok' : ''}${overdue(u) ? ' late' : ''}" href="#unit-${id}">${tile(u, 52)}<span><b>${u.n}. ${esc(u.title)}</b><small>${range(u)} · ${esc(u.why)}</small></span><em>${passed(u) ? 'Passed ' + S.cp[u.id].score + '%' : overdue(u) ? 'Overdue' : left + ' min' + (isBusy(u) ? ', light' : '')}</em></a>`; }).join('')}</div></section>`).join('')}
+      <section class="stage"><h2>After the trip</h2><p>There's room for more. Each unit is one small content file, so new stages can be added without touching the site's code.</p></section></div>`;
+  },
+
+  unit(el, go, id){
+    const u = C.byId[id]; if (!u) return go('#course');
+    const busy = isBusy(u), lv = need(u), byDay = Array.from({length:u.days}, (_,i) => u.bites.filter(b => b.day === i+1 && b.p <= lv)), extra = u.bites.filter(b => b.p > lv), prev = C.units[u.n-2], next = C.units[u.n];
+    const mins = required(u).reduce((a,b) => a+b.min, 0);
+    el.innerHTML = `<div class="in page"><a class="back" href="#course">${icon('back')} Course</a><header class="uh">${tile(u, 96)}<div><p class="date">${range(u)} · ${esc(u.why)}</p><h1>${u.n}. ${esc(u.title)}</h1><p>${mins} minutes over ${u.days} days, plus daily reviews.${passed(u) ? ` <b>Passed with ${S.cp[u.id].score}%.</b>` : ''}</p></div></header>
+      <h2>By the end you can</h2><ul class="can">${u.can.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+      <label class="sw"><input type="checkbox" id="busy" ${busy ? 'checked' : ''} ${overdue(u) ? 'disabled' : ''}><span><b>Busy week: essentials only</b><small>${overdue(u) ? 'This unit is overdue, so it already shows only the essentials.' : 'Turn on for midterms or travel. Everything else moves to optional.'}</small></span></label>
+      ${byDay.map((bs,i) => bs.length ? `<section class="day"><h2>${fromIso(addDays(u.from, i)).toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric'})}</h2>${bs.map(biteRow).join('')}</section>` : '').join('')}
+      ${extra.length ? `<section class="day"><h2>Optional extras</h2>${extra.map(biteRow).join('')}</section>` : ''}
+      ${u.cards.length ? `<section class="day"><h2>Words in this unit</h2><div class="wl">${u.cards.map(c => `<div>${vi(c[0])}${speaker(c[0])}<span>${esc(fill(c[1]))}</span></div>`).join('')}</div></section>` : ''}
+      <section class="day">${notes(u.id)}</section>
+      <nav class="pn">${prev ? `<a class="btn" href="#unit-${prev.id}">${icon('back')} ${prev.n}. ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn" href="#unit-${next.id}">${next.n}. ${esc(next.title)}</a>` : ''}</nav></div>`;
+    bindNotes(el); $(el, '#busy').onchange = e => { setBusy(u.id, e.target.checked); VIEWS.unit(el, go, id); };
+  },
+
+  practice(el){
+    const due = dueIds().length, seen = introduced().length;
+    const items = [['#review','cards', due ? `Review ${due} due card${due>1?'s':''}` : 'Reviews', due ? 'The most valuable minutes on this site' : 'Nothing due right now'],['#scroll','scroll','Scroll in Vietnamese','Twelve quick cards in a feed'],['#tones','wave','Tone lab','Hear the tones, test your ear and get your voice checked'],['#sound','eye','Sound it out','Type any word and see how to read it'],['#numbers','hash','Number dictation','Prices and numbers at speed'],['#gemini','chat','Gemini Live library','Every conversation prompt, plus a free-talk one'],['#videos','video','Video library','All course videos in one place'],['#mine','pen','My cards',`${S.mine.length} of your own. Add words you meet`]];
+    el.innerHTML = `<div class="in page"><h1>Practice</h1><p class="lead">For any gap in the day. None of this is required, and all of it counts. ${seen ? `You've met ${seen} words so far.` : ''}</p><div class="grid">${items.map(([h,i,t,s]) => `<a class="pc" href="${h}">${icon(i)}<b>${t}</b><small>${s}</small></a>`).join('')}</div></div>`;
+  },
+
+  tones(el){
+    let tab = 'hear';
+    el.innerHTML = `<div class="in page"><a class="back" href="#practice">${icon('back')} Practice</a><h1>Tone lab</h1><div class="seg" role="tablist">${[['hear','Hear'],['quiz','Quiz'],['speak','Speak']].map(([k,t]) => `<button role="tab" data-t="${k}">${t}</button>`).join('')}</div><div class="tb"></div></div>`;
+    const box = $(el, '.tb');
+    const show = t => { tab = t; $$(el, '[data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); ({hear, quiz, speak})[t](); };
+    const hear = () => { box.innerHTML = `<p>These are Southern shapes: five, not six. The sound is made by the page from the pitch pattern alone, so you can hear the melody without the word.</p>${tonesTable()}<h2>The same shapes in a real voice</h2>${player('4V3dwSakqOU','Southern Vietnamese tones and practice')}<h2>The confusing pair: huyền and nặng</h2>${player('s6BEOk27paI','Differentiate mà and mạ in Vietnamese')}`; };
+    const quiz = () => { box.innerHTML = '<div class="z"></div>'; const st = TONE_KEYS.map(k => [k, S.tones[k]?.n ? S.tones[k].ok / S.tones[k].n : .5]).sort((a,b) => a[1]-b[1]); const t0 = Date.now();
+      run($(box,'.z'), shuffle([...TONE_KEYS, ...TONE_KEYS, st[0][0], st[0][0], st[1][0]]).map(k => Q.tone(k)), {onEnd: r => { save(); logMinutes(Math.min(6, (Date.now()-t0)/6e4), 'study'); box.innerHTML = `<div class="fin"><h2>${r.right} of ${r.total}</h2><div class="acc">${TONE_KEYS.map(k => { const s = S.tones[k] || {n:0,ok:0}, p = s.n ? Math.round(s.ok/s.n*100) : 0; return `<div><span lang="vi">${TONES[k].name}</span><i><b style="width:${p}%"></b></i><em>${s.n ? p + '%' : 'no data'}</em></div>`; }).join('')}</div><button class="btn go" data-r>Again</button></div>`; $(box,'[data-r]').onclick = quiz; }}); };
+    const speak = () => { const st = TONE_KEYS.filter(k => S.say[k]?.n >= 3).sort((x,y) => S.say[x].ok/S.say[x].n - S.say[y].ok/S.say[y].n); box.innerHTML = `${st.length > 1 ? `<p>Your weakest tone so far is <b lang="vi">${TONES[st[0]].name}</b> (${Math.round(S.say[st[0]].ok/S.say[st[0]].n*100)}% right).</p>` : ''}<div class="z"></div>`; toneCheck($(box,'.z')); };
+    show(tab); $$(el, '[data-t]').forEach(b => b.onclick = () => show(b.dataset.t));
+  },
+
+  sound(el, go, word){
+    el.innerHTML = `<div class="in page"><a class="back" href="#practice">${icon('back')} Practice</a><h1>Sound it out</h1><p>Paste a word from a menu, a sign or a text. Each syllable splits into first sound, vowel, ending and tone, read the Southern way.</p><form class="numf"><input id="snd" lang="vi" autocomplete="off" autocapitalize="off" aria-label="Vietnamese text" placeholder="cà phê sữa đá"><button class="btn go">Read it</button></form><div class="so"></div></div>`;
+    const inp = $(el, '#snd'), out = $(el, '.so');
+    const draw = t => { const ws = t.trim().split(/\s+/).filter(Boolean).slice(0, 24); out.innerHTML = !ws.length ? '' : `<div class="bigcard">${vi(t)}${speaker(t, true)}</div>` + ws.map(w => { const p = parse(w.replace(/[^\p{L}]/gu,'')); return p ? `<div class="syl"><div class="sh"><b lang="vi">${esc(w)}</b>${contour(p.tone, 60, 34)}</div><dl>${p.onset ? `<div><dt lang="vi">${p.onset}-</dt><dd>${p.onsetHint}</dd></div>` : ''}<div><dt lang="vi">${p.vowel}</dt><dd>${p.vowelHint}</dd></div>${p.coda ? `<div><dt lang="vi">-${p.coda}</dt><dd>${p.codaHint}</dd></div>` : ''}<div><dt>tone</dt><dd><b lang="vi">${TONES[p.southTone].name}</b>. ${esc(TONES[p.southTone].desc)}</dd></div></dl>${canRecord() ? `<button class="link" data-check="${esc(w.replace(/[^\p{L}]/gu,''))}">Check my tone</button>` : ''}<div class="tc"></div></div>` : `<div class="syl"><b>${esc(w)}</b><p>This doesn't look like a standard Vietnamese syllable. It may be a name or a borrowed word, or a tone mark may be missing.</p></div>`; }).join(''); };
+    $(el, 'form').onsubmit = e => { e.preventDefault(); draw(inp.value); };
+    out.addEventListener('click', e => { const b = e.target.closest('[data-check]'); if (b) { b.hidden = true; toneCheck(b.nextElementSibling, {word: wordFor(b.dataset.check.toLowerCase())}); } });
+    if (word) { inp.value = word; } else inp.value = 'cà phê sữa đá'; draw(inp.value);
+  },
+
+  numbers(el){
+    el.innerHTML = `<div class="in page narrow"><a class="back" href="#practice">${icon('back')} Practice</a><h1>Number dictation</h1><div class="z"><p>How big?</p><div class="chips">${[[99,'Up to 99'],[1e6,'Prices']].map(([m,t]) => `<button class="chip" data-x="${m}">${t}</button>`).join('')}</div></div></div>`;
+    const z = $(el,'.z'); $$(el,'[data-x]').forEach(b => b.onclick = () => { const m = +b.dataset.x, t0 = Date.now(); run(z, Array.from({length:10}, () => Q.number(m)), {onEnd: r => { logMinutes(Math.min(6,(Date.now()-t0)/6e4),'fluency'); z.innerHTML = `<div class="fin"><h2>${r.right} of ${r.total}</h2><a class="btn go" href="#practice">Done</a></div>`; }}); });
+  },
+
+  gemini(el, go){
+    const cur = current(); const free = {title:'Free talk', role:'a friendly Saigon local a little older than me', goal:'Chat about whatever comes up: my day, food, the trip, your life in Saigon. Keep the topics changing.', must:['Sao vậy?','Còn anh?','Thiệt hả?'], push:'Teach me one everyday Southern expression per conversation.', min:10};
+    el.innerHTML = `<div class="in page"><a class="back" href="#practice">${icon('back')} Practice</a><h1>Gemini Live library</h1><p>Every prompt lists the words you've covered up to that unit, so the conversation stays at your level.</p><section class="day"><h2>Any time</h2><button class="bite" data-free><span class="bi">${icon('chat')}</span><span class="bt"><b>Free talk</b><small>10 min · uses everything up to checkpoint ${cur.n}</small></span></button></section>${C.units.filter(u => u.gemini?.length).map(u => `<section class="day"><h2>${u.n}. ${esc(u.title)}</h2>${u.bites.filter(b => b.type === 'gemini').map(biteRow).join('')}</section>`).join('')}</div>`;
+    $(el,'[data-free]').onclick = () => { el.innerHTML = `<div class="in page narrow"><a class="back" href="#practice">${icon('back')} Practice</a><div class="z"></div></div>`; geminiView($(el,'.z'), cur, free, geminiPrompt(cur, free, S.settings.name), 10, m => { logMinutes(m || 10, 'fluency'); go('#today'); }); scrollTo(0,0); };
+  },
+
+  videos(el){
+    const vs = C.units.flatMap(u => (u.videos||[]).map((v,i) => ({...v, u, id:`${u.id}-video${i+1}`})));
+    el.innerHTML = `<div class="in page"><a class="back" href="#practice">${icon('back')} Practice</a><h1>Video library</h1><p>${vs.length} videos, nearly all from Southern-accent teachers.</p>${C.units.filter(u => u.videos?.length).map(u => `<section class="day"><h2>${u.n}. ${esc(u.title)}</h2><div class="vg">${vs.filter(v => v.u === u).map(v => `<a href="#bite-${v.id}"><img loading="lazy" src="https://i.ytimg.com/vi/${v.yt}/mqdefault.jpg" alt="" width="320" height="180"><b>${esc(v.title)}</b><small>${esc(v.ch)} · ${Math.max(1,Math.round(v.sec/60))} min</small></a>`).join('')}</div></section>`).join('')}</div>`;
+  },
+
+  mine(el, go){
+    el.innerHTML = `<div class="in page narrow"><a class="back" href="#practice">${icon('back')} Practice</a><h1>My cards</h1><p>Add words you meet in videos, on signs or in conversation. They join your reviews tomorrow.</p><label class="nt" for="fixes">One per line, as <b>Vietnamese = English</b></label><textarea id="fixes" rows="4" placeholder="con mèo = cat"></textarea><button class="btn go" data-add>Add cards</button><p class="made" aria-live="polite"></p><div class="wl">${[...S.mine].reverse().map(m => `<div>${vi(m.vi)}${speaker(m.vi)}<span>${esc(m.en)}</span><button class="x" data-del="${esc(m.vi)}" aria-label="Remove card">${icon('close')}</button></div>`).join('') || '<p>No cards yet.</p>'}</div></div>`;
+    $(el,'[data-add]').onclick = async () => { const m = parseFixes($(el,'#fixes').value); if (!m.length) { $(el,'.made').textContent = 'I couldn\'t find a new line in the form Vietnamese = English.'; return; } S.mine.push(...m); mountMine(); const {addCard} = await import('./store.js'); m.forEach(x => addCard('mine:' + x.vi)); save(); VIEWS.mine(el, go); };
+    $$(el,'[data-del]').forEach(b => b.onclick = () => { const v = b.dataset.del; dropMine(v); C.cards.delete('mine:' + v); VIEWS.mine(el, go); });
+  },
+
+  phrases(el){
+    const all = [...C.cards.values()];
+    el.innerHTML = `<div class="in page"><h1>Phrasebook</h1><p class="lead">Your trip kit first, then every word in the course. Tap a phrase to show it full screen to someone.</p><label class="nt" for="find">Search Vietnamese or English</label><input id="find" type="search" autocomplete="off" placeholder="bill, bathroom, ngon…"><div class="kit">${C.kit.groups.map(g => `<section><h2>${esc(g.title)}</h2>${g.items.map(([v,e]) => row(v,e)).join('')}</section>`).join('')}</div><div class="found" hidden></div><section class="allw"><h2>All ${all.length} course words</h2>${C.units.filter(u => u.cards.length).map(u => `<details><summary>${u.n}. ${esc(u.title)}</summary>${u.cards.map(c => row(c[0],c[1],c[3])).join('')}</details>`).join('')}</section></div>`;
+    const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+    const pool = [...C.kit.groups.flatMap(g => g.items.map(([v,e]) => ({vi:v, en:e, north:''}))), ...all];
+    $(el,'#find').oninput = e => { const q = plain(e.target.value.trim()), f = $(el,'.found'); $(el,'.kit').hidden = $(el,'.allw').hidden = !!q; f.hidden = !q; if (q) { const r = pool.filter(c => plain(c.vi + ' ' + c.en + ' ' + c.north).includes(q)).slice(0, 60); f.innerHTML = r.length ? r.map(c => row(c.vi, c.en, c.north)).join('') : '<p>No match. Try a shorter word, or add it under My cards.</p>'; } };
+    function row(v, e, n){ return `<div class="ph"><button class="pv" data-show="${esc(fill(v))}" data-en="${esc(fill(e))}"><b lang="vi">${esc(fill(v))}</b><span>${esc(fill(e))}</span>${n && S.settings.north ? `<small>North: <span lang="vi">${esc(n)}</span></small>` : ''}</button>${speaker(v)}</div>`; }
+  },
+
+  progress(el, go){
+    const wk = []; const s0 = weekStart(C.course.start); for (let w = s0; w <= weekStart(tripDate()); w = addDays(w, 7)) wk.push([w, Math.round(weekMinutes(w))]);
+    const mx = 300, tot = Object.keys(S.log).reduce((a,d) => a + minutesOn(d), 0), st = {input:0, output:0, study:0, fluency:0}; for (const d in S.log) for (const k in S.log[d]) if (k in st) st[k] += S.log[d][k];
+    const sum = Object.values(st).reduce((a,b)=>a+b,0), days = [...Array(7)].filter((_,i) => minutesOn(addDays(weekStart(today()), i)) > 0).length;
+    const names = {input:'Listening and reading', output:'Speaking and writing', study:'Words, sounds, grammar', fluency:'Fast practice with known words'};
+    el.innerHTML = `<div class="in page"><h1>Progress</h1><div class="nums"><div><b>${C.units.filter(passed).length}<i>/${C.units.length}</i></b><span>checkpoints</span></div><div><b>${introduced().length}</b><span>words met</span></div><div><b>${strong()}</b><span>words that stuck (a week or more)</span></div><div><b>${(tot/60).toFixed(1)}</b><span>hours in total</span></div><div><b>${days}<i>/7</i></b><span>days this week</span></div></div>
+      <h2>Minutes per week</h2><div class="bars">${wk.map(([w,m]) => `<div class="${w === weekStart(today()) ? 'cur' : ''}"><span>${m || ''}</span><i style="height:${Math.max(m ? 3 : 1, Math.min(100, m/mx*100))}%"></i><small>${nice(w,{month:'numeric',day:'numeric'})}</small></div>`).join('')}</div>
+      <h2>Balance</h2>${sum ? `<p>A good course splits time roughly evenly across four kinds of practice.</p><div class="acc">${Object.entries(st).map(([k,v]) => `<div><span>${names[k]}</span><i><b style="width:${v/sum*100}%"></b></i><em>${Math.round(v/sum*100)}%</em></div>`).join('')}</div>` : '<p>Your split between listening, speaking, study and fast practice shows up here after the first few bites.</p>'}
+      ${S.talks.length ? `<h2>Conversations</h2>${[...S.talks].reverse().slice(0,8).map(t => `<details><summary>${nice(t.d)}: ${esc(t.title)}</summary><p class="pre">${esc(t.fixes || 'No corrections saved.')}</p></details>`).join('')}` : ''}
+      <h2>Settings</h2><div class="set">
+        <label for="s-name">Your name, for dialogues and prompts</label><input id="s-name" value="${esc(S.settings.name)}" autocomplete="off" placeholder="Alex">
+        <label for="s-trip">Departure date</label><input id="s-trip" type="date" value="${esc(tripDate())}">
+        <label for="s-rate">Voice speed</label><select id="s-rate">${[[.65,'Slow'],[.85,'Clear'],[1,'Normal']].map(([v,t]) => `<option value="${v}" ${S.settings.rate === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
+        <label class="sw"><input type="checkbox" id="s-tones" ${S.settings.showTones ? 'checked' : ''}><span><b>Pitch lines above words</b><small>Turn off once you can read tones without help</small></span></label>
+        <label class="sw"><input type="checkbox" id="s-north" ${S.settings.north ? 'checked' : ''}><span><b>Show Northern alternatives</b></span></label><p class="saved" aria-live="polite"></p></div>
+      <h2 id="sync">Phone and laptop</h2><div class="sync"></div><details><summary>Move progress by hand</summary><p>Copy a backup here and restore it on the other device. Restoring merges the two, so nothing is lost.</p><div class="row2 l"><button class="btn" data-copy>Copy backup</button><button class="btn" data-file>Download backup</button></div><label class="nt" for="imp">Paste a backup</label><textarea id="imp" rows="3"></textarea><button class="btn" data-imp>Restore and merge</button><p class="made" aria-live="polite"></p></details>
+      <h2>How this course works</h2>${about()}
+      <h2>Start over</h2><button class="btn" data-reset>Erase my progress</button></div>`;
+    syncBox($(el,'.sync'));
+    const msg = t => $(el,'.made').textContent = t, set = (id, k, f) => $(el, id).onchange = e => { setPref(k, f(e.target)); $(el,'.saved').textContent = 'Saved.'; };
+    set('#s-name','name', t => t.value.trim().slice(0,30)); set('#s-rate','rate', t => +t.value); set('#s-tones','showTones', t => t.checked); set('#s-north','north', t => t.checked); set('#s-trip','trip', t => t.value === C.course.tripDate ? '' : t.value);
+    $(el,'[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(exportCode()); msg('Backup copied. On an iPhone and Mac with the same Apple Account, you can paste it straight onto the other one.'); } catch { $(el,'#imp').value = exportCode(); $(el,'#imp').select(); msg('Copy the selected text by hand.'); } };
+    $(el,'[data-file]').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([exportCode()], {type:'application/json'})); a.download = `di-viet-nam-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+    $(el,'[data-imp]').onclick = () => { try { importCode($(el,'#imp').value); mountMine(); VIEWS.progress(el, go); $(el,'.made').closest('details').open = true; $(el,'.made').textContent = 'Restored and merged.'; } catch { msg('That doesn\'t look like a backup from this site. Copy the whole text and try again.'); } };
+    const rs = $(el,'[data-reset]'); rs.onclick = async () => { if (rs.dataset.sure) { resetAll(); await syncNow(); location.hash = '#today'; location.reload(); } else { rs.dataset.sure = 1; rs.classList.add('danger'); rs.textContent = isOn() ? 'Tap again to erase everything, on every synced device' : 'Tap again to erase everything'; setTimeout(() => { delete rs.dataset.sure; rs.classList.remove('danger'); rs.textContent = 'Erase my progress'; }, 4000); } };
+  }
+};
+
+// GitHub makes the key, the learner pastes it, and it stays on this device.
+const KEYURL = 'https://github.com/settings/personal-access-tokens/new?name=Di+Viet+Nam+sync&description=Lets+my+Vietnamese+course+save+progress&expires_in=180&gists=write';
+const ago = t => { const m = Math.round((Date.now()-t)/6e4); return m < 1 ? 'just now' : m < 60 ? `${m} minute${m > 1 ? 's' : ''} ago` : new Date(t).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}); };
+function syncBox(box){
+  const draw = () => {
+    if (!box.isConnected) return document.removeEventListener('sync', draw);
+    if (isOn() && status.state !== 'key') {
+      box.innerHTML = `<p><b>Sync is on.</b> ${status.state === 'busy' ? 'Syncing now…' : status.state === 'ok' ? `Last synced ${ago(lastSync())}.` : esc(status.msg || 'Waiting to sync.')} Your progress follows you to every device that uses the same key.</p><div class="row2 l"><button class="btn" data-now>Sync now</button><button class="btn" data-off>Turn off here</button></div><p class="hint">Setting up another device? <button class="link" data-ck>Copy the key</button> and paste it there. Treat it like a password.</p>`;
+      $(box,'[data-ck]').onclick = async e => { const b = e.target; try { await copyKey(); b.textContent = 'Copied'; } catch { b.textContent = 'Copying was blocked'; } };
+      $(box,'[data-now]').onclick = () => syncNow(); $(box,'[data-off]').onclick = () => { disconnect(); draw(); };
+      return;
+    }
+    if ($(box,'#s-key')) return;
+    box.innerHTML = `${status.state === 'key' ? `<p class="nope">${esc(status.msg)}</p>` : '<p>Right now, progress is saved in this browser only. Turn on sync once on each device and it stays the same everywhere.</p>'}
+      <ol class="steps"><li><b>Make a key on GitHub.</b> The form is already filled in. Scroll down and tap Generate token.<a class="btn" href="${KEYURL}" target="_blank" rel="noopener">${icon('ext')} Open GitHub</a></li><li><b>Paste the key here.</b><label class="nt" for="s-key">GitHub key</label><input id="s-key" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"><button class="btn go" data-con>Turn on sync</button><p class="smsg" aria-live="polite"></p></li><li><b>Do step 2 on your other device</b> with the same key. On a phone, add the site to your Home Screen first, then connect from there.</li></ol>
+      <p class="hint">The key can only touch gists, which are small notes on GitHub. It stays on this device. Your progress goes into one unlisted gist in your account: it isn't searchable, but anyone who had its exact link could read it.</p>`;
+    $(box,'[data-con]').onclick = async e => { const b = e.currentTarget, m = $(box,'.smsg'), k = $(box,'#s-key').value; b.disabled = true; m.textContent = 'Connecting…'; try { await connect(k); box.innerHTML = ''; draw(); } catch (x) { if (m.isConnected) { m.textContent = x.message; b.disabled = false; } } };
+  };
+  document.addEventListener('sync', draw); draw();
+}
+
+function about(){
+  return `<details><summary>Why the Southern accent?</summary><p>Most Vietnamese speakers in the Bay Area have Southern roots, so you can practice here before you fly. Southern speech also has five spoken tones instead of six. Speakers across the country understand it. You learn Northern words by ear in checkpoint 21, and the Northern version sits next to each card.</p></details>
+  <details><summary>Why short bites?</summary><p>Spread-out practice beats cramming for language learning. <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/lang.12479" target="_blank" rel="noopener">A 2022 meta-analysis of 48 experiments</a> covers the evidence. Cards come back after 1 day, 3 days, about a week, and then longer, and every card returns once just before the trip.</p></details>
+  <details><summary>Why the tone training?</summary><p>Identifying sounds across many voices reliably improves perception, and tones respond well, according to <a href="https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/high-variability-phonetic-training-hvpt-a-metaanalysis-of-l2-perceptual-training-studies/6ABB8C1F32D88D53EA8D05A4565E76F6" target="_blank" rel="noopener">a meta-analysis of this method</a>. That's why the quiz switches voices.</p></details>
+  <details><summary>Why repeat the same story three times?</summary><p>Retelling the same thing in less time each round builds speed without new words getting in the way. Many Gemini prompts use it.</p></details>
+  <details><summary>What can I expect by March?</summary><p>About 35 to 40 hours of practice. That's enough to order, bargain, introduce yourself, get around, make small talk and fix misunderstandings. It isn't enough for fast group conversation or the news. For English speakers, Vietnamese is a long road, and this is a strong first stretch.</p></details>
+  <details><summary>About the voice on this site</summary><p>${hasRecorded() ? 'Words and conversations use two computer-made Southern voices, and Northern words use a Northern one. They aren\'t real people, so when a video sounds different, trust the video. For text without a recording, your device\'s own Vietnamese voice fills in, and that one is usually Northern.' : 'Tapping a word uses your device\'s Vietnamese voice, which has a Northern accent on Apple devices. Use it for rhythm and vowels. For the Southern sound of d, gi, v, final n and t, and the hỏi/ngã tone, trust the videos and the Tone lab.'}</p></details>`;
+}
+
+// First visit: a name, and how to install on a phone.
+function welcome(el, go){
+  const d = document.createElement('dialog'); d.className = 'dlg'; d.innerHTML = `<form method="dialog"><h2>Xin chào!</h2><p>What should people call you in the dialogues?</p><label class="nt" for="w-name">Your name</label><input id="w-name" autocomplete="given-name" placeholder="Alex">${location.protocol === 'https:' ? '<p><b>Put this on your phone.</b> On iPhone, open it in Safari, tap Share, then Add to Home Screen. Place it where your social apps are now.</p>' : ''}<button class="btn go wide">Start</button></form>`;
+  el.append(d); d.addEventListener('close', () => { const n = d.querySelector('#w-name').value.trim().slice(0,30); S.settings.welcomed = true; if (n) setPref('name', n); else save(); d.remove(); go(); }); d.showModal();
+}
+
+// ---- The feed -------------------------------------------------------------
+export function scrollFeed(el, go){
+  const known = introduced().filter(c => c.unit !== 'mine'), pool = known.length >= 6 ? known : [...C.cards.values()].filter(c => c.unit === 'u01');
+  const N = 12, cs = pick(pool, 8), facts = pick(C.kit.facts, 2), short = pick(C.kit.shorts, 1)[0], items = [];
+  cs.forEach((c,i) => items.push(i % 2 ? {t:'q', c} : {t:'c', c})); facts.forEach((f,i) => items.splice(3 + i*4, 0, {t:'f', f})); items.splice(5, 0, {t:'v', s:short}); items.splice(8, 0, {t:'tone'});
+  items.length = N; let right = 0, asked = 0; const t0 = Date.now();
+  el.innerHTML = `<div class="feed" tabindex="0">${items.map((x,i) => `<section class="fi" data-i="${i}"><div class="fc"></div><small class="fn">${i+1} / ${N}</small></section>`).join('')}<section class="fi end2" data-i="${N}"><div class="fc"></div></section></div><a class="fx" href="#today" aria-label="Close">${icon('close')}</a>`;
+  const feed = $(el, '.feed'), nxt = i => $(feed, `[data-i="${i+1}"]`)?.scrollIntoView({behavior:'smooth'});
+  const draw = (sec, x, i) => { const b = $(sec, '.fc'); if (sec.dataset.d) return; sec.dataset.d = 1;
+    if (x.t === 'c') b.innerHTML = `<p class="ask">Say it, then tap</p><button class="line xl" data-say="${esc(fill(x.c.vi))}" data-peek>${vi(x.c.vi)}</button><p class="en pk">${esc(fill(x.c.en))}</p>${x.c.note ? `<p class="note pk">${esc(x.c.note)}</p>` : ''}`, $$(b,'.pk').forEach(p => p.style.visibility = 'hidden'), $(b,'[data-peek]').addEventListener('click', () => $$(b,'.pk').forEach(p => p.style.visibility = ''));
+    else if (x.t === 'f') b.innerHTML = `<p class="ask">Good to know</p><p class="fact">${esc(x.f[0])}</p><button class="line xl" data-say="${esc(x.f[1])}">${vi(x.f[1])}</button>`;
+    else if (x.t === 'v') { b.innerHTML = `<p class="ask">${esc(x.s[1])}</p><button class="thumb" aria-label="Play ${esc(x.s[1])}"><img src="https://i.ytimg.com/vi/${x.s[0]}/hqdefault.jpg" alt="">${icon('play')}</button><small>${esc(x.s[2])}</small>`; $(b,'.thumb').onclick = e => e.currentTarget.outerHTML = player(x.s[0], x.s[1]); }
+    else { const q = x.t === 'tone' ? Q.tone() : pick([Q.read, Q.recall, Q.spell])[0](x.c); if (q.kind === 'tone') { b.innerHTML = '<p class="ask">Ready for a tone?</p><button class="btn go">Play it</button>'; $(b,'button').onclick = () => go1(q); } else go1(q); }
+    function go1(q){ asked++; run(b, [q], {retry:false, onAnswer: (_, ok) => { if (ok) right++; else if (q.card) { const c = S.cards[q.card]; if (c) { c.d = today(); } } save(); }, onEnd: () => { b.innerHTML = '<p class="ask">Next</p>'; nxt(i); }}); }
+  };
+  let logged = false;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = +e.target.dataset.i; if (i < N) { draw(e.target, items[i], i); return; }
+    const m = Math.min(12, (Date.now()-t0)/6e4); if (!logged) { logged = true; logMinutes(m, 'fluency'); }
+    $(e.target, '.fc').innerHTML = `<h2>That's the end.</h2><p>${asked ? `${right} of ${asked} right, in ` : 'You spent '}about ${Math.max(1, Math.round(m))} minute${Math.round(m) > 1 ? 's' : ''}. Real feeds never tell you when to stop. This one does.</p><a class="btn go wide" href="#today">Back to my day</a><button class="btn wide" data-more>One more round</button>`; $(e.target,'[data-more]').onclick = () => scrollFeed(el, go); }), {root:feed, threshold:.6});
+  $$(feed,'.fi').forEach(s => io.observe(s));
+}

@@ -1,0 +1,55 @@
+{
+ "id":"u14","title":"Yesterday, today, tomorrow",
+ "can":["Describe your normal day","Say what you did and what you'll do","Ask if someone has done something yet"],
+ "cards":[
+  ["đã","did (past marker)","Optional when a time word already makes it clear."],
+  ["đang","-ing, right now"],
+  ["sẽ","will"],
+  ["xong","finished","ăn xong = done eating."],
+  ["thức dậy","to wake up"],
+  ["đi ngủ","to go to bed"],
+  ["đi học","to go to class"],
+  ["đi làm","to go to work"],
+  ["về nhà","to go home"],
+  ["ăn sáng","to have breakfast"],
+  ["mỗi ngày","every day"],
+  ["thường","usually"],
+  ["trước","before"],
+  ["sau","after"],
+  ["bận","busy"],
+  ["rảnh","free (not busy)"],
+  ["hồi nãy","a little while ago","","lúc nãy"],
+  ["ngày mốt","the day after tomorrow","","ngày kia"]
+ ],
+ "lessons":[
+  {"day":1,"min":5,"title":"Verbs never change","body":[
+   ["p","No conjugation, ever. [[ăn]] is eat, ate, eating and will eat. The time comes from a time word, or from a small marker."],
+   ["table",["Marker","Meaning","Example"],[["…rồi","already done (most common in speech)","[[Em ăn rồi]]"],["đang","in progress","[[Em đang ăn]]"],["sẽ","will","[[Em sẽ ăn]]"],["đã","past (more formal)","[[Em đã ăn]]"],["chưa","not yet","[[Em chưa ăn]]"]]],
+   ["ex","Hôm qua em đi San José.","Yesterday I went to San José.","No marker needed. hôm qua does the job."],
+   ["tip","Beginners overuse đã. In conversation, a time word or rồi sounds more natural."],
+   ["check","The most natural \"I've already eaten\" is…",["Em ăn rồi","Em sẽ ăn","Em đang ăn"],0,"rồi at the end marks it as done."],
+   ["check","Ngày mai em đi Việt Nam means…",["I went to Vietnam","I'm going to Vietnam tomorrow","I'm in Vietnam"],1,"ngày mai sets the time."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"zYr7Or5Y16o","title":"Grammar: đang, sẽ and rồi","ch":"Learn Vietnamese With SVFF","sec":412,"core":true,"do":"Make one sentence about today with each word."},
+  {"day":3,"yt":"BaLEKev5aBg","title":"Morning activities","ch":"Learn Vietnamese With SVFF","sec":558,"core":true,"do":"Act out your own morning while you repeat."}
+ ],
+ "drill":{"day":2,"kind":"tones","min":4,"title":"Tone ear training"},
+ "dialogue":{"day":2,"voice":"m","title":"How was your day?","scene":"Anh Minh calls in the evening.","you":"Em","lines":[
+   ["Minh","Em đang làm gì đó?","What are you up to?"],
+   ["Em","Dạ, em đang học. Hôm nay em bận lắm.","I'm studying. I was really busy today."],
+   ["Minh","Em ăn tối chưa?","Have you had dinner yet?"],
+   ["Em","Dạ, em ăn rồi. Hồi nãy em ăn cơm tấm.","I have. I had broken rice a little while ago."],
+   ["Minh","Ngày mai em có rảnh không?","Are you free tomorrow?"],
+   ["Em","Ngày mai em đi học. Ngày mốt em rảnh.","I have class tomorrow. I'm free the day after."],
+   ["Minh","Vậy ngày mốt mình đi uống cà phê nha!","Then let's get coffee the day after tomorrow!"]],
+  "q":[["When will they get coffee?",["Tonight","Tomorrow","The day after tomorrow"],2],["What had they eaten?",["Broken rice","Phở","Nothing yet"],0]]},
+ "reading":{"day":3,"title":"A student's day","intro":"Read it once in your head, once aloud, and once without stopping.","lines":[["Mỗi ngày em thức dậy lúc bảy giờ sáng.","Every day I wake up at 7 am."],["Em ăn sáng rồi đi học.","I have breakfast, then go to class."],["Buổi chiều em học ở thư viện.","In the afternoon I study at the library."],["Em thường về nhà lúc sáu giờ.","I usually go home at six."],["Buổi tối em học tiếng Việt.","In the evening I study Vietnamese."],["Em đi ngủ lúc mười hai giờ.","I go to bed at twelve."]],
+  "q":[["Where is this student in the afternoon?",["At home","At the library","At work"],1]]},
+ "build":[["em đang học tiếng Việt","I'm studying Vietnamese"],["hôm qua em đi chợ","I went to the market yesterday"],["em thường thức dậy lúc tám giờ","I usually wake up at eight"],["em chưa ăn sáng","I haven't had breakfast yet"],["ngày mai em sẽ gặp chị","I'll meet you tomorrow"]],
+ "north":{"day":4,"min":3,"title":"Same meaning, Hanoi accent"},
+ "gemini":[
+  {"day":3,"min":8,"title":"My day, three times","role":"a patient listener who asks one follow-up question each round","goal":"I tell you about my day in two minutes, then again in ninety seconds, then in one minute.","must":["thức dậy lúc…","sau đó","đang","rồi"],"push":"Only correct me between rounds, never while I'm talking."},
+  {"day":4,"min":10,"title":"The nosy neighbor","role":"cô Năm, a curious neighbor in her fifties","goal":"You ask what I did yesterday, what I'm doing now and what I'll do this weekend. I answer and ask you the same.","must":["Hôm qua con…","Con đang…","Cuối tuần con sẽ…"],"push":"Ask at least two chưa questions."}]
+}

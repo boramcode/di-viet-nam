@@ -1,0 +1,64 @@
+{
+ "id":"u02","title":"Vowels, and who am I talking to?",
+ "can":["Read all twelve vowel letters","Choose the right word for \"you\" and \"I\"","Swap names and ask how someone is"],
+ "cards":[
+  ["anh","you / I (man a bit older)","Literally older brother."],
+  ["chị","you / I (woman a bit older)","Literally older sister."],
+  ["em","you / I (the younger person)","Safe for you to use for yourself with people up to about 15 years older."],
+  ["cô","you (woman around your parents' age); female teacher"],
+  ["chú","you (man a bit younger than your dad)"],
+  ["con","I (talking to your parents' generation or older)","Southern and warm. Also means child.","cháu"],
+  ["bạn","you (someone your age); friend"],
+  ["mình","I (casual, same age)","The easiest way to say I with other students."],
+  ["tôi","I (formal, neutral)","Correct but distant. You will read it more than you say it."],
+  ["tên","name"],
+  ["là","am / is / are","Links two nouns: Em là sinh viên. Never used with adjectives."],
+  ["gì","what","Goes at the end, where the answer would be."],
+  ["anh tên gì?","what's your name? (to an older guy)"],
+  ["em tên là {name}","my name is {name}","You can drop là: em tên {name}."],
+  ["khỏe không?","how are you?","Literally: healthy or not?"],
+  ["khỏe","well, healthy"],
+  ["còn anh?","and you? (to an older guy)"],
+  ["rất vui được gặp anh","nice to meet you (to an older guy)"]
+ ],
+ "lessons":[
+  {"day":1,"min":6,"title":"Twelve vowel letters","body":[
+   ["p","Vietnamese spelling is honest: a vowel letter almost always keeps its sound. The little hats and hooks on ă â ê ô ơ ư are **not tones**. They make a different letter. Tone marks are added to that: ê + ̣ = ệ."],
+   ["table",["Letter","Sounds like","Try it"],[["a","ah, as in father","[[ba]] three"],["ă","the same, but very short","[[ăn]] eat"],["â","uh, very short","[[cần]] need"],["e","eh, as in bed","[[xe]] vehicle"],["ê","ay, but cut it before the y","[[ghế]] chair"],["i / y","ee","[[đi]] go"],["o","aw, as in law","[[to]] big (North)"],["ô","oh, with no glide","[[cô]] aunt, Ms."],["ơ","uh, held long","[[mơ]] dream"],["u","oo, as in moon","[[thu]] autumn"],["ư","oo while smiling: spread your lips","[[tư]] four (in Wednesday)"]]],
+   ["tip","For ư, say \"oo\", freeze your tongue, then smile. For ơ, say the \"u\" in \"fur\" with no r."],
+   ["check","Which letter is ăn's first letter?",["a with a tone","a short a, its own letter","a long a"],1,"The curved hat makes it a different, shorter vowel. It is not a tone mark."],
+   ["check","Your lips for ư should be…",["rounded","spread, like a smile","closed"],1,"Rounding turns it into u, which is a different word."]
+  ]},
+  {"day":2,"min":6,"title":"You, I, and the family trick","body":[
+   ["p","Vietnamese has no single word for \"you\". You call people by family words, based on their age compared with yours. The same word can mean I or you, depending on who is talking."],
+   ["table",["They look…","Call them","Call yourself"],[["Your age","[[bạn]]","[[mình]]"],["A bit older, man","[[anh]]","[[em]]"],["A bit older, woman","[[chị]]","[[em]]"],["Parents' age, man","[[chú]]","[[con]]"],["Parents' age, woman","[[cô]]","[[con]]"],["Clearly younger","[[em]]","anh or chị"]]],
+   ["ex","Anh khỏe không?","How are you? (to an older guy)"],
+   ["ex","Dạ, em khỏe. Còn anh?","I'm well. And you?","The listener was called anh, so the answer uses em for I."],
+   ["tip","Not sure? Guess a bit older rather than younger, start with dạ, and copy whatever they call you. People often ask your age right away. They are choosing a pronoun, not being rude."],
+   ["check","A woman about your mom's age serves you. You call her…",["chị","cô","bạn"],1,"cô for a woman around your parents' age, and you become con."],
+   ["check","Your older friend Minh asks: Em khỏe không? Who is em?",["Minh","You","Someone else"],1,"He is speaking to you, and you are the younger one."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"XxrJOuRg6kg","title":"Vietnamese basic vowels (Southern)","ch":"Learn Vietnamese With SVFF","sec":543,"core":true,"do":"Copy the mouth shapes, not only the sounds. Use your phone camera as a mirror for ư and ơ."},
+  {"day":2,"yt":"IuMofF1C_Bk","title":"How to call someone in Vietnamese, part 1","ch":"HowToVietnamese","sec":252,"core":true,"do":"Pause and name three people you know. Which word would you use for each?"},
+  {"day":3,"yt":"mkuR1-UMTxQ","title":"Lesson 1: Greeting (Southern accent)","ch":"Learn Vietnamese With SVFF","sec":521,"core":true,"do":"Watch the play from the start, then again at 5:59 without subtitles."},
+  {"day":4,"yt":"mLAc37aFuNM","title":"Vietnamese alphabet (Southern)","ch":"Learn Vietnamese With SVFF","sec":395,"do":"Say each letter before the teacher does."}
+ ],
+ "drill":{"day":3,"kind":"pairs","min":4,"title":"Vowel ears","items":[["cô","cơ"],["tu","tư"],["mơ","mưa"],["to","tô"],["bê","be"],["cân","căn"],["thu","thư"],["thơ","thô"],["lê","le"],["đu","đô"]]},
+ "dialogue":{"day":2,"voice":"m","title":"Meeting Minh","scene":"A friend introduces you to Minh, who is about 25.","you":"Em","lines":[
+   ["Minh","Chào em! Em tên gì?","Hi! What's your name?"],
+   ["Em","Dạ, em chào anh. Em tên là {name}.","Hello. My name is {name}."],
+   ["Em","Còn anh, anh tên gì?","And you, what's your name?"],
+   ["Minh","Anh tên Minh. Em khỏe không?","I'm Minh. How are you?"],
+   ["Em","Dạ, em khỏe. Còn anh?","I'm well. And you?"],
+   ["Minh","Anh cũng khỏe. Rất vui được gặp em.","I'm well too. Nice to meet you."],
+   ["Em","Dạ, em cũng rất vui được gặp anh.","Nice to meet you too."]],
+  "q":[["Why does Minh say anh for himself?",["He is formal","He is older than you","It is his name"],1],["What does cũng mean here?",["very","too / also","not"],1]]},
+ "reading":{"day":4,"title":"Read names out loud","intro":"Real first names. Read each one with its tone, then tap to check.","lines":[["Lan","orchid"],["Minh","bright"],["Hà","river"],["Tú","star, elegant"],["Thảo","kind, devoted"],["Dũng","brave. In the South D sounds like y"],["Ngọc","gem"],["Phượng","phoenix"]],
+  "q":[["Which name has the low, heavy nặng tone?",["Hà","Tú","Ngọc"],2]]},
+ "build":[["em tên là {name}","My name is {name}"],["em khỏe còn anh","I'm well, and you?"],["rất vui được gặp chị","Nice to meet you (to an older woman)"],["anh tên gì","What's your name? (to an older guy)"]],
+ "gemini":[
+  {"day":3,"min":8,"title":"Three people, three pronouns","role":"three different people in turn: first Minh (25, a man), then cô Hoa (50, a woman), then Vy (my age)","goal":"I greet each one, choose the right pronouns, give my name, ask theirs and ask how they are.","must":["Em tên là…","Con tên là…","Mình tên là…","Anh tên gì?","Khỏe không?","Còn anh?"],"push":"If I choose a pronoun that doesn't fit the person's age, react the way a real person would, then tell me the right one."},
+  {"day":4,"min":8,"title":"No-script introduction","role":"Vy, a student my age I have just met at a café","goal":"We introduce ourselves and chat for two minutes. Then we do it again in one and a half, and again in one.","must":["mình","bạn","Rất vui được gặp bạn"],"push":"On the last round, answer quickly and don't wait for me."}]
+}

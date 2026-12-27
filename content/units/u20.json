@@ -1,0 +1,60 @@
+{
+ "id":"u20","title":"Make a friend",
+ "can":["Invite someone and accept an invitation","Take a compliment the Vietnamese way","Sound warm with nha, vậy and hả"],
+ "cards":[
+  ["đi chơi","to hang out, go out"],
+  ["đi ăn không?","want to go eat?"],
+  ["mời","to invite, to treat"],
+  ["để em trả","let me pay"],
+  ["nha","friendly softener","At the end: Đi nha! = Let's go, OK?","nhé"],
+  ["hả?","huh? really?","","à?"],
+  ["thiệt hả?","really?","","thật à?"],
+  ["vậy","so, then, that way","Sao vậy? = Why's that? / What happened?"],
+  ["trời ơi!","oh my god!"],
+  ["dễ thương","cute, sweet"],
+  ["dạ, em nói chưa giỏi đâu","oh, I don't speak that well yet","The standard humble reply to a compliment."],
+  ["không sao đâu","no problem, don't worry"],
+  ["một hai ba, dô!","one, two, three, cheers!","","một hai ba, zô!"],
+  ["hẹn gặp lại","see you again"],
+  ["giữ liên lạc nha","let's stay in touch"],
+  ["em có Zalo không?","are you on Zalo?","Zalo is Vietnam's main messaging app."]
+ ],
+ "lessons":[
+  {"day":1,"min":5,"title":"Little words that make you sound human","body":[
+   ["p","Your sentences are correct now, but they can still sound flat. Southern speech runs on tiny endings."],
+   ["table",["Ending","Feeling","Example"],[["nha","warm, let's agree","[[Mai gặp nha!]] See you tomorrow, OK!"],["hả","checking, surprised","[[Em là người Mỹ hả?]] Oh, you're American?"],["đó","pointing it out","[[Ngon lắm đó]] It's really good, you know"],["nè","look, here","[[Đây nè]] Here it is"],["đâu","stresses a no: not at all","[[Không mắc đâu]] It's really not expensive"]]],
+   ["tip","Start by adding nha to every goodbye and every suggestion. That one word will do a lot of work for you."],
+   ["check","Which sounds friendliest?",["Đi ăn.","Đi ăn nha!","Đi ăn đâu."],1,"nha turns an order into an invitation."]
+  ]},
+  {"day":2,"min":4,"title":"Compliments and who pays","body":[
+   ["p","You'll hear [[giỏi quá!]] after your first full sentence. Don't just say thank you. Be a little modest, then smile."],
+   ["ex","Em nói tiếng Việt giỏi quá!","Your Vietnamese is so good!"],["ex","Dạ, em nói chưa giỏi đâu. Em còn đang học.","Oh, not yet. I'm still learning."],
+   ["p","The person who invites, or the oldest person, usually pays. Offer anyway with [[để em trả]]. If you lose the fight, say you'll get the next one."],
+   ["ex","Lần sau em mời nha!","Next time it's on me!"],
+   ["check","Your older friend invited you and reaches for the bill. A graceful line is…",["Tính tiền!","Để em trả… Dạ, lần sau em mời nha!","Mắc quá!"],1,"Offer, give in, and promise next time."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"JSGS3yEx7vo","title":"Final particles, part 1","ch":"Learn Vietnamese With SVFF","sec":372,"core":true,"do":"Choose two particles and use them in every sentence you say today."},
+  {"day":2,"yt":"f0LgCEw6SAQ","title":"Listening: a family meal","ch":"Hi Vietnamese - Southern Dialect","sec":176,"core":true,"do":"Slow version from 0:42. Who is offering food to whom?"},
+  {"day":3,"yt":"-vXy2ztiBi0","title":"How to respond when someone compliments your Vietnamese","ch":"Learn Vietnamese With Annie","sec":475,"core":true,"do":"Memorize one reply that feels like you."},
+  {"day":4,"yt":"bPCUZJa3y7I","title":"How to say cheers in Vietnamese","ch":"Jeremy Ginsburg","sec":52,"do":"Practice with a glass of water."}
+ ],
+ "drill":{"day":3,"kind":"tones","min":4,"title":"Tone ear training"},
+ "dialogue":{"day":2,"voice":"m","title":"Tuấn invites you out","scene":"Tuấn is a year older than you, and you've just met.","you":"Em","lines":[
+   ["Tuấn","Em nói tiếng Việt giỏi quá!","Your Vietnamese is so good!"],
+   ["Em","Dạ, em nói chưa giỏi đâu. Em còn đang học.","Not really. I'm still learning."],
+   ["Tuấn","Thiệt hả? Học bao lâu rồi?","Really? How long have you been learning?"],
+   ["Em","Dạ, gần ba tháng.","Almost three months."],
+   ["Tuấn","Trời ơi, hay vậy! Tối nay đi ăn không?","Wow, that's awesome! Want to go eat tonight?"],
+   ["Em","Đi chứ! Mấy giờ vậy anh?","Definitely! What time?"],
+   ["Tuấn","Bảy giờ nha. Anh mời!","Seven, OK? My treat!"],
+   ["Em","Dạ, lần sau em mời nha. Anh có Zalo không?","Next time it's on me. Are you on Zalo?"]],
+  "q":[["How long have you been learning, in this story?",["Three weeks","Almost three months","A year"],1],["Who pays tonight?",["You","Tuấn","You split it"],1]]},
+ "reading":{"day":3,"title":"Group chat","intro":"Read it with feeling. The endings are the point.","lines":[["Tối nay đi ăn ốc không mọi người?","Anyone want to go for snails tonight?"],["Đi chứ! Mấy giờ vậy?","Yes! What time?"],["Bảy giờ rưỡi nha, quán cũ.","7:30, OK? The usual place."],["Trời ơi, mình kẹt xe rồi!","Oh no, I'm stuck in traffic!"],["Không sao đâu, tới trễ cũng được.","No worries, it's fine to be late."],["Một hai ba, dô!","One, two, three, cheers!"]],
+  "q":[["What are they going to eat?",["Snails","Phở","Hotpot"],0]]},
+ "build":[["tối nay đi ăn không","Want to go eat tonight?"],["lần sau em mời nha","Next time it's on me, OK?"],["em nói chưa giỏi đâu","I don't speak that well yet"],["anh có Zalo không","Are you on Zalo?"],["để em trả tiền","Let me pay"]],
+ "gemini":[
+  {"day":3,"min":10,"title":"From stranger to friend","role":"Tuấn, a year older than me, sitting at the next table","goal":"We start with small talk, you compliment my Vietnamese, we find something in common and I invite you to do something tomorrow. We fix a time and swap Zalo.","must":["Em nói chưa giỏi đâu","Đi … không?","nha","Giữ liên lạc nha"],"push":"Use plenty of natural endings like nha, hả, vậy and đó."},
+  {"day":4,"min":10,"title":"Street-food night","role":"two friends, Tuấn and Vy, at a snail stall","goal":"Loud, casual dinner talk: we order together, tease each other, toast and fight over the bill.","must":["Một hai ba, dô!","Trời ơi!","Để em trả"],"push":"Interrupt me sometimes, so that I practice jumping back in."}]
+}

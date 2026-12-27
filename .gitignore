@@ -1,0 +1,4 @@
+.DS_Store
+.claude/
+audio/_test.json
+__pycache__/

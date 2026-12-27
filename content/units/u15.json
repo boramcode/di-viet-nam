@@ -1,0 +1,52 @@
+{
+ "id":"u15","title":"What you like, and why",
+ "can":["Say what you like and dislike","Give a reason","Chat about the weather"],
+ "cards":[
+  ["thích","to like"],
+  ["không thích lắm","don't like it much","Softer than a flat không thích."],
+  ["nghe nhạc","to listen to music"],
+  ["chơi thể thao","to play sports"],
+  ["bắn cung","archery; to shoot a bow"],
+  ["nấu ăn","to cook"],
+  ["coi phim","to watch movies","","xem phim"],
+  ["đi du lịch","to travel"],
+  ["đẹp","beautiful, nice-looking"],
+  ["vui","fun, happy"],
+  ["chán","boring"],
+  ["trời nóng","it's hot out","trời = sky, and it starts most weather sentences."],
+  ["trời mưa","it's raining"],
+  ["mát","cool, pleasantly fresh"],
+  ["nhất là","especially"],
+  ["lúc rảnh","in one's free time"]
+ ],
+ "lessons":[
+  {"day":1,"min":5,"title":"Because, and so","body":[
+   ["p","One reason turns a quiz answer into a conversation. Use [[vì]] or the chattier [[tại vì]]."],
+   ["ex","Em thích Sài Gòn vì đồ ăn ngon.","I like Saigon because the food is good."],
+   ["ex","Tại sao em học tiếng Việt? – Tại vì em sắp đi Việt Nam.","Why are you learning Vietnamese? – Because I'm going to Vietnam soon."],
+   ["p","Stack verbs directly. There's no \"to\" between them: [[thích nấu ăn]], [[muốn đi]], [[học nói]]."],
+   ["check","\"I like listening to music\" is…",["Em thích nghe nhạc","Em thích là nghe nhạc","Em thích để nghe nhạc"],0,"Verb straight after verb."],
+   ["check","\"Trời mưa\" means…",["The sky is nice","It's raining","It's hot"],1,"Weather sentences start with trời."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"GWW3p4Ei-6o","title":"Lesson 19: Hobbies – Tôi thích","ch":"Learn Vietnamese With SVFF","sec":582,"core":true,"do":"Collect three hobbies you can say about yourself."},
+  {"day":2,"yt":"qfggSdAHvtk","title":"Asking why: vậy and sao","ch":"Learn Vietnamese With SVFF","sec":320,"core":true,"do":"Ask \"Sao vậy?\" out loud ten times. You'll use it daily."},
+  {"day":3,"yt":"SgJuGZHrybM","title":"How to talk about weather","ch":"Learn Vietnamese With SVFF","sec":274,"core":true,"do":"Describe today's weather in two sentences."}
+ ],
+ "drill":{"day":2,"kind":"pairs","min":3,"title":"Similar-word ears","items":[["vui","vôi"],["mát","mắt"],["mưa","mua"],["nóng","nắng"],["thích","tích"],["chán","chắn"],["đẹp","đạp"],["phim","phin"]]},
+ "dialogue":{"day":2,"title":"Free time","scene":"Waiting for the rain to stop with Vy.","you":"Mình","lines":[
+   ["Vy","Trời mưa hoài! Lúc rảnh bạn thích làm gì?","It won't stop raining! What do you like doing in your free time?"],
+   ["Mình","Mình thích nghe nhạc và bắn cung.","I like listening to music and archery."],
+   ["Vy","Bắn cung hả? Sao bạn thích?","Archery? Why do you like it?"],
+   ["Mình","Vì vui và không ồn. Còn bạn?","Because it's fun and it's quiet. And you?"],
+   ["Vy","Mình thích nấu ăn, nhất là món miền Nam.","I like cooking, especially Southern dishes."],
+   ["Mình","Mình không thích nấu ăn lắm, nhưng mình thích ăn!","I don't like cooking much, but I like eating!"]],
+  "q":[["What does Vy like to cook?",["Northern food","Southern food","Dessert"],1],["What does hoài add to \"trời mưa hoài\"?",["on and on","a little","tomorrow"],0]]},
+ "reading":{"day":3,"title":"A profile","intro":"Read it, then write your own version in the notes.","lines":[["Mình tên là Vy, hai mươi mốt tuổi.","I'm Vy, 21."],["Mình sống ở Sài Gòn với gia đình.","I live in Saigon with my family."],["Lúc rảnh mình thích coi phim và nấu ăn.","In my free time I like watching movies and cooking."],["Mình thích trời mưa vì mát.","I like rain because it's cool."],["Mình không thích thức dậy sớm.","I don't like waking up early."]],
+  "q":[["Why does Vy like rain?",["It's cool","It's quiet","It's pretty"],0]]},
+ "build":[["em thích nghe nhạc","I like listening to music"],["em thích Sài Gòn vì đồ ăn ngon","I like Saigon because the food is good"],["lúc rảnh anh thích làm gì","What do you like to do in your free time?"],["hôm nay trời nóng quá","It's so hot today"]],
+ "gemini":[
+  {"day":2,"min":8,"title":"Good movie, boring movie","role":"Vy, a friend with strong opinions about movies and music","goal":"We each talk about something we watched or listened to lately: whether it was fun or boring, and why.","must":["coi phim","nghe nhạc","vui","chán","vì"],"push":"Ask me \"Sao vậy?\" after every opinion until I give a real reason."},
+  {"day":3,"min":10,"title":"Find three things in common","role":"Khoa, a student my age from Saigon","goal":"We chat about hobbies, food, music and weather until we find three things we both like. Every opinion needs a reason.","must":["Lúc rảnh…","vì","Sao vậy?","nhất là"],"push":"Disagree with me at least twice and make me defend my view."}]
+}

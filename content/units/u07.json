@@ -1,0 +1,56 @@
+{
+ "id":"u07","title":"Eat well",
+ "can":["Order a full meal","Say what you can't or don't eat","Compliment the food and ask for the bill"],
+ "cards":[
+  ["ăn","to eat"],
+  ["món","dish","món này = this dish."],
+  ["phở bò","beef noodle soup"],
+  ["bánh mì","bread; Vietnamese sandwich"],
+  ["cơm tấm","broken rice, usually with grilled pork","A Saigon breakfast and lunch staple."],
+  ["gỏi cuốn","fresh (summer) rolls","","nem cuốn"],
+  ["chả giò","fried spring rolls","","nem rán"],
+  ["thịt heo","pork","","thịt lợn"],
+  ["gà","chicken"],
+  ["tô","large bowl","một tô phở.","bát"],
+  ["muỗng","spoon","","thìa"],
+  ["đũa","chopsticks"],
+  ["cay","spicy"],
+  ["ngon quá!","so delicious!","The nicest thing you can say to a cook."],
+  ["ăn chay","to eat vegetarian"],
+  ["em bị dị ứng đậu phộng","I'm allergic to peanuts","Swap đậu phộng for tôm (shrimp), sữa (milk), trứng (egg).","em bị dị ứng lạc"],
+  ["no rồi","I'm full"],
+  ["tính tiền","the bill, please","Say it with ơi: Chị ơi, tính tiền!","thanh toán"]
+ ],
+ "lessons":[
+  {"day":1,"min":5,"title":"Adjectives need no \"is\"","body":[
+   ["p","In Vietnamese, adjectives behave like verbs. \"The phở is good\" is simply phở good."],
+   ["ex","Phở ngon.","The phở is good."],["ex","Phở không ngon.","The phở isn't good."],["ex","Món này cay không?","Is this dish spicy?"],
+   ["p","Turn the volume up with three small words. [[rất]] goes before. [[quá]] and [[lắm]] go after."],
+   ["ex","Rất ngon.","Very good. (neutral)"],["ex","Ngon quá!","So good! (emotional, in the moment)"],["ex","Ngon lắm.","Really good. (telling someone)"],
+   ["check","\"Not spicy\" is…",["cay không","không cay","là không cay"],1,"không before the word means not. After it, it makes a question."],
+   ["check","Món này cay không? is…",["This isn't spicy","Is this spicy?","This is very spicy"],1,"không at the end makes a yes/no question."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"3tMr1fPpbnM","title":"Listening: at a restaurant","ch":"Hi Vietnamese - Southern Dialect","sec":161,"core":true,"do":"Slow version from 0:44, normal speed from 1:49. What did they order?"},
+  {"day":2,"yt":"RYhvOOcWye0","title":"Listening: buying bánh mì","ch":"Hi Vietnamese - Southern Dialect","sec":148,"core":true,"do":"Slow version from 0:44. Play the customer out loud on the second pass."},
+  {"day":3,"yt":"C2I1dnXMq8M","title":"Lesson 9: Food and drink","ch":"Learn Vietnamese With SVFF","sec":617,"core":true,"do":"Note two dishes you want to try in Saigon."}
+ ],
+ "drill":{"day":2,"kind":"pairs","min":3,"title":"Food ears","items":[["phở","phố"],["bò","bơ"],["gà","già"],["cơm","câm"],["muối","mũi"],["cay","cai"],["chả","trà"],["bún","bốn"]]},
+ "dialogue":{"day":2,"title":"Lunch at cô Ba's","scene":"A small family restaurant. Cô Ba is in her fifties.","you":"Con","lines":[
+   ["Cô Ba","Con ăn gì?","What will you eat?"],
+   ["Con","Dạ, cho con một tô phở bò.","One beef phở, please."],
+   ["Cô Ba","Con ăn cay được không?","Can you eat spicy food?"],
+   ["Con","Dạ được, nhưng ít thôi. Con bị dị ứng đậu phộng.","Yes, but only a little. I'm allergic to peanuts."],
+   ["Cô Ba","Phở không có đậu phộng, con ăn được.","Phở has no peanuts, you can eat it."],
+   ["Con","Ngon quá, cô ơi!","It's so good!"],
+   ["Cô Ba","Ăn thêm không con?","Want some more?"],
+   ["Con","Dạ, con no rồi. Cô ơi, tính tiền!","I'm full. The bill, please!"]],
+  "q":[["Is the phở safe for someone with a peanut allergy here?",["Yes","No","She doesn't know"],0],["What does no mean in no rồi?",["no","full","done"],1]]},
+ "reading":{"day":2,"title":"The wall menu","intro":"Prices on walls often drop the zeros: 45 means 45,000 đồng.","lines":[["Phở bò tái  55","rare beef phở"],["Bún bò Huế  60","spicy Huế beef noodles"],["Cơm tấm sườn  50","broken rice with grilled pork chop"],["Gỏi cuốn (2 cuốn)  20","fresh rolls (2 rolls)"],["Hủ tiếu  50","southern clear noodle soup"],["Cơm chay  35","vegetarian rice plate"],["Trà đá  5","iced tea"]],
+  "q":[["Which one is vegetarian?",["Cơm tấm sườn","Cơm chay","Hủ tiếu"],1]]},
+ "build":[["cho con một tô phở bò","One beef phở, please"],["món này cay không","Is this dish spicy?"],["em không ăn thịt heo","I don't eat pork"],["phở này ngon quá","This phở is so good"]],
+ "gemini":[
+  {"day":2,"min":8,"title":"What is in this dish?","role":"anh Tám, a street-food cook of about 35 who loves explaining food","goal":"I point at five dishes and ask what each one is, whether it is spicy and whether it has pork or chicken. Then I order two.","must":["Món này cay không?","thịt heo","gà","Cho em một tô…"],"push":"Give each answer in one short sentence, and ask me what I think after I taste it."},
+  {"day":3,"min":10,"title":"Dinner for two","role":"cô Ba, a warm restaurant owner in her fifties","goal":"I order for me and a vegetarian friend. I ask if one dish is spicy, mention a peanut allergy, compliment the food and ask for the bill.","must":["Cho con…","Món này cay không?","dị ứng đậu phộng","Ngon quá","Tính tiền"],"push":"Tell me one dish I asked for is sold out (hết rồi), so I have to choose another."}]
+}

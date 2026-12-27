@@ -1,0 +1,60 @@
+{
+ "id":"u09","title":"The market",
+ "can":["Point at things and ask for them","Ask for a size or color","Bargain with a smile"],
+ "cards":[
+  ["mua","to buy"],
+  ["bán","to sell","Only the tone separates bán (sell) and bạn (friend)."],
+  ["cái này","this one"],
+  ["cái đó","that one"],
+  ["lấy","to take","Em lấy cái này = I'll take this one."],
+  ["coi","to look at, to watch","","xem"],
+  ["em coi thôi","I'm just looking"],
+  ["áo","shirt, top"],
+  ["giày","shoes"],
+  ["lớn","big","","to"],
+  ["nhỏ","small","","bé"],
+  ["màu","color"],
+  ["đỏ","red"],
+  ["xanh","blue or green","xanh dương = blue, xanh lá = green."],
+  ["trắng","white"],
+  ["mắc quá!","too expensive!"],
+  ["bớt chút được không?","can you lower it a bit?","bớt = reduce."]
+ ],
+ "lessons":[
+  {"day":1,"min":5,"title":"cái, con, trái: words that hold things","body":[
+   ["p","You met ly and tô. Everyday objects have counters too. When you don't know the right one, use [[cái]]."],
+   ["table",["Word","For","Example"],[["cái","most objects","[[cái áo này]] this shirt"],["con","animals","[[một con mèo]] a cat"],["trái","fruit","[[hai trái xoài]] two mangoes"],["đôi","pairs","[[một đôi giày]] a pair of shoes"],["cuốn","books","[[cuốn sách này]] this book"]]],
+   ["p","Word order runs the opposite way from English: **counter + thing + color + this**."],
+   ["ex","cái áo xanh này","this blue shirt","Literally: item shirt blue this."],
+   ["tip","Northerners say quả for fruit. Southerners say trái."],
+   ["check","\"This red shirt\" is…",["này đỏ áo cái","cái áo đỏ này","đỏ cái áo này"],1,"counter, thing, color, this."]
+  ]},
+  {"day":2,"min":4,"title":"Bargain without being rude","body":[
+   ["p","Bargain at open markets and souvenir stalls. Don't bargain where there are price tags, in restaurants or in convenience stores."],
+   ["p","A friendly script: ask the price, look surprised, ask for a bit off, offer a number, and be ready to smile and walk."],
+   ["ex","Cái này bao nhiêu?","How much is this?"],["ex","Mắc quá! Bớt chút được không cô?","Too expensive! Can you lower it a bit?"],["ex","Một trăm được không?","How about 100?"],["ex","Dạ, con lấy cái này.","OK, I'll take it."],
+   ["check","Where should you not bargain?",["A souvenir stall","A shop with price tags","An open-air market"],1,"Tagged prices are fixed."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"WaUhpxAl1Vw","title":"Southern Vietnamese classifiers","ch":"Vietnamese with Danh","sec":380,"core":true,"do":"Pick five objects on your desk and give each one a counter."},
+  {"day":2,"yt":"OtXAHzn-bTU","title":"Shopping: prices, bargaining and payments","ch":"Learn Vietnamese With SVFF","sec":693,"core":true,"do":"Replay the fruit-seller conversation and play the customer."}
+ ],
+ "drill":{"day":2,"kind":"tones","min":4,"title":"Tone ear training"},
+ "dialogue":{"day":2,"title":"A shirt at Bến Thành","scene":"A clothing stall. The seller is about 50.","you":"Con","lines":[
+   ["Cô","Con mua gì? Vô coi đi con!","What are you buying? Come in and look!"],
+   ["Con","Dạ, con coi thôi. Cái áo này bao nhiêu, cô?","Just looking. How much is this shirt?"],
+   ["Cô","Hai trăm rưỡi.","250,000."],
+   ["Con","Mắc quá! Bớt chút được không cô?","Too expensive! Can you lower it a bit?"],
+   ["Cô","Hai trăm hai. Áo đẹp lắm con!","220,000. It's a very nice shirt!"],
+   ["Con","Một trăm tám được không?","How about 180,000?"],
+   ["Cô","Thôi, hai trăm, cô bán cho con.","Alright, 200,000 and it's yours."],
+   ["Con","Dạ, con lấy cái này. Có màu xanh dương không cô?","OK, I'll take it. Do you have it in blue?"]],
+  "q":[["What was the final price?",["180,000","200,000","220,000"],1],["What does \"Vô coi đi con\" invite you to do?",["Come in and look","Pay now","Go away"],0]]},
+ "reading":{"day":3,"title":"Shop signs","intro":"Signs you'll see around any market.","lines":[["Giảm giá 50%","50% off"],["Mua 1 tặng 1","buy one, get one free"],["Giá cố định","fixed price"],["Không trả giá","no bargaining"],["Mở cửa","open"],["Đóng cửa","closed"],["Hết hàng","sold out"]],
+  "q":[["Which sign tells you not to haggle?",["Giảm giá","Không trả giá","Hết hàng"],1]]},
+ "build":[["cái áo này bao nhiêu tiền","How much is this shirt?"],["em lấy cái màu đỏ","I'll take the red one"],["bớt chút được không cô","Can you lower it a bit? (to an older woman)"],["có cái lớn hơn không","Do you have a bigger one?"]],
+ "gemini":[
+  {"day":2,"min":8,"title":"Window shopping","role":"a chatty shoe seller of about 30","goal":"I only want to look. You show me shoes in different sizes and colors, and I say what I like, what is too big or small and what costs too much.","must":["Em coi thôi","màu","lớn","nhỏ","Mắc quá!"],"push":"Keep bringing out one more pair, so I have to turn you down politely again and again."},
+  {"day":3,"min":10,"title":"Haggle hard","role":"a funny, stubborn market seller in her fifties","goal":"I buy a shirt and two mangoes. You open high. I bargain politely, ask for another color, agree on a price and pay.","must":["Cái này bao nhiêu?","Mắc quá!","Bớt chút được không?","Con lấy cái này"],"push":"Don't give in the first time. Make me try at least two different phrases."}]
+}

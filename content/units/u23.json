@@ -1,0 +1,16 @@
+{
+ "id":"u23","title":"The final conversation",
+ "can":["Hold a fifteen-minute conversation in Vietnamese"],
+ "cards":[],
+ "lessons":[
+  {"day":1,"min":4,"title":"How to keep a conversation alive","body":[
+   ["p","You'll meet words you don't know. That isn't failing. A good speaker repairs and keeps going."],
+   ["table",["When…","Say"],[["You missed it","[[Dạ, nói lại giùm em.]]"],["It was too fast","[[Nói chậm lại giùm em.]]"],["You don't know a word","[[… là gì?]]"],["You need a word","[[Cái này tiếng Việt gọi là gì?]]"],["You need time","[[Dạ, để em nghĩ…]]"],["You want them to talk","[[Còn anh? · Rồi sao?]]"]]],
+   ["check","Someone uses the word \"hẻm\" and you don't know it. The best move is…",["Smile and nod","Hẻm là gì vậy?","Switch to English"],1,"It means alley. Now you know it, and the conversation kept going."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"2J_HrY-909M","title":"Listen to Southern Vietnamese for two minutes","ch":"VietnameseUnlocked with NgocBut","sec":115,"core":true,"do":"Lie down and listen. No notes."}
+ ],
+ "gemini":[{"day":2,"min":15,"title":"Final oral","role":"Mai, a warm Saigon local a few years older than me, meeting me for coffee","goal":"A fifteen-minute natural conversation. Cover introductions, ordering, family, what I like and why, what I did this week, my trip plans, one problem to solve and a goodbye with an invitation. Then grade me.","must":["Everything I've learned so far"],"push":"Afterwards, in English, score me 1 to 5 on being understood, understanding you, tones as far as you can tell, and keeping it going. Give me the three phrases to practice on the plane."}]
+}

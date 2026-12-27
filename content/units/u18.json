@@ -1,0 +1,41 @@
+{
+ "id":"u18","title":"Better, best, same",
+ "can":["Compare two things","Say what's best","Give an opinion on food and places"],
+ "cards":[
+  ["hơn","more, -er than","After the adjective: ngon hơn = tastier."],
+  ["nhất","most, -est","ngon nhất = the tastiest."],
+  ["bằng","as … as, equal to"],
+  ["giống","similar, same"],
+  ["khác","different"],
+  ["tốt","good (quality)"],
+  ["mới","new"],
+  ["cũ","old (things, not people)"],
+  ["nhanh","fast"]
+ ],
+ "lessons":[
+  {"day":1,"min":4,"title":"One pattern for every comparison","body":[
+   ["p","A + adjective + [[hơn]] + B. No irregular forms, and no -er or -est."],
+   ["ex","Phở này ngon hơn phở kia.","This phở is better than that one."],
+   ["ex","Sài Gòn nóng hơn California.","Saigon is hotter than California."],
+   ["ex","Món này ngon nhất!","This dish is the best!"],
+   ["ex","Cái này rẻ bằng cái đó.","This is as cheap as that one."],
+   ["check","\"Bigger\" is…",["hơn lớn","lớn hơn","lớn nhất"],1,"hơn follows the adjective."]
+  ]}
+ ],
+ "videos":[
+  {"day":1,"yt":"Dwx9lvgphck","title":"Superlatives: so sánh nhất","ch":"Learn Vietnamese With SVFF","sec":303,"core":true,"do":"Name the best food you've ever had, using nhất."},
+  {"day":3,"yt":"BgrOf6SsqOo","title":"Making comparisons","ch":"Learn Vietnamese With SVFF","sec":596,"core":true,"do":"Pause after each pattern and make your own sentence with it."}
+ ],
+ "dialogue":{"day":2,"voice":"m","title":"North or South?","scene":"Khoa from Saigon and you compare cities.","you":"Mình","lines":[
+   ["Khoa","Hà Nội với Sài Gòn khác nhau lắm.","Hanoi and Saigon are very different."],
+   ["Mình","Khác sao?","Different how?"],
+   ["Khoa","Sài Gòn nóng hơn, đồ ăn ngọt hơn.","Saigon is hotter, and the food is sweeter."],
+   ["Mình","Còn đồ ăn ở đâu ngon nhất?","And where is the food best?"],
+   ["Khoa","Ở nhà má mình!","At my mom's house!"]],
+  "q":[["What's sweeter in Saigon?",["The people","The food","The coffee"],1]]},
+ "build":[["cái này rẻ hơn cái đó","This one is cheaper than that one"],["quán này ngon nhất","This place is the best"],["Sài Gòn nóng hơn California","Saigon is hotter than California"]],
+ "north":{"day":4,"min":3,"title":"Same meaning, Hanoi accent"},
+ "gemini":[
+  {"day":2,"min":8,"title":"Help me choose","role":"a patient clerk of about 25 in a small shop that sells phones and bags","goal":"I compare two or three things: which is newer, faster, better or cheaper. I ask for your advice, then decide.","must":["hơn","nhất","mới","khác"],"push":"Recommend the most expensive one first, so I have to explain why I want another."},
+  {"day":3,"min":7,"title":"Friendly arguments","role":"Khoa, a Saigon student who loves to debate","goal":"We argue about small things: coffee or tea, beach or mountains, phở or bánh mì. Each point uses hơn or nhất plus a reason.","must":["hơn","nhất","vì"],"push":"Keep it under seven minutes and keep it funny."}]
+}
