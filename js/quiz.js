@@ -11,7 +11,7 @@ export const vi = t => ruby(fill(t), S.settings.showTones);
 export const icon = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 // Two wordings, one for each mode. The page's quiet class decides which one shows, so switching never restarts an activity.
 export const both = (loud, hushed) => `<span class="loud">${loud}</span><span class="hushed">${hushed}</span>`;
-export const speaker = (t, big, north) => `<button class="spk${big?' big':''}" data-say="${esc(fill(t))}"${north ? ' data-north' : ''} aria-label="Listen">${icon('sound')}</button>`;
+export const speaker = (t, big, north, voice) => `<button class="spk${big?' big':''}" data-say="${esc(fill(t))}"${north ? ' data-north' : ''}${voice ? ` data-voice="${voice}"` : ''} aria-label="Listen">${icon('sound')}</button>`;
 
 function others(card, key, n = 3){
   const same = [...C.cards.values()].filter(c => c.id !== card.id && c.unit === card.unit && c[key] !== card[key]);

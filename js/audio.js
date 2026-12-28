@@ -19,7 +19,7 @@ export function stop(){ synth?.cancel(); player.pause(); const f = settle; settl
 function find(text, {north, voice}){
   const get = t => [recorded[(north ? 'n:' : '') + keyOf(t)] || []].flat(); let a = get(text);
   if (!a.length && (S.settings.name || 'Alex')) a = get(text.replace(S.settings.name || 'Alex', ''));
-  const same = voice ? a.filter(x => x.startsWith(voice)) : []; const p = same.length ? same : a;
+  const same = a.filter(x => x.startsWith(north ? 'n' : voice || 'f')); const p = same.length ? same : a;   // one voice for words; the man only plays the other person in a conversation
   return p[Math.random()*p.length|0];
 }
 // The Southern female recording of a word, and that voice's level pitch in Hz.

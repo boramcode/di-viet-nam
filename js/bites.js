@@ -81,7 +81,7 @@ export const SCREENS = {
     const show = () => {
       if (i >= L.length) return done(null, 'You just spoke a whole conversation.');
       const [w, v, e] = L[i], me = w === x.you;
-      el.innerHTML = `<div class="qbar"><i style="width:${i/L.length*100}%"></i></div><p class="ask">${me ? 'Your turn. Say it first, then check.' : `${esc(w)} says`}</p><div class="bigcard">${me ? `<p class="en">${esc(fill(e))}</p><div class="rv" hidden>${vi(v)}${speaker(v, true)}</div>` : x.blind ? `${speaker(v, true)}<div class="rv" hidden>${vi(v)}<p class="en">${esc(fill(e))}</p></div><button class="link" data-words>Show the words</button>` : `${vi(v)}${speaker(v, true)}<p class="en">${esc(fill(e))}</p>`}</div>
+      el.innerHTML = `<div class="qbar"><i style="width:${i/L.length*100}%"></i></div><p class="ask">${me ? 'Your turn. Say it first, then check.' : `${esc(w)} says`}</p><div class="bigcard">${me ? `<p class="en">${esc(fill(e))}</p><div class="rv" hidden>${vi(v)}${speaker(v, true)}</div>` : x.blind ? `${speaker(v, true, false, partVoice(x, w))}<div class="rv" hidden>${vi(v)}<p class="en">${esc(fill(e))}</p></div><button class="link" data-words>Show the words</button>` : `${vi(v)}${speaker(v, true, false, partVoice(x, w))}<p class="en">${esc(fill(e))}</p>`}</div>
         ${me ? `<div class="rec">${canRecord() ? `<button class="btn mic" data-rec>${icon('mic')} Record</button>` : ''}<button class="btn" data-rev>Show the line</button><button class="btn" data-play hidden>${icon('play')} Hear yourself</button></div>` : ''}
         <div class="row2"><button class="btn" data-b ${i ? '' : 'disabled'}>Back</button><button class="btn go" data-n>${i === L.length-1 ? 'Finish' : 'Next line'}</button></div>`;
       if (!me) say(fill(v), {voice: partVoice(x, w), pitch:.9});
@@ -182,7 +182,7 @@ export const SILENT = {
   shadow(el, b, done){
     const x = b.data, mine = x.lines.map((l,i) => [l, x.lines[i-1]]).filter(([l]) => l[0] === x.you && fill(l[1]).split(' ').length > 1);
     el.innerHTML = `<h1>${esc(b.title)}</h1><p class="scene">${esc(x.scene)}</p><p>You see what the other person says and what you want to answer. Build your line, then mouth it, following the melody.</p>${footer('Start')}`;
-    $(el, '[data-done]').onclick = () => run(el, mine.map(([l, p]) => ({...Q.line([l[1], l[2]]), ask:'Build your reply', big:`${p && p[0] !== x.you ? `<div class="prev"><b>${esc(p[0])}</b><span>${vi(p[1])}</span>${speaker(p[1])}</div>` : ''}<span class="en">${esc(fill(l[2]))}</span>`})), {onEnd: r => done(null, `${r.right} of ${r.total} right first time.`)});
+    $(el, '[data-done]').onclick = () => run(el, mine.map(([l, p]) => ({...Q.line([l[1], l[2]]), ask:'Build your reply', big:`${p && p[0] !== x.you ? `<div class="prev"><b>${esc(p[0])}</b><span>${vi(p[1])}</span>${speaker(p[1], false, false, partVoice(x, p[0]))}</div>` : ''}<span class="en">${esc(fill(l[2]))}</span>`})), {onEnd: r => done(null, `${r.right} of ${r.total} right first time.`)});
   },
   say(el, b, done){
     const n = C.byId[b.unit].n, all = [...C.cards.values()].filter(c => c.unit !== 'mine' && /^\p{L}+( \p{L}+)?$/u.test(c.vi)), qs = [...pick(all.filter(c => c.unit === b.unit), 6), ...pick(all.filter(c => C.byId[c.unit].n < n), 4)].map(Q.spell);
