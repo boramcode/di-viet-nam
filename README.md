@@ -64,7 +64,7 @@ A lesson with a `topic` and a `g` pattern (such as `"g": "thing + của + owner"
 {"cảm ơn": ["f-1a2b.m4a", "m-3c4d.m4a"], "n:cốc": ["n-5e6f.m4a"]}
 ```
 
-The text is lowercase with no punctuation. File names start with the voice: `f` and `m` are Southern, `n` is Northern. When you add new words without recordings, the site uses your device's Vietnamese voice, which is usually Northern.
+The text is lowercase with no punctuation. File names start with the voice: `f` is the Southern woman, `m` the Southern man and `n` the Northern woman. Every word and phrase plays in `f`, so there's one pronunciation to copy. `m` is only for one side of a conversation. His lines were picked to match hers in tone, and `js/audio.js` plays them at 88% speed because he talks faster. When you add new words without recordings, the site uses your device's Vietnamese voice, which is usually Northern.
 
 The recordings were made with [VieNeu-TTS v3 Turbo](https://github.com/pnnbao97/VieNeu-TTS) (Apache 2.0), using the preset voices Mỹ Duyên, Thái Sơn and Ngọc Huyền. They are computer-made, not real speakers.
 

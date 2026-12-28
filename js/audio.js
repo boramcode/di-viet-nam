@@ -31,7 +31,7 @@ export function say(text, opt = {}){
   const rate = opt.rate ?? S.settings.rate, file = find(text, opt);
   if (file) return new Promise(res => {
     settle = res; const end = ok => () => { if (settle === res) settle = null; res(ok); };
-    player.src = 'audio/' + file; player.playbackRate = player.defaultPlaybackRate = rate < .7 ? .72 : rate < 1 ? .9 : 1;
+    player.src = 'audio/' + file; player.playbackRate = player.defaultPlaybackRate = (rate < .7 ? .72 : rate < 1 ? .9 : 1) * (file[0] === 'm' ? .88 : 1);   // the man's recordings run faster than the woman's
     player.onended = end(true); player.onerror = end(false); player.play().catch(end(false));
   });
   if (!hasVoice()) { document.dispatchEvent(new CustomEvent('novoice')); return Promise.resolve(false); }
