@@ -12,8 +12,8 @@
   ]}
  ],
  "videos":[
-  {"day":2,"yt":"vkZL94wVVEI","title":"Top 100 basic phrases (Southern)","ch":"Vietnami_84","sec":1106,"do":"Background listening while you pack."},
-  {"day":3,"yt":"knJVlNiXjhQ","title":"Easy Vietnamese: Hạnh Thông Tây market","ch":"Easy Languages","sec":313,"do":"Street interviews from Saigon. See how much more you catch now."}
+  {"day":2,"yt":"vkZL94wVVEI","title":"Top 100 basic phrases (Southern)","ch":"Vietnami_84","sec":1106,"lang":"mix","do":"Background listening while you pack."},
+  {"day":3,"yt":"knJVlNiXjhQ","title":"Easy Vietnamese: Hạnh Thông Tây market","ch":"Easy Languages","sec":313,"lang":"sub","do":"Real people at real speed. Read the English, and see how many words you catch now."}
  ],
  "gemini":[{"day":3,"min":5,"title":"Goodbye call","role":"Mai, calling the night before my flight","goal":"A short, happy call about when I arrive, what I want to eat first and where we'll meet.","must":["Chừng nào…?","Em muốn ăn…","Hẹn gặp lại"],"push":"Five minutes at most, then tell me to go to sleep."}]
 }

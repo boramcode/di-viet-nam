@@ -40,8 +40,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"Ku40UgkrPiE","title":"Listening: seeing a doctor","ch":"Hi Vietnamese - Southern Dialect","sec":277,"core":true,"do":"The first dialogue starts slowly at 0:22. What hurts?"},
-  {"day":2,"yt":"N-Hq12xcfec","title":"Talk about sickness – Bệnh tật","ch":"Learn Vietnamese With SVFF","sec":266,"core":true,"do":"Point to each body part as you say it."}
+  {"day":1,"k":"b","yt":"Os2WOQQyU4o","title":"At the pharmacy","ch":"Viet Language","sec":354,"lang":"en","core":true,"do":"Repeat each phrase. Which one would you need for a bad stomach?"},
+  {"day":2,"yt":"N-Hq12xcfec","title":"Talk about sickness – Bệnh tật","ch":"Learn Vietnamese With SVFF","sec":266,"lang":"en","core":true,"do":"Point to each body part as you say it."},
+  {"day":3,"k":"1","yt":"Ku40UgkrPiE","title":"Listening: seeing a doctor","ch":"Hi Vietnamese - Southern Dialect","sec":277,"lang":"mix","do":"Only the first conversation matters, and it ends at 1:45. Tap through the words first. Start with the part that has subtitles. Then try the slow part, which has none.","parts":[[67,"With subtitles"],[22,"Slow, no subtitles"]],"words":[["ói","to throw up"],["tiêu chảy","diarrhea"],["chóng mặt","dizzy"],["trúng thực","food poisoning"],["kê đơn","to prescribe"],["đỡ hơn","better than before"]]}
  ],
  "drill":{"day":2,"kind":"tones","min":3,"title":"Tone ear training"},
  "dialogue":{"day":2,"title":"Nhà thuốc","scene":"A corner pharmacy. The pharmacist is about 45.","you":"Con","lines":[

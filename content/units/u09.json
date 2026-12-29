@@ -37,8 +37,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"WaUhpxAl1Vw","title":"Southern Vietnamese classifiers","ch":"Vietnamese with Danh","sec":380,"core":true,"do":"Pick five objects on your desk and give each one a counter."},
-  {"day":2,"yt":"OtXAHzn-bTU","title":"Shopping: prices, bargaining and payments","ch":"Learn Vietnamese With SVFF","sec":693,"core":true,"do":"Replay the fruit-seller conversation and play the customer."}
+  {"day":1,"yt":"WaUhpxAl1Vw","title":"Southern Vietnamese classifiers","ch":"Vietnamese with Danh","sec":380,"lang":"en","core":true,"do":"Pick five objects on your desk and give each one a counter."},
+  {"day":2,"yt":"OtXAHzn-bTU","title":"Shopping: prices, bargaining and payments","ch":"Learn Vietnamese With SVFF","sec":693,"lang":"mix","core":true,"do":"Replay the fruit-seller conversation and play the customer."},
+  {"day":3,"k":"b","yt":"WnYzgtuHbpQ","title":"Order coffee like a local in Saigon","ch":"Sketch & Speak Vietnamese","sec":66,"lang":"sub","core":true,"do":"It moves fast, so tap through the words first and read along with the English. Then repeat the two lines you'd use yourself.","words":[["đậm vị","strong in flavor"],["uống tại chỗ","drink it here"],["thịt nguội","cold cuts"],["ốp la","fried egg"],["một ổ","one loaf, one sandwich"],["đầy đủ","with everything"]]}
  ],
  "drill":{"day":2,"kind":"tones","min":4,"title":"Tone ear training"},
  "dialogue":{"day":2,"title":"A shirt at Bến Thành","scene":"A clothing stall. The seller is about 50.","you":"Con","lines":[

@@ -32,8 +32,8 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"zYr7Or5Y16o","title":"Grammar: đang, sẽ and rồi","ch":"Learn Vietnamese With SVFF","sec":412,"core":true,"do":"Make one sentence about today with each word."},
-  {"day":3,"yt":"BaLEKev5aBg","title":"Morning activities","ch":"Learn Vietnamese With SVFF","sec":558,"core":true,"do":"Act out your own morning while you repeat."}
+  {"day":1,"yt":"zYr7Or5Y16o","title":"Grammar: đang, sẽ and rồi","ch":"Learn Vietnamese With SVFF","sec":412,"lang":"en","core":true,"do":"Make one sentence about today with each word."},
+  {"day":3,"yt":"BaLEKev5aBg","title":"Morning activities","ch":"Learn Vietnamese With SVFF","sec":558,"lang":"en","core":true,"do":"Act out your own morning while you repeat."}
  ],
  "drill":{"day":2,"kind":"tones","min":4,"title":"Tone ear training"},
  "dialogue":{"day":2,"voice":"m","title":"How was your day?","scene":"Anh Minh calls in the evening.","you":"Em","lines":[

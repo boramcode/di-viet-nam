@@ -1,13 +1,13 @@
 // The pages: Today, Course, Unit, Practice, Phrasebook, Progress.
-import {S, save, resetAll, setPref, setBusy, dropMine, today, addDays, diff, nice, fromIso, weekStart, weekMinutes, minutesOn, dueIds, strong, exportCode, importCode, logMinutes, clock, quiet, setQuiet} from './store.js';
+import {S, save, resetAll, setPref, setBusy, dropMine, today, addDays, diff, nice, fromIso, weekStart, weekMinutes, minutesOn, strong, hardKeys, setHard, exportCode, importCode, logMinutes, clock, quiet, setQuiet} from './store.js';
 import {C, current, calendarUnit, behind, required, isDone, passed, unitPct, coursePct, isBusy, overdue, need, todayList, upcoming, suggest, tripDate, geminiPrompt, introduced, mountMine, link, speaks, saved, dropSpeaking} from './plan.js';
-import {esc, TONES, TONE_KEYS, contour, parse, spoken} from './viet.js';
+import {esc, TONES, TONE_KEYS, contour, parse, spoken, numToVi} from './viet.js';
 import {say, playTone, canListen, canRecord, hasRecorded} from './audio.js';
 import * as P from './pitch.js';
 import {toneCheck, canCheck, wordFor} from './tonecheck.js';
 import {isOn, status, lastSync, syncNow, connect, disconnect, copyKey} from './sync.js';
-import {Q, run, vi, fill, speaker, both, icon, pick, shuffle, cardQ} from './quiz.js';
-import {SCREENS, tonesTable, notes, bindNotes, geminiView, review, player, parseFixes} from './bites.js';
+import {Q, run, vi, fill, speaker, both, icon, pick, shuffle, cardQ, dueNow, hardQ, hardBtn} from './quiz.js';
+import {SCREENS, tonesTable, notes, bindNotes, geminiView, review, player, parseFixes, VIDEO_LANG} from './bites.js';
 
 const $ = (el, s) => el.querySelector(s), $$ = (el, s) => [...el.querySelectorAll(s)];
 const TYPE = {cards:['cards','Words'], lesson:['book','Lesson'], video:['video','Video'], dialogue:['ear','Listening'], shadow:['mic','Speaking'], say:['mic','Tone check'], dictate:['ear','Listening'], reading:['eye','Reading'], drill:['ear','Ear training'], again:['blocks','Revision'], build:['blocks','Grammar'], gemini:['chat','Gemini Live'], mission:['flag','Mission'], check:['tile','Checkpoint']};
@@ -64,7 +64,7 @@ export function helpBox(u){
 
 export const VIEWS = {
   today(el, go){
-    const {u, now, ahead} = todayList(), due = dueIds().length, trip = diff(today(), tripDate()), list = now.length ? now : upcoming(5), more = now.length ? upcoming(now.length + 5).filter(b => !now.includes(b)) : [];
+    const {u, now, ahead} = todayList(), due = dueNow().length, trip = diff(today(), tripDate()), list = now.length ? now : upcoming(5), more = now.length ? upcoming(now.length + 5).filter(b => !now.includes(b)) : [];
     const allDone = !list.length;
     el.innerHTML = `<section class="band"><div class="in"><div class="hello"><p class="date">${fromIso(today()).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'})}</p><h1>${trip > 0 ? `${trip} days to Vietnam` : trip === 0 ? 'Today is the day' : 'Welcome back'}</h1><p>Checkpoint ${u.n} of ${C.units.length}: <a href="#unit-${u.id}">${esc(u.title)}</a>. Finish it by ${fromIso(u.to).toLocaleDateString('en-US',{weekday:'long'})}, ${nice(u.to)}. ${paceLine()}</p></div>${courseBar()}</div></section>
       <div class="in two"><section class="gap"><h2>How long have you got?</h2><div class="chips" role="group" aria-label="Minutes available">${[2,5,10,20,0].map(m => `<button class="chip" data-m="${m}" aria-pressed="false">${m ? m + ' min' : 'No limit'}</button>`).join('')}</div><div class="sug" aria-live="polite"></div>${talkBox()}
@@ -103,8 +103,8 @@ export const VIEWS = {
   },
 
   practice(el){
-    const due = dueIds().length, seen = introduced().length;
-    const items = [['#review','cards', due ? `Review ${due} due card${due>1?'s':''}` : 'Reviews', due ? 'The most valuable minutes on this site' : 'Nothing due, but you can practice ahead'],['#scroll','scroll','Scroll in Vietnamese','Quick cards in a feed, for as long as you like'],['#grammar','blocks','Grammar','Every pattern in one place, with practice'],['#tones','wave','Tone lab','Hear the tones, test your ear and get your voice checked'],['#sound','eye','Sound it out','Type any word and see how to read it'],['#numbers','hash','Number dictation','Prices and numbers at speed'],['#gemini','chat','Gemini Live library','Every conversation prompt, plus a free-talk one'],['#videos','video','Video library','All course videos in one place'],['#mine','pen','My cards',`${S.mine.length} of your own. Add words you meet`]];
+    const due = dueNow().length, hard = hardKeys().length, seen = introduced().length;
+    const items = [['#review','cards', due ? `Review ${due} due card${due>1?'s':''}` : 'Reviews', due ? 'The most valuable minutes on this site' : 'Nothing due, but you can practice ahead'],['#hard','flag','Marked as hard', hard ? `${hard} saved. Practice them any time` : 'Tap Hard on any question and it\'s saved here'],['#scroll','scroll','Scroll in Vietnamese','Quick cards in a feed, for as long as you like'],['#grammar','blocks','Grammar','Every pattern in one place, with practice'],['#tones','wave','Tone lab','Hear the tones, test your ear and get your voice checked'],['#sound','eye','Sound it out','Type any word and see how to read it'],['#numbers','hash','Number dictation','Prices and numbers at speed'],['#gemini','chat','Gemini Live library','Every conversation prompt, plus a free-talk one'],['#videos','video','Video library','All course videos in one place'],['#mine','pen','My cards',`${S.mine.length} of your own. Add words you meet`]];
     el.innerHTML = `<div class="in page"><h1>Practice</h1><p class="lead">For any gap in the day. None of this is required, and all of it counts. ${seen ? `You've met ${seen} words so far.` : ''}</p><div class="grid">${items.map(([h,i,t,s]) => `<a class="pc" href="${h}">${icon(i)}<b>${t}</b><small>${s}</small></a>`).join('')}</div></div>`;
   },
 
@@ -153,8 +153,24 @@ export const VIEWS = {
   },
 
   videos(el){
-    const vs = C.units.flatMap(u => (u.videos||[]).map((v,i) => ({...v, u, id:`${u.id}-video${i+1}`})));
-    el.innerHTML = `<div class="in page"><a class="back" href="#practice">${icon('back')} Practice</a><h1>Video library</h1><p>${vs.length} videos, nearly all from Southern-accent teachers.</p>${C.units.filter(u => u.videos?.length).map(u => `<section class="day"><h2>${u.n}. ${esc(u.title)}</h2><div class="vg">${vs.filter(v => v.u === u).map(v => `<a href="#bite-${v.id}"><img loading="lazy" src="https://i.ytimg.com/vi/${v.yt}/mqdefault.jpg" alt="" width="320" height="180"><b>${esc(v.title)}</b><small>${esc(v.ch)} · ${Math.max(1,Math.round(v.sec/60))} min</small></a>`).join('')}</div></section>`).join('')}</div>`;
+    const vs = C.units.flatMap(u => (u.videos||[]).map((v,i) => ({...v, u, id:`${u.id}-video${v.k||i+1}`})));
+    el.innerHTML = `<div class="in page"><a class="back" href="#practice">${icon('back')} Practice</a><h1>Video library</h1><p>${vs.length} videos, nearly all from Southern-accent teachers. Under each one you can see how much English it has. The later ones assume the words you've learned by then.</p>${C.units.filter(u => u.videos?.length).map(u => `<section class="day"><h2>${u.n}. ${esc(u.title)}</h2><div class="vg">${vs.filter(v => v.u === u).map(v => `<a href="#bite-${v.id}"><img loading="lazy" src="https://i.ytimg.com/vi/${v.yt}/mqdefault.jpg" alt="" width="320" height="180"><b>${esc(v.title)}</b><small>${esc(v.ch)} · ${Math.max(1,Math.round(v.sec/60))} min<br>${VIDEO_LANG[v.lang]}</small></a>`).join('')}</div></section>`).join('')}</div>`;
+  },
+
+  // Everything marked as hard, and practice on just that.
+  hard(el, go){
+    const ks = hardKeys(), vid = k => [...C.bites.values()].find(b => b.type === 'video' && 'v:' + b.data.yt === k), vids = ks.filter(k => k.startsWith('v:') && vid(k)), qs = ks.filter(k => !k.startsWith('v:') && hardQ(k)), n = Math.min(12, qs.length);
+    const label = k => { const i = k.indexOf(':'), t = k.slice(0, i), v = k.slice(i+1), s = S.hard[k].q || {}, c = C.cards.get(v);
+      return t === 'c' ? [vi(c.vi), c.en, c.vi] : t === 'north' ? [vi(c.north), `${c.en} (Northern word)`, c.north, true] : t === 's' ? [vi(v), s.en, v] : t === 'tone' ? [`<b lang="vi">${TONES[v].name}</b>`, 'Hearing this tone'] : t === 'pair' ? [vi(v.replace('|', ' / ')), 'Telling these two apart'] : t === 'num' ? [vi(numToVi(+v)), (+v).toLocaleString('en-US'), numToVi(+v)] : [`<b>${esc(s.ask).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</b>`, s.opts[s.a]]; };
+    el.innerHTML = `<div class="in page narrow"><a class="back" href="#practice">${icon('back')} Practice</a><h1>Marked as hard</h1><p class="lead">Tap <b>Hard</b> on any question or new word and it lands here. It comes back the next day and more often after that, and leaves the list once you get it right on three different days. Marking something never lowers a score.</p>
+      ${n ? `<button class="btn go" data-start>${qs.length === 1 ? 'Practice it' : qs.length > n ? `Practice ${n} of them` : `Practice all ${n}`}</button>` : ''}<div class="z"></div>
+      <div class="wl one">${qs.map(k => { const [a, b, s, north] = label(k); return `<div><span class="hv">${a}</span>${s ? speaker(s, false, north) : '<i></i>'}<button class="x" data-off="${esc(k)}" aria-label="Take this off the list">${icon('close')}</button><span>${esc(fill(b || ''))}${C.bites.has(S.hard[k].q?.src) ? ` <a href="#bite-${S.hard[k].q.src}">Go back to it</a>` : ''}</span></div>`; }).join('') || (vids.length ? '' : '<p>Nothing here yet.</p>')}</div>
+      ${vids.length ? `<h2>Videos to try again</h2><p>Give each one a few checkpoints before you go back to it.</p>${vids.map(k => { const q = S.hard[k].q; return `<div class="held"><a class="bite" href="#bite-${vid(k).id}"><span class="bi">${icon('video')}</span><span class="bt"><b>${esc(q.title)}</b><small>Skipped at checkpoint ${q.n}</small></span></a><button class="x" data-off="${esc(k)}" aria-label="Take this video off the list">${icon('close')}</button></div>`; }).join('')}` : ''}</div>`;
+    $$(el, '[data-off]').forEach(b => b.onclick = () => { setHard(b.dataset.off, false); VIEWS.hard(el, go); });
+    const st = $(el, '[data-start]'); if (st) st.onclick = () => {
+      const time = clock(), z = $(el, '.z'); st.remove(); $$(el, '.wl, .held, h2').forEach(x => x.hidden = true);
+      run(z, shuffle(qs).slice(0, 12).map(hardQ), {onEnd: r => { logMinutes(Math.max(.3, time().used), 'study'); VIEWS.hard(el, go); $(el, '.z').insertAdjacentHTML('afterbegin', `<p class="yes">${r.right} of ${r.total} right first time.</p>`); }});
+    };
   },
 
   mine(el, go){
@@ -223,7 +239,7 @@ function about(){
   <details><summary>Why short bites?</summary><p>Spread-out practice beats cramming for language learning. <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/lang.12479" target="_blank" rel="noopener">A 2022 meta-analysis of 48 experiments</a> covers the evidence. Cards come back after 1 day, 3 days, about a week, and then longer, and every card returns once just before the trip.</p></details>
   <details><summary>How does revision work?</summary><p>In four ways. Words come back as cards after 1 day, 3 days, about a week, two weeks, and then every three weeks. Lessons come back in “Build on earlier lessons”, about half a week, a week and a half, and three and a half weeks after you first saw them. Older words are steered back into your Gemini talks, and older conversations return with the text hidden. About a third of each checkpoint is older material.</p></details>
   <details><summary>What if I can't talk?</summary><p>Tap “I can't talk right now” on Today, or “Can't talk” at the top of any activity. Speaking turns into silent practice of the same material, and the spoken version waits until you can do it, even after you pass the checkpoint. Moving your lips is worth it: in <a href="https://pubmed.ncbi.nlm.nih.gov/20438265/" target="_blank" rel="noopener">a set of memory experiments</a>, people remembered words better after silently mouthing them than after only reading them. It doesn't replace speaking, so clear the list when you get a private minute.</p></details>
-  <details><summary>What if I get stuck?</summary><p>Tap “I'm stuck” under any question to see the answer. It counts as missed, so it comes back later. The Help button at the top of every activity searches all the words and lessons without losing your place.</p></details>
+  <details><summary>What if I get stuck?</summary><p>Tap “I'm stuck” under any question to see the answer. It counts as missed, so it comes back later. Tap “Hard” to see a question or word more often without it counting against you, and find everything you marked under Practice. The Help button at the top of every activity searches all the words and lessons without losing your place.</p></details>
   <details><summary>Why the tone training?</summary><p>Identifying sounds across many voices reliably improves perception, and tones respond well, according to <a href="https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/high-variability-phonetic-training-hvpt-a-metaanalysis-of-l2-perceptual-training-studies/6ABB8C1F32D88D53EA8D05A4565E76F6" target="_blank" rel="noopener">a meta-analysis of this method</a>. That's why the quiz switches voices.</p></details>
   <details><summary>Why repeat the same story three times?</summary><p>Retelling the same thing in less time each round builds speed without new words getting in the way. Many Gemini prompts use it.</p></details>
   <details><summary>What can I expect by March?</summary><p>The plan adds up to about 35 to 40 hours, and you can do as much more as you like. The plan alone is enough to order, bargain, introduce yourself, get around, make small talk and fix misunderstandings. It isn't enough for fast group conversation or the news. For English speakers, Vietnamese is a long road, and this is a strong first stretch.</p></details>
@@ -241,7 +257,7 @@ function welcome(el, go){
 export function scrollFeed(el, go){
   const known = introduced().filter(c => c.unit !== 'mine'), pool = known.length >= 6 ? known : [...C.cards.values()].filter(c => c.unit === 'u01');
   const cycle = a => { let left = []; return n => Array.from({length:n}, () => { if (!left.length) left = shuffle(a); return left.pop(); }); };   // everything once before anything repeats
-  const words = cycle(pool), facts = cycle(C.kit.facts), shorts = cycle(C.kit.shorts), items = []; let time = clock();
+  const words = cycle(pool), facts = cycle(C.kit.facts), shorts = cycle(C.kit.shorts.filter(x => x[3] <= current().n)), items = []; let time = clock();
   el.innerHTML = `<div class="feed" tabindex="0"></div><a class="fx" href="#today" aria-label="Close">${icon('close')}</a>`;
   const feed = $(el, '.feed'), nxt = i => $(feed, `[data-i="${i+1}"]`)?.scrollIntoView({behavior:'smooth'});
   const add = () => {
@@ -249,7 +265,7 @@ export function scrollFeed(el, go){
     for (const x of b) { const i = items.push(x) - 1; feed.insertAdjacentHTML('beforeend', `<section class="fi" data-i="${i}"><div class="fc"></div><small class="fn">${i+1}</small></section>`); io.observe(feed.lastElementChild); }
   };
   const draw = (sec, x, i) => { const b = $(sec, '.fc'); if (sec.dataset.d) return; sec.dataset.d = 1;
-    if (x.t === 'c') b.innerHTML = `<p class="ask">${both('Say it, then tap', 'Mouth it, then tap')}</p><button class="line xl" data-say="${esc(fill(x.c.vi))}" data-peek>${vi(x.c.vi)}</button><p class="en pk">${esc(fill(x.c.en))}</p>${x.c.note ? `<p class="note pk">${esc(x.c.note)}</p>` : ''}`, $$(b,'.pk').forEach(p => p.style.visibility = 'hidden'), $(b,'[data-peek]').addEventListener('click', () => $$(b,'.pk').forEach(p => p.style.visibility = ''));
+    if (x.t === 'c') b.innerHTML = `<p class="ask">${both('Say it, then tap', 'Mouth it, then tap')}</p><button class="line xl" data-say="${esc(fill(x.c.vi))}" data-peek>${vi(x.c.vi)}</button><p class="en pk">${esc(fill(x.c.en))}</p>${x.c.note ? `<p class="note pk">${esc(x.c.note)}</p>` : ''}${hardBtn('c:' + x.c.id)}`, $$(b,'.pk').forEach(p => p.style.visibility = 'hidden'), $(b,'[data-peek]').addEventListener('click', () => $$(b,'.pk').forEach(p => p.style.visibility = ''));
     else if (x.t === 'f') b.innerHTML = `<p class="ask">Good to know</p><p class="fact">${esc(x.f[0])}</p><button class="line xl" data-say="${esc(x.f[1])}">${vi(x.f[1])}</button>`;
     else if (x.t === 'v') { b.innerHTML = `<p class="ask">${esc(x.s[1])}</p><button class="thumb" aria-label="Play ${esc(x.s[1])}"><img src="https://i.ytimg.com/vi/${x.s[0]}/hqdefault.jpg" alt="">${icon('play')}</button><small>${esc(x.s[2])}</small>`; $(b,'.thumb').onclick = e => e.currentTarget.outerHTML = player(x.s[0], x.s[1]); }
     else { const q = x.t === 'tone' ? Q.tone() : pick([Q.read, Q.recall, Q.spell])[0](x.c); if (q.kind === 'tone') { b.innerHTML = '<p class="ask">Ready for a tone?</p><button class="btn go">Play it</button>'; $(b,'button').onclick = () => go1(q); } else go1(q); }

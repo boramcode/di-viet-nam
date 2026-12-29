@@ -1,5 +1,5 @@
 // Loads the course and turns each unit's content into a list of short "bites".
-import {S, today, diff, quiet, save} from './store.js';
+import {S, today, diff, quiet, save, isHard} from './store.js';
 
 export const C = {course:null, units:[], byId:{}, cards:new Map(), kit:null, bites:new Map()};
 
@@ -31,7 +31,8 @@ function build(u, back, old){
   if (sets.length > 1 && sets[sets.length-1].length < 3) { const x = sets.pop(); sets[sets.length-1].push(...x); }
   sets.forEach((s,i) => add('cards'+(i+1), 'cards', i+1, Math.max(3, Math.round(s.length*.7)), 1, 'study', sets.length > 1 ? `New words, set ${i+1} of ${sets.length}` : 'New words', s.map(c => c[0])));
   (u.lessons||[]).forEach((x,i) => add('lesson'+(i+1), 'lesson', x.day, x.min, i && !x.core ? 2 : 1, 'study', x.title, x));
-  (u.videos||[]).forEach((x,i) => add('video'+(i+1), 'video', x.day, Math.max(1, Math.ceil(x.sec/60)), x.core ? 2 : 3, 'input', x.title, x));
+  // k keeps a video's own mark when others are added, moved or taken out around it.
+  (u.videos||[]).forEach((x,i) => add('video'+(x.k||i+1), 'video', x.day, Math.max(1, Math.ceil(x.sec/60)), x.core ? 2 : 3, 'input', x.title, x));
   if (u.dialogue) { add('dialogue', 'dialogue', u.dialogue.day, 4, 1, 'input', `Listen: ${u.dialogue.title}`, u.dialogue); add('shadow', 'shadow', u.dialogue.day+1, 5, 2, 'fluency', `Shadow: ${u.dialogue.title}`, u.dialogue); }
   if (u.drill) add('drill', 'drill', u.drill.day, u.drill.min, 2, 'study', u.drill.title, u.drill);
   if (u.north) add('north', 'drill', u.north.day, u.north.min, 2, 'input', u.north.title, {...u.north, kind:'north'});
@@ -127,9 +128,9 @@ export function suggest(min, due){
 export function geminiPrompt(u, g, name, typed){
   const known = [], end = C.units.indexOf(u);
   for (let i=0;i<=end;i++) for (const c of C.units[i].cards) known.push(c[0].replace('{name}', name || '…'));
-  // Older words to work in: the ones missed most, then a few from each earlier unit that is due to come back.
+  // Older words to work in: the ones marked as hard or missed most, then a few from each earlier unit that is due to come back.
   const any = a => a.map(x => [Math.random(), x]).sort((p,q) => p[0]-q[0]).map(x => x[1]), old = C.units.slice(0, Math.max(0, end)).flatMap(x => x.cards.map(c => c[0])).filter(w => !w.includes('{'));
-  const weak = old.filter(w => S.cards[w]?.l).sort((a,b) => S.cards[b].l - S.cards[a].l).slice(0, 3), back = [...new Set([...weak, ...gaps(u.n).flatMap(x => any((C.units[end-x]?.cards || []).map(c => c[0]).filter(w => !w.includes('{'))).slice(0, 2))])].slice(0, 9);
+  const slips = w => (isHard('c:' + w) ? 100 : 0) + (S.cards[w]?.l || 0), weak = old.filter(slips).sort((a,b) => slips(b) - slips(a)).slice(0, 4), back = [...new Set([...weak, ...gaps(u.n).flatMap(x => any((C.units[end-x]?.cards || []).map(c => c[0]).filter(w => !w.includes('{'))).slice(0, 2))])].slice(0, 9);
   const who = name ? `My name is ${name}. ` : '';
   const lvl = u.n <= 5 ? 'an absolute beginner' : u.n <= 11 ? 'a beginner who can order food and ask simple questions' : u.n <= 17 ? 'an upper beginner who can talk about daily life' : 'a strong beginner getting ready to travel';
   return `Let's do a Vietnamese role-play ${typed ? "by text chat. I can't talk out loud right now, so I'll type and you type back" : 'out loud'}. ${who}I am ${lvl}, learning SOUTHERN (Saigon) Vietnamese for a trip in March.

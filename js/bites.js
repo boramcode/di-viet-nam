@@ -1,14 +1,17 @@
 // The screens for each kind of bite. Each returns nothing and calls done(minutes) when finished.
-import {S, save, addCard, grade, today, setNote} from './store.js';
+import {S, save, addCard, grade, today, setNote, setHard, isHard} from './store.js';
 import {C, geminiPrompt, tripDate, mountMine, sentences, keepSpeaking} from './plan.js';
 import {esc, TONES, TONE_KEYS, contour} from './viet.js';
 import {say, playTone, stop, canRecord, recorder} from './audio.js';
 import {toneCheck, toneSet} from './tonecheck.js';
-import {Q, run, vi, fill, speaker, both, icon, pick, shuffle, cardQ, checkpoint} from './quiz.js';
+import {Q, run, vi, fill, speaker, both, icon, pick, shuffle, cardQ, checkpoint, hardQ, hardBtn} from './quiz.js';
 
 const $ = (el, s) => el.querySelector(s), $$ = (el, s) => [...el.querySelectorAll(s)];
-const ytUrl = (id, s) => `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1${s ? '&start=' + s : ''}`;
-export const player = (id, title, s) => `<div class="yt"><iframe src="${ytUrl(id, s)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+const ytUrl = (id, s, more) => `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1${s ? '&start=' + s : ''}${more || ''}`;
+export const player = (id, title, s, more) => `<div class="yt"><iframe src="${ytUrl(id, s, more)}" title="${esc(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+
+// How much English a video has, so nobody meets one that's all in Vietnamese by surprise.
+export const VIDEO_LANG = {en:'Taught in English', mix:'Vietnamese conversations, explained in English', sub:'All in Vietnamese, with English on screen', cc:'All in Vietnamese, with English subtitles'};
 
 // **bold** and [[Vietnamese you can tap]]
 export const rich = t => esc(fill(t)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(.+?)\]\]/g, (_, w) => `<button class="w" lang="vi" data-say="${w}">${w}</button>`);
@@ -28,7 +31,7 @@ export const SCREENS = {
       if (k[0] === 'tip') return `<p class="tip"><b>Tip.</b> ${rich(k[1])}</p>`;
       if (k[0] === 'tones') return tonesTable();
       if (k[0] === 'table') return `<div class="tw"><table><thead><tr>${k[1].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${k[2].map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-      if (k[0] === 'check') return `<fieldset class="chk" data-i="${i}"><legend>${rich(k[1])}</legend>${k[2].map((o,j) => `<button class="opt" data-j="${j}">${esc(fill(o))}</button>`).join('')}<p class="why" hidden></p></fieldset>`;
+      if (k[0] === 'check') return `<fieldset class="chk" data-i="${i}"><legend>${rich(k[1])}</legend>${hardBtn('q:' + k[1], {ask:k[1], opts:k[2], a:k[3], why:k[4], src:b.id})}${k[2].map((o,j) => `<button class="opt" data-j="${j}">${esc(fill(o))}</button>`).join('')}<p class="why" hidden></p></fieldset>`;
       return '';
     }).join('')}</article>${footer('Finish lesson')}`;
     $$(el, '.chk').forEach(f => { const k = x.body[+f.dataset.i]; $$(f, '.opt').forEach(o => o.onclick = () => {
@@ -45,7 +48,7 @@ export const SCREENS = {
       if (i >= cs.length) return test();
       const c = cs[i];
       el.innerHTML = `<div class="meet"><div class="qbar"><i style="width:${i/cs.length*50}%"></i></div><p class="ask">New ${i+1} of ${cs.length}. ${both('Listen, then say it twice.', 'Listen, then mouth it twice.')}</p>
-        <div class="bigcard">${vi(c.vi)}${speaker(c.vi, true)}<p class="en">${esc(fill(c.en))}</p>${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}${c.north && S.settings.north ? `<p class="north">In the North: <button class="w" lang="vi" data-north data-say="${esc(c.north)}">${esc(c.north)}</button></p>` : ''}<button class="link" data-sound="${esc(fill(c.vi))}">Sound it out</button></div>
+        <div class="bigcard">${vi(c.vi)}${speaker(c.vi, true)}<p class="en">${esc(fill(c.en))}</p>${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}${c.north && S.settings.north ? `<p class="north">In the North: <button class="w" lang="vi" data-north data-say="${esc(c.north)}">${esc(c.north)}</button></p>` : ''}<div class="bcf"><button class="link" data-sound="${esc(fill(c.vi))}">Sound it out</button>${hardBtn('c:' + c.id)}</div></div>
         <div class="row2"><button class="btn" data-b ${i ? '' : 'disabled'}>Back</button><button class="btn go" data-n>${i === cs.length-1 ? 'Quick test' : 'Next'}</button></div></div>`;
       say(fill(c.vi)); $(el, '[data-n]').onclick = () => { i++; show(); }; $(el, '[data-b]').onclick = () => { i--; show(); };
     };
@@ -58,9 +61,15 @@ export const SCREENS = {
 
   video(el, b, done){
     const x = b.data;
-    el.innerHTML = `<h1>${esc(x.title)}</h1><p class="by">${esc(x.ch)} · ${Math.floor(x.sec/60)}:${String(x.sec%60).padStart(2,'0')}</p>${player(x.yt, x.title)}
-      <p class="tip"><b>While you watch.</b> ${rich(x.do)}</p><p class="hint">Too fast? Use the gear icon and set speed to 0.75. <a href="https://www.youtube.com/watch?v=${x.yt}" target="_blank" rel="noopener">Open on YouTube</a></p>${footer('I watched it')}`;
-    $(el, '[data-done]').onclick = () => done(b.min);
+    const at = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`, more = x.lang === 'cc' ? '&cc_load_policy=1&cc_lang_pref=en' : '', parts = x.parts || [];
+    el.innerHTML = `<h1>${esc(x.title)}</h1><p class="by">${esc(x.ch)} · ${at(x.sec)}<br>${VIDEO_LANG[x.lang]}</p>
+      ${x.words ? `<h2>Words to know first</h2><div class="vw">${x.words.map(([v, en]) => `<button data-say="${esc(v)}">${icon('sound')}${vi(v)}<span>${esc(en)}</span></button>`).join('')}</div>` : ''}
+      ${parts.length ? `<div class="chips pt">${parts.map(([s, t], i) => `<button class="chip" data-at="${s}" aria-pressed="${!i}">${esc(t)}</button>`).join('')}</div>` : ''}${player(x.yt, x.title, parts[0]?.[0], more)}
+      <p class="tip"><b>While you watch.</b> ${rich(x.do)}</p><p class="hint">Too fast? Use the gear icon and set speed to 0.75. <a href="https://www.youtube.com/watch?v=${x.yt}" target="_blank" rel="noopener">Open on YouTube</a></p>${footer('I watched it')}<p class="later"><button class="link" data-skip>Too hard for now</button></p>`;
+    $(el, '[data-done]').onclick = () => { if (isHard('v:' + x.yt)) setHard('v:' + x.yt, false); done(b.min); };
+    $$(el, '[data-at]').forEach(b => b.onclick = () => { stop(); $$(el, '[data-at]').forEach(o => o.setAttribute('aria-pressed', o === b)); $(el, '.yt').outerHTML = player(x.yt, x.title, +b.dataset.at, more + '&autoplay=1'); });
+    // It never holds up the checkpoint: the video moves to the hard list, where it waits for a second try.
+    $(el, '[data-skip]').onclick = () => { setHard('v:' + x.yt, true, {id:b.id, title:x.title, n:C.byId[b.unit].n}); done(null, 'Skipped for now. It\'s saved under Practice, Marked as hard, for when you know more words.'); };
   },
 
   dialogue(el, b, done){
@@ -73,7 +82,7 @@ export const SCREENS = {
       for (const li of $$(el, '.chat li')) { if (!live || !el.isConnected) break; li.classList.add('on'); const l = x.lines[+li.dataset.i]; const ok = await say(fill(l[1]), {voice: partVoice(x, l[0]), pitch: l[0] === x.you ? 1.08 : .88}); li.classList.remove('on'); if (!ok) break; await new Promise(r => setTimeout(r, 250)); }
       live = false; bt.innerHTML = `${icon('play')} Play all`;
     };
-    const qs = $(el, '.qs'); run(qs, x.q.map(q => Q.text(q)), {retry:false, onEnd: () => { live = false; done(); }});
+    const qs = $(el, '.qs'); run(qs, x.q.map(q => ({...Q.text(q, b.id), about:`In the conversation “${x.title}”: `})), {retry:false, onEnd: () => { live = false; done(); }});
   },
 
   shadow(el, b, done){
@@ -107,7 +116,7 @@ export const SCREENS = {
     const x = b.data;
     el.innerHTML = `<h1>${esc(x.title)}</h1><p class="scene">${esc(x.intro)}</p><ol class="read">${x.lines.map(([v,e]) => `<li><button class="line" data-peek data-say="${esc(fill(v))}">${vi(v)}</button><span class="tr" hidden>${esc(fill(e))}</span></li>`).join('')}</ol><p class="hint">${both('Read a line aloud', 'Read a line with your lips moving')}, then tap it to hear it and see the meaning.</p><div class="qs"></div>`;
     $$(el, '[data-peek]').forEach(l => l.addEventListener('click', () => l.nextElementSibling.hidden = false));
-    run($(el, '.qs'), x.q.map(q => Q.text(q)), {retry:false, onEnd: () => done()});
+    run($(el, '.qs'), x.q.map(q => ({...Q.text(q, b.id), about:`In “${x.title}”: `})), {retry:false, onEnd: () => done()});
   },
 
   // The North has its own Tết flower and cake, so those two aren't translations of each other.
@@ -226,6 +235,6 @@ export function parseFixes(txt){
 
 // extra: practice ahead of schedule, where only mistakes change anything.
 export function review(el, ids, done, extra){
-  const qs = ids.map(id => C.cards.get(id)).filter(Boolean).map(cardQ);
-  run(el, qs, {onAnswer: (q, ok) => { if (!ok || !extra) grade(q.card, ok ? 1 : 0, tripDate()); }, onEnd: r => done(null, `${r.right} of ${r.total} right first time.`)});
+  const qs = ids.map(id => id[0] === '!' ? hardQ(id.slice(1)) : C.cards.has(id) ? cardQ(C.cards.get(id)) : null).filter(Boolean);
+  run(el, qs, {onAnswer: (q, ok) => { if (q.card && (!ok || !extra)) grade(q.card, ok ? 1 : 0, tripDate()); }, onEnd: r => done(null, `${r.right} of ${r.total} right first time.`)});
 }

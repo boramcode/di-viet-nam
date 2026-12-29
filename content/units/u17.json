@@ -28,8 +28,8 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"qOwhebZ4dUc","title":"Checking in at a hotel (Southern)","ch":"Speak Local Vietnamese","sec":242,"core":true,"do":"Watch once with subtitles. On the second pass, cover them."},
-  {"day":3,"yt":"HXLDqUMIqu4","title":"Lesson 13: Hotel – how to book a room","ch":"Learn Vietnamese With SVFF","sec":901,"do":"Good for a longer break. Role-play the guest on the replay."}
+  {"day":1,"yt":"qOwhebZ4dUc","title":"Checking in at a hotel (Southern)","ch":"Speak Local Vietnamese","sec":242,"lang":"mix","core":true,"do":"Watch once with subtitles. On the second pass, cover them."},
+  {"day":3,"yt":"HXLDqUMIqu4","title":"Lesson 13: Hotel – how to book a room","ch":"Learn Vietnamese With SVFF","sec":901,"lang":"en","do":"Good for a longer break. Role-play the guest on the replay."}
  ],
  "drill":{"day":2,"kind":"tones","min":3,"title":"Tone ear training"},
  "dialogue":{"day":2,"title":"Room 305","scene":"Hotel front desk at night. The receptionist is about 25. Hotel staff often say mình to mean \"you\".","you":"Em","lines":[

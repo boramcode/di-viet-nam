@@ -40,10 +40,10 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"XxrJOuRg6kg","title":"Vietnamese basic vowels (Southern)","ch":"Learn Vietnamese With SVFF","sec":543,"core":true,"do":"Copy the mouth shapes, not only the sounds. Use your phone camera as a mirror for ư and ơ."},
-  {"day":2,"yt":"IuMofF1C_Bk","title":"How to call someone in Vietnamese, part 1","ch":"HowToVietnamese","sec":252,"core":true,"do":"Pause and name three people you know. Which word would you use for each?"},
-  {"day":3,"yt":"mkuR1-UMTxQ","title":"Lesson 1: Greeting (Southern accent)","ch":"Learn Vietnamese With SVFF","sec":521,"core":true,"do":"Watch the play from the start, then again at 5:59 without subtitles."},
-  {"day":4,"yt":"mLAc37aFuNM","title":"Vietnamese alphabet (Southern)","ch":"Learn Vietnamese With SVFF","sec":395,"do":"Say each letter before the teacher does."}
+  {"day":1,"yt":"XxrJOuRg6kg","title":"Vietnamese basic vowels (Southern)","ch":"Learn Vietnamese With SVFF","sec":543,"lang":"en","core":true,"do":"Copy the mouth shapes, not only the sounds. Use your phone camera as a mirror for ư and ơ."},
+  {"day":2,"yt":"IuMofF1C_Bk","title":"How to call someone in Vietnamese, part 1","ch":"HowToVietnamese","sec":252,"lang":"en","core":true,"do":"Pause and name three people you know. Which word would you use for each?"},
+  {"day":3,"yt":"mkuR1-UMTxQ","title":"Lesson 1: Greeting (Southern accent)","ch":"Learn Vietnamese With SVFF","sec":521,"lang":"mix","core":true,"do":"Watch the play from the start, then again at 5:59 without subtitles."},
+  {"day":4,"yt":"mLAc37aFuNM","title":"Vietnamese alphabet (Southern)","ch":"Learn Vietnamese With SVFF","sec":395,"lang":"en","do":"Say each letter before the teacher does."}
  ],
  "drill":{"day":3,"kind":"pairs","min":4,"title":"Vowel ears","items":[["cô","cơ"],["tu","tư"],["mơ","mưa"],["to","tô"],["bê","be"],["cân","căn"],["thu","thư"],["thơ","thô"],["lê","le"],["đu","đô"]]},
  "dialogue":{"day":2,"voice":"m","title":"Meeting Minh","scene":"A friend introduces you to Minh, who is about 25. The next day you run into him again.","you":"Em","lines":[

@@ -38,9 +38,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"_kMy7DP7-Jc","title":"Common Vietnamese New Year wishes","ch":"HowToVietnamese","sec":351,"core":true,"do":"Pick two wishes and learn them by heart. Use them on a real person today."},
-  {"day":2,"yt":"Ukx0O1nXgPw","title":"Vietnamese family pronouns in the South","ch":"Hi Vietnamese - Southern Dialect","sec":203,"core":true,"do":"Sketch your own family tree and label it as you listen."},
-  {"day":3,"yt":"SJbFjrYvR08","title":"Chúc Tết: greetings and wishes","ch":"Learn With Thanh","sec":490,"core":true,"do":"Repeat each wish with a smile. It changes the sound."}
+  {"day":1,"yt":"_kMy7DP7-Jc","title":"Common Vietnamese New Year wishes","ch":"HowToVietnamese","sec":351,"lang":"en","core":true,"do":"Pick two wishes and learn them by heart. Use them on a real person today."},
+  {"day":2,"yt":"Ukx0O1nXgPw","title":"Vietnamese family pronouns in the South","ch":"Hi Vietnamese - Southern Dialect","sec":203,"lang":"en","core":true,"do":"Sketch your own family tree and label it as you listen."},
+  {"day":3,"yt":"SJbFjrYvR08","title":"Chúc Tết: greetings and wishes","ch":"Learn With Thanh","sec":490,"lang":"mix","core":true,"do":"Repeat each wish with a smile. It changes the sound."}
  ],
  "drill":{"day":2,"kind":"tones","min":3,"title":"Tone ear training"},
  "dialogue":{"day":2,"title":"Visiting on mùng một","scene":"First day of Tết at your friend's house. Her mother opens the door.","you":"Con","lines":[

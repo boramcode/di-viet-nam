@@ -44,9 +44,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"sFqetG3p5rI","title":"Asking for directions","ch":"Learn Vietnamese With SVFF","sec":421,"core":true,"do":"Point left, right or straight each time you hear it."},
-  {"day":2,"yt":"pG3OyGuG-Xs","title":"Listening: in a Grab","ch":"Hi Vietnamese - Southern Dialect","sec":110,"core":true,"do":"Under two minutes. Listen twice and catch the destination."},
-  {"day":3,"yt":"Z0WJDdbS2v8","title":"Asking where: đâu / ở đâu","ch":"Learn Vietnamese With SVFF","sec":242,"do":"Ask where five things in your room are."}
+  {"day":1,"yt":"sFqetG3p5rI","title":"Asking for directions","ch":"Learn Vietnamese With SVFF","sec":421,"lang":"mix","core":true,"do":"Point left, right or straight each time you hear it."},
+  {"day":2,"yt":"pG3OyGuG-Xs","title":"Listening: in a Grab","ch":"Hi Vietnamese - Southern Dialect","sec":110,"lang":"mix","core":true,"do":"Tap through the words first. Start with the part that has subtitles. Then try the slow part, which has none. Where is the rider going?","parts":[[78,"With subtitles"],[35,"Slow, no subtitles"]],"words":[["sống ở đây lâu chưa","have you lived here long?"],["được hai năm rồi","for two years now"],["nhân viên văn phòng","office worker"],["quận mấy","which district?"]]},
+  {"day":3,"yt":"Z0WJDdbS2v8","title":"Asking where: đâu / ở đâu","ch":"Learn Vietnamese With SVFF","sec":242,"lang":"en","do":"Ask where five things in your room are."}
  ],
  "drill":{"day":3,"kind":"tones","min":4,"title":"Tone ear training"},
  "dialogue":{"day":2,"voice":"m","title":"In the car","scene":"Your driver, about 35, has just picked you up.","you":"Em","lines":[

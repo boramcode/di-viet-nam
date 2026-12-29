@@ -38,9 +38,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"VIQ8b1mKk7w","title":"Yes/no questions (Southern)","ch":"Learn Vietnamese With SVFF","sec":650,"core":true,"do":"For each pattern, make one question you'd ask a new friend."},
-  {"day":2,"yt":"XKj0TebQLCs","title":"Tag questions with phải không","ch":"Learn Vietnamese With SVFF","sec":314,"core":true,"do":"Turn three facts about yourself into phải không questions."},
-  {"day":3,"yt":"Veo2LrlZ1ic","title":"Question words (Southern)","ch":"Learn Vietnamese With SVFF","sec":803,"core":true,"do":"Good for a longer lunch. Skip any part you already know."}
+  {"day":1,"yt":"VIQ8b1mKk7w","title":"Yes/no questions (Southern)","ch":"Learn Vietnamese With SVFF","sec":650,"lang":"en","core":true,"do":"For each pattern, make one question you'd ask a new friend."},
+  {"day":2,"yt":"XKj0TebQLCs","title":"Tag questions with phải không","ch":"Learn Vietnamese With SVFF","sec":314,"lang":"en","core":true,"do":"Turn three facts about yourself into phải không questions."},
+  {"day":3,"yt":"Veo2LrlZ1ic","title":"Question words (Southern)","ch":"Learn Vietnamese With SVFF","sec":803,"lang":"en","core":true,"do":"Good for a longer lunch. Skip any part you already know."}
  ],
  "drill":{"day":3,"kind":"tones","min":4,"title":"Tone ear training"},
  "dialogue":{"day":2,"title":"Twenty questions","scene":"Vy is curious about your trip.","you":"Mình","lines":[

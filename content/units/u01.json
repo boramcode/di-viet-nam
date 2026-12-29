@@ -25,8 +25,8 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"4V3dwSakqOU","title":"Southern Vietnamese tones and practice","ch":"The Nguyens Vietnamese","sec":293,"core":true,"do":"Repeat every tone out loud with the teacher. Trace the shape in the air with your finger as you say it."},
-  {"day":2,"yt":"YmTi-Ye1qSA","title":"North vs South: Vietnamese accents","ch":"Tieng Viet Oi - Vietnamese Lessons","sec":352,"do":"Write down two sounds that differ between the accents."}
+  {"day":1,"yt":"4V3dwSakqOU","title":"Southern Vietnamese tones and practice","ch":"The Nguyens Vietnamese","sec":293,"lang":"en","core":true,"do":"Repeat every tone out loud with the teacher. Trace the shape in the air with your finger as you say it."},
+  {"day":2,"k":"b","yt":"Ox4pmGronuM","title":"The five Southern tones, with quizzes","ch":"Vietnamese with Danh","sec":362,"lang":"en","do":"Say each tone out loud, then answer the quizzes before the teacher does."}
  ],
  "drill":{"day":2,"kind":"tones","min":4,"title":"Tone ear training"},
  "dialogue":{"day":2,"title":"First hello","scene":"You walk into a small shop. Chị Lan, a few years older than you, looks up.","you":"Em","lines":[

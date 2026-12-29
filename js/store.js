@@ -1,6 +1,6 @@
 // Everything the learner does lives here, in this browser only.
 const KEY = 'di-viet-nam-v1';
-const blank = () => ({v:1, done:{}, cp:{}, cards:{}, log:{}, busy:{}, mine:[], talks:[], tones:{}, notes:{}, base:0, epoch:0, gone:{}, noteT:{}, busyT:{}, setT:0, say:{}, later:{}, hush:{},
+const blank = () => ({v:1, done:{}, cp:{}, cards:{}, log:{}, busy:{}, mine:[], talks:[], tones:{}, notes:{}, base:0, epoch:0, gone:{}, noteT:{}, busyT:{}, setT:0, say:{}, later:{}, hush:{}, hard:{},
   settings:{name:'', showTones:true, north:true, rate:.85, trip:'', welcomed:false}});
 export let S = load();
 let saveFail = false;
@@ -17,7 +17,7 @@ export function resetAll(){ S = {...blank(), epoch:Date.now()}; save(); }
 export function setPref(k, v){ S.settings[k] = v; S.setT = Date.now(); save(); }
 export function setBusy(id, on){ S.busy[id] = on; S.busyT[id] = Date.now(); save(); }
 export function setNote(id, t){ S.notes[id] = t; S.noteT[id] = Date.now(); save(); }
-export function dropMine(vi){ S.mine = S.mine.filter(m => m.vi !== vi); delete S.cards['mine:' + vi]; S.gone[vi] = Date.now(); save(); }
+export function dropMine(vi){ S.mine = S.mine.filter(m => m.vi !== vi); delete S.cards['mine:' + vi]; if (S.hard['c:mine:' + vi]) S.hard['c:mine:' + vi] = {t:Date.now(), on:0}; S.gone[vi] = Date.now(); save(); }
 
 // "I can't talk right now" belongs to this device, not to your progress. It ends at 4 in the morning, so a forgotten switch never hides speaking for good.
 const QUIET = 'dvn-quiet'; let quietTo = 0; try { quietTo = +localStorage.getItem(QUIET) || 0; } catch {}
@@ -63,7 +63,7 @@ export function grade(id, g, trip){
     else if (c.r === 2) c.i = g === 2 ? 6 : 3;
     else c.i = Math.round(Math.max(c.i, 1) * c.e * (g === 2 ? 1.3 : 1));
     if (g === 2) c.e = Math.min(2.8, c.e + .1);
-    c.i = Math.min(c.i, MAX_GAP);
+    c.i = Math.min(isHard('c:' + id) ? Math.min(Math.ceil(c.i/2), 4) : c.i, MAX_GAP);
     c.d = addDays(t, c.i);
     // Every card comes back once in the two weeks before the trip, spread out so no day piles up.
     if (trip) { const from = addDays(trip, -14); if (t < from && c.d > addDays(trip, -3)) c.d = addDays(from, Math.floor(Math.random()*12)); }
@@ -71,6 +71,24 @@ export function grade(id, g, trip){
   c.t = Date.now(); save(); return c;
 }
 export const dueIds = () => { const t = today(); return Object.keys(S.cards).filter(k => S.cards[k].d <= t).sort((a,b) => S.cards[a].d < S.cards[b].d ? -1 : 1); };
+// ---- Marked as hard -----------------------------------------------------
+// The key is 'c:' and a card, or the question itself ('s:' a sentence, 'q:' a text question, 'tone:', 'pair:', 'num:', 'north:'), or 'v:' and a video.
+// on: 1 marked, 0 taken off. n: later days it was answered right. last: the day of the latest try. d: the day it comes back. q: what is needed to ask it again.
+export const isHard = k => !!S.hard[k]?.on;
+export function setHard(k, on, q){
+  const t = today(); S.hard[k] = on ? {t:Date.now(), on:1, n:0, last:t, d:addDays(t, 1), ...(q ? {q} : {})} : {t:Date.now(), on:0};
+  const c = on && k.startsWith('c:') && S.cards[k.slice(2)]; if (c && c.d > addDays(t, 1)) { c.d = addDays(t, 1); c.i = Math.min(c.i, 2); c.t = Date.now(); }
+  save();
+}
+// Right on three later days takes it off the list by itself. Returns true when that happens.
+export const HARD_DAYS = 3;
+export function hardSeen(k, ok){
+  const h = S.hard[k]; if (!h?.on) return false; const t = today();
+  if (!ok) { h.n = 0; h.d = addDays(t, 1); } else if (h.last !== t) { h.n++; h.d = addDays(t, h.n * 2); }
+  h.last = t; h.t = Date.now(); const off = h.n >= HARD_DAYS; if (off) S.hard[k] = {t:Date.now(), on:0}; save(); return off;
+}
+export const hardKeys = () => Object.keys(S.hard).filter(k => S.hard[k].on).sort((a,b) => S.hard[b].t - S.hard[a].t);
+
 export const strong = () => Object.values(S.cards).filter(c => c.i >= 7).length;
 
 // ---- Backup and sync ----------------------------------------------------
@@ -90,6 +108,7 @@ export function importCode(txt){
   for (const k in n.say) if (!S.say[k] || n.say[k].n > S.say[k].n) S.say[k] = n.say[k];
   for (const k in n.later) if (!S.later[k] || n.later[k].t > S.later[k].t) S.later[k] = n.later[k];
   for (const k in n.hush) S.hush[k] ||= n.hush[k];
+  for (const k in n.hard) if (!S.hard[k] || n.hard[k].t > S.hard[k].t) S.hard[k] = n.hard[k];
   for (const k in n.notes) if (!S.notes[k] && !S.noteT[k] || (n.noteT[k]||0) > (S.noteT[k]||0)) { S.notes[k] = n.notes[k]; S.noteT[k] = n.noteT[k] || 0; }
   for (const k in n.gone) S.gone[k] = Math.max(S.gone[k]||0, n.gone[k]);
   const seen = new Set(S.mine.map(m => m.vi)); for (const m of n.mine) if (m && typeof m.vi === 'string' && !seen.has(m.vi)) S.mine.push(m);

@@ -33,8 +33,8 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"Dwx9lvgphck","title":"Superlatives: so sánh nhất","ch":"Learn Vietnamese With SVFF","sec":303,"core":true,"do":"Name the best food you've ever had, using nhất."},
-  {"day":3,"yt":"BgrOf6SsqOo","title":"Making comparisons","ch":"Learn Vietnamese With SVFF","sec":596,"core":true,"do":"Pause after each pattern and make your own sentence with it."}
+  {"day":1,"yt":"Dwx9lvgphck","title":"Superlatives: so sánh nhất","ch":"Learn Vietnamese With SVFF","sec":303,"lang":"en","core":true,"do":"Name the best food you've ever had, using nhất."},
+  {"day":3,"yt":"BgrOf6SsqOo","title":"Making comparisons","ch":"Learn Vietnamese With SVFF","sec":596,"lang":"en","core":true,"do":"Pause after each pattern and make your own sentence with it."}
  ],
  "dialogue":{"day":2,"voice":"m","title":"North or South?","scene":"Khoa from Saigon and you compare cities.","you":"Mình","lines":[
    ["Khoa","Hà Nội với Sài Gòn khác nhau lắm.","Hanoi and Saigon are very different."],

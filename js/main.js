@@ -1,14 +1,14 @@
-import {S, save, today, dueIds, logMinutes, clock, quiet, setQuiet} from './store.js';
+import {S, save, today, logMinutes, clock, quiet, setQuiet, isHard, setHard, HARD_DAYS} from './store.js';
 import {C, loadCourse, passed, upcoming, introduced, todo, link, speaks, silent, saved, isDone} from './plan.js';
 import {esc} from './viet.js';
 import {say, stop, playTone} from './audio.js';
-import {icon, shuffle, both} from './quiz.js';
+import {icon, shuffle, both, dueNow} from './quiz.js';
 import {SCREENS, SILENT, review} from './bites.js';
 import {VIEWS, scrollFeed, courseBar, helpBox} from './views.js';
 import {startSync} from './sync.js';
 
 const app = document.getElementById('app'), nav = document.getElementById('nav');
-const TABS = {today:'today', course:'course', unit:'course', practice:'practice', tones:'practice', sound:'practice', numbers:'practice', gemini:'practice', videos:'practice', mine:'practice', grammar:'practice', phrases:'phrases', progress:'progress'};
+const TABS = {today:'today', course:'course', unit:'course', practice:'practice', tones:'practice', sound:'practice', numbers:'practice', gemini:'practice', videos:'practice', mine:'practice', grammar:'practice', hard:'practice', phrases:'phrases', progress:'progress'};
 
 function route(){
   stop(); document.querySelectorAll('dialog[open]').forEach(d => d.close());
@@ -54,9 +54,9 @@ function wait(main, b){
   main.querySelector('[data-loud]').onclick = () => { setQuiet(false); route(); };
 }
 function playReview(el, n){
-  const ids = dueIds().filter(i => C.cards.has(i)), main = shell(el, '#today', 'Reviews');
+  const ids = dueNow(), main = shell(el, '#today', 'Reviews');
   const round = (take, extra) => { const time = clock(); main.innerHTML = ''; review(main, take, (m, msg) => {
-    logMinutes(Math.max(.5, time().used), 'study'); const left = dueIds().filter(i => C.cards.has(i));
+    logMinutes(Math.max(.5, time().used), 'study'); const left = dueNow();
     finish(main, extra ? '<h1>Practiced</h1>' : '<h1>Reviewed</h1>', msg + (left.length ? ` ${left.length} still due today.` : extra ? '' : ' All clear for today.'), upcoming(1)[0], null, left.length ? [`Review ${Math.min(30, left.length)} more`, () => round(left.slice(0, 30))] : ['Practice more cards', () => round(early(), true)]);
   }, extra); };
   // Nothing due: the least settled words first. Right answers here don't change the schedule, wrong ones bring the card back today.
@@ -72,8 +72,17 @@ document.addEventListener('click', e => {
   const o = e.target.closest('[data-sound]'); if (o) { const d = document.createElement('dialog'); d.className = 'dlg wide'; d.innerHTML = `<button class="cl" aria-label="Close">${icon('close')}</button><div></div>`; document.body.append(d); VIEWS.sound(d.lastElementChild, go, o.dataset.sound); d.querySelector('.back').remove(); d.querySelector('.cl').onclick = () => d.close(); d.onclose = () => d.remove(); d.showModal(); return; }
   const p = e.target.closest('[data-show]'); if (p) { const d = document.createElement('dialog'); d.className = 'dlg show'; d.innerHTML = `<button class="cl" aria-label="Close">${icon('close')}</button><p class="sv" lang="vi">${esc(p.dataset.show)}</p><p>${esc(p.dataset.en)}</p><button class="btn go" data-say="${esc(p.dataset.show)}">${icon('sound')} Play</button>`; document.body.append(d); d.querySelector('.cl').onclick = () => d.close(); d.onclose = () => d.remove(); d.showModal(); }
 });
+function toast(text, ms){ document.querySelector('.toast')?.remove(); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); t.textContent = text; document.body.append(t); setTimeout(() => t.remove(), ms); }
+const paintHard = (k, on) => document.querySelectorAll('[data-hard]').forEach(x => { if (x.dataset.hard === k) { x.setAttribute('aria-pressed', on); x.lastElementChild.textContent = on ? 'Marked hard' : x.dataset.label; } });
+document.addEventListener('hardoff', e => { paintHard(e.detail, false); toast(`Right on ${HARD_DAYS} different days, so it's off your hard list.`, 4000); });
+// Marking something as hard never counts as a miss. It only brings it back sooner.
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-hard]'); if (!b) return; const k = b.dataset.hard, on = !isHard(k);
+  setHard(k, on, b.dataset.spec && JSON.parse(b.dataset.spec)); paintHard(k, on);
+  toast(on ? 'Marked as hard. It comes back tomorrow.' : 'Taken off your hard list.', 2500);
+});
 let warned = false;
-document.addEventListener('novoice', () => { if (warned) return; warned = true; const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); t.textContent = 'This device has no Vietnamese voice. On a Mac, add one in System Settings › Accessibility › Spoken Content. On Android, install Vietnamese in the text-to-speech settings.'; document.body.append(t); setTimeout(() => t.remove(), 9000); });
+document.addEventListener('novoice', () => { if (warned) return; warned = true; toast('This device has no Vietnamese voice. On a Mac, add one in System Settings › Accessibility › Spoken Content. On Android, install Vietnamese in the text-to-speech settings.', 9000); });
 document.addEventListener('keydown', e => { if (e.target.matches('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return; const n = +e.key; if (n >= 1 && n <= 5) app.querySelectorAll('.q .opt:not(:disabled)')[n-1]?.click(); });
 
 try { await loadCourse(); addEventListener('hashchange', route); route(); try { sessionStorage.removeItem('dvn-mend'); } catch {} startSync(() => { if (!document.body.classList.contains('full') && !document.querySelector('dialog[open]') && !document.activeElement?.matches?.('input,textarea,select')) { const y = scrollY; route(); scrollTo(0, y); } }); }

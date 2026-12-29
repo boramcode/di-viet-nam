@@ -36,8 +36,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"QphXN7SvbNI","title":"Days of the week","ch":"Learn Vietnamese With SVFF","sec":379,"core":true,"do":"Say today's day, then tomorrow's, before you close it."},
-  {"day":3,"yt":"yEMArEoz5Ks","title":"How to talk about time","ch":"Learn Vietnamese With SVFF","sec":436,"core":true,"do":"Pause and answer: Bây giờ là mấy giờ?"}
+  {"day":1,"yt":"QphXN7SvbNI","title":"Days of the week","ch":"Learn Vietnamese With SVFF","sec":379,"lang":"en","core":true,"do":"Say today's day, then tomorrow's, before you close it."},
+  {"day":3,"yt":"yEMArEoz5Ks","title":"How to talk about time","ch":"Learn Vietnamese With SVFF","sec":436,"lang":"en","core":true,"do":"Pause and answer: Bây giờ là mấy giờ?"},
+  {"day":2,"k":"b","yt":"RYhvOOcWye0","title":"Listening: buying bánh mì","ch":"Hi Vietnamese - Southern Dialect","sec":148,"lang":"mix","core":true,"do":"Tap through the words first. Start with the part that has subtitles. Then try the slow part, which has none. On the last pass, say the customer's lines out loud.","parts":[[103,"With subtitles"],[44,"Slow, no subtitles"]],"words":[["thịt nướng","grilled pork"],["heo quay","roast pork"],["đồ chua","pickled vegetables"],["dưa leo","cucumber"],["ớt","chili"],["hành ngò","scallions and cilantro"],["ba tê","pâté"]]}
  ],
  "dialogue":{"day":2,"title":"Making a plan","scene":"Texting Vy between classes.","you":"Mình","lines":[
    ["Vy","Cuối tuần này bạn làm gì?","What are you doing this weekend?"],

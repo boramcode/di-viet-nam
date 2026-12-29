@@ -18,8 +18,8 @@
   ]}
  ],
  "videos":[
-  {"day":2,"yt":"wUVtlBWp-6s","title":"Slow vlog: a day in Saigon","ch":"Lil' Chào","sec":650,"core":true,"do":"Treat this as a study break. Just listen."},
-  {"day":3,"yt":"fAdYuImT7xQ","title":"Airport phrases","ch":"Learn Vietnamese With SVFF","sec":730,"do":"Only if you have time. Skip to the parts you need."}
+  {"day":2,"yt":"wUVtlBWp-6s","title":"Slow vlog: a day in Saigon","ch":"Lil' Chào","sec":650,"lang":"cc","core":true,"do":"English subtitles switch on by themselves. If they don't, tap CC. Follow the story and listen for words you know."},
+  {"day":3,"yt":"fAdYuImT7xQ","title":"Airport phrases","ch":"Learn Vietnamese With SVFF","sec":730,"lang":"mix","do":"Only if you have time. Skip to the parts you need."}
  ],
  "dialogue":{"day":2,"title":"Front desk tip","scene":"You've dropped your bags and you're hungry.","you":"Em","lines":[
    ["Em","Chị ơi, gần đây có quán nào ngon không?","Is there a good place to eat nearby?"],

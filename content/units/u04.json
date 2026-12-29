@@ -29,9 +29,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"uxQa3h7AIOE","title":"Final consonants n and ng (Southern)","ch":"Learn Vietnamese With SVFF","sec":345,"core":true,"do":"Listen for the moment an n turns into ng."},
-  {"day":2,"yt":"g_WovUEsYvE","title":"Count from 1 to 10","ch":"Learn Vietnamese With SVFF","sec":310,"core":true,"do":"Count along on your fingers. On the second pass, say each number before the teacher."},
-  {"day":3,"yt":"vj6K8zw4Da0","title":"Final consonants t and c (Southern)","ch":"Learn Vietnamese With SVFF","sec":291,"core":true,"do":"Hold the ending. No puff of air."}
+  {"day":1,"yt":"uxQa3h7AIOE","title":"Final consonants n and ng (Southern)","ch":"Learn Vietnamese With SVFF","sec":345,"lang":"en","core":true,"do":"Listen for the moment an n turns into ng."},
+  {"day":2,"yt":"g_WovUEsYvE","title":"Count from 1 to 10","ch":"Learn Vietnamese With SVFF","sec":310,"lang":"en","core":true,"do":"Count along on your fingers. On the second pass, say each number before the teacher."},
+  {"day":3,"yt":"vj6K8zw4Da0","title":"Final consonants t and c (Southern)","ch":"Learn Vietnamese With SVFF","sec":291,"lang":"en","core":true,"do":"Hold the ending. No puff of air."}
  ],
  "drill":{"day":3,"kind":"numbers","max":99,"min":4,"title":"Number dictation to 99"},
  "dialogue":{"day":3,"title":"Trading numbers","scene":"Vy, a student your age, wants to stay in touch.","you":"Mình","lines":[

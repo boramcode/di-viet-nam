@@ -40,10 +40,15 @@ for i, u in units.items():
         core += l['min']; q([k[1:4] for k in l['body'] if k[0] == 'check'], i)
     for v in u.get('videos', []):
         m = -(-v['sec']//60)
+        if v.get('lang') not in ('en', 'mix', 'sub', 'cc'): bad.append(f'{i}: video {v["yt"]} needs "lang": en, mix, sub or cc')
+        if v.get('lang') in ('sub', 'cc') and v.get('core') and ids.index(i) < 8: bad.append(f'{i}: video {v["yt"]} is all in Vietnamese, too early to be required')
+        if any(len(w) != 2 for w in v.get('words', [])) or any(not 0 <= p[0] < v['sec'] for p in v.get('parts', [])): bad.append(f'{i}: video {v["yt"]} has a bad word or part')
         if v['yt'] in vids: warn.append(f'{i}: video {v["yt"]} also in {vids[v["yt"]]}')
         vids[v['yt']] = i
         if v.get('core'): core += m
         else: bonus += m
+    ks = [str(v.get('k', n+1)) for n, v in enumerate(u.get('videos', []))]
+    if len(set(ks)) != len(ks): bad.append(f'{i}: two videos share the key in "k"')
     d = u.get('dialogue')
     if d:
         core += 9; q(d['q'], i)

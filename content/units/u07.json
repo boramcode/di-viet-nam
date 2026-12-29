@@ -32,9 +32,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"3tMr1fPpbnM","title":"Listening: at a restaurant","ch":"Hi Vietnamese - Southern Dialect","sec":161,"core":true,"do":"Slow version from 0:44, normal speed from 1:49. What did they order?"},
-  {"day":2,"yt":"RYhvOOcWye0","title":"Listening: buying bánh mì","ch":"Hi Vietnamese - Southern Dialect","sec":148,"core":true,"do":"Slow version from 0:44. Play the customer out loud on the second pass."},
-  {"day":3,"yt":"C2I1dnXMq8M","title":"Lesson 9: Food and drink","ch":"Learn Vietnamese With SVFF","sec":617,"core":true,"do":"Note two dishes you want to try in Saigon."}
+  {"day":1,"k":"b","yt":"suJ6uj_FWlk","title":"Food words","ch":"Viet Language","sec":234,"lang":"en","core":true,"do":"Repeat each dish out loud. Pick two you want to eat in Vietnam."},
+  {"day":2,"k":"c","yt":"luLnm9g-TB4","title":"Ordering food and drinks","ch":"Viet Language","sec":262,"lang":"en","core":true,"do":"Pause after each phrase and order something you'd really eat."},
+  {"day":3,"k":"3","yt":"C2I1dnXMq8M","title":"Lesson 9: Food and drink","ch":"Learn Vietnamese With SVFF","sec":617,"lang":"mix","core":true,"do":"Note two dishes you want to try in Saigon."}
  ],
  "drill":{"day":2,"kind":"pairs","min":3,"title":"Food ears","items":[["phở","phố"],["bò","bơ"],["gà","già"],["cơm","câm"],["muối","mũi"],["cay","cai"],["chả","trà"],["bún","bốn"]]},
  "dialogue":{"day":2,"title":"Lunch at cô Ba's","scene":"A small family restaurant. Cô Ba is in her fifties.","you":"Con","lines":[

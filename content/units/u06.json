@@ -38,10 +38,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"CxYIB-UB_UE","title":"Fix my sentence: Tôi muốn một cà phê","ch":"Learn Vietnamese With SVFF","sec":533,"core":true,"do":"Say the corrected sentence five times before you close the video."},
-  {"day":2,"yt":"vNaBjurjzVM","title":"Listening: at a coffee shop","ch":"Hi Vietnamese - Southern Dialect","sec":151,"core":true,"do":"Skip to 0:44 for the slow version. Then listen at normal speed from 1:44."},
-  {"day":3,"yt":"WnYzgtuHbpQ","title":"Order coffee like a local in Saigon","ch":"Sketch & Speak Vietnamese","sec":66,"core":true,"do":"One minute long. Shadow it twice."},
-  {"day":4,"yt":"xZMRzCoaboA","title":"Slow Vietnamese: coffee","ch":"HowToVietnamese","sec":258,"core":true,"do":"Don't translate. Count how many words you recognize."}
+  {"day":1,"k":"c","yt":"SOy7u07shMA","title":"Ordering coffee in Saigon","ch":"Viet Language","sec":325,"lang":"en","core":true,"do":"Repeat each order out loud. The teacher says [[cho tôi]], which is correct but a little formal. Say [[cho em]] instead."},
+  {"day":2,"k":"b","yt":"0KG-NJ7YQ7M","title":"12 common drinks","ch":"A Bite of Viet","sec":229,"lang":"en","core":true,"do":"Pick three drinks you'd really order and say each one after [[cho em một ly]]."},
+  {"day":3,"k":"d","yt":"hFnDO3aa-KE","title":"Drinks and flavors","ch":"Viet Language","sec":206,"lang":"en","do":"Say each drink before the teacher repeats it."}
  ],
  "drill":{"day":2,"kind":"tones","min":4,"title":"Tone ear training"},
  "dialogue":{"day":2,"voice":"m","title":"Quán cà phê","scene":"A sidewalk café, low plastic stools. The server is about 30.","you":"Em","lines":[

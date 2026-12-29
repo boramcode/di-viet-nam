@@ -24,8 +24,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"3PxrJADT4FM","title":"How to pronounce Nguyễn (Saigon)","ch":"Learn Vietnamese With SVFF","sec":204,"core":true,"do":"Roughly one in three Vietnamese people share this name. Get it right once and it lasts."},
-  {"day":2,"yt":"AkLq1rMcx7w","title":"Essential travel phrases (Southern)","ch":"Sylvia Nguyen","sec":590,"do":"This is a review. Tick off every phrase you already knew."}
+  {"day":1,"yt":"3PxrJADT4FM","title":"How to pronounce Nguyễn (Saigon)","ch":"Learn Vietnamese With SVFF","sec":204,"lang":"en","core":true,"do":"Roughly one in three Vietnamese people share this name. Get it right once and it lasts."},
+  {"day":2,"yt":"AkLq1rMcx7w","title":"Essential travel phrases (Southern)","ch":"Sylvia Nguyen","sec":590,"lang":"en","do":"This is a review. Tick off every phrase you already knew."},
+  {"day":2,"k":"b","yt":"3tMr1fPpbnM","title":"Listening: at a restaurant","ch":"Hi Vietnamese - Southern Dialect","sec":161,"lang":"mix","core":true,"do":"Tap through the words first. Start with the part that has subtitles. Then try the slow part, which has none. What did they order?","parts":[[109,"With subtitles"],[44,"Slow, no subtitles"]],"words":[["mì xào bò","fried noodles with beef"],["lẩu nấm","mushroom hot pot"],["nước suối","bottled water"],["nước ngọt","soft drink"],["một lon","one can"],["với lại","and also"],["khăn ướt","wet wipe"]]}
  ],
  "dialogue":{"day":2,"title":"Phở in San José","scene":"A busy phở shop. The server, chị Hương, is about 35.","you":"Em","lines":[
    ["Hương","Chào em, mấy người?","Hi, how many people?"],

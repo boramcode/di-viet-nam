@@ -31,8 +31,10 @@
   ]}
  ],
  "videos":[
-  {"day":2,"yt":"aYB4XB6VJ1U","title":"Northern vs Southern vocabulary","ch":"Learn Vietnamese With SVFF","sec":596,"core":true,"do":"Write down five pairs you want to recognize in Hanoi."},
-  {"day":3,"yt":"Dps2_fUosJo","title":"Easy Vietnamese: Nguyễn Huệ walking street","ch":"Easy Languages","sec":395,"core":true,"do":"Real people at real speed. Aim for the gist, not every word."}
+  {"day":1,"k":"b","yt":"fET5eBCPTBY","title":"One bowl, three words: North and South","ch":"Learn Vietnamese With SVFF","sec":458,"lang":"en","core":true,"do":"Speak the Southern word. Only learn to recognize the Northern one."},
+  {"day":3,"yt":"Dps2_fUosJo","title":"Easy Vietnamese: Nguyễn Huệ walking street","ch":"Easy Languages","sec":395,"lang":"sub","do":"Real people at real speed, so most of it will fly past. Read the English and listen for words you know."},
+  {"day":2,"k":"c","yt":"YmTi-Ye1qSA","title":"North vs South: Vietnamese accents","ch":"Tieng Viet Oi - Vietnamese Lessons","sec":352,"lang":"sub","core":true,"do":"Read the English on screen and listen for the difference between the two accents. Write down two sounds that change."},
+  {"day":3,"k":"d","yt":"ogBqlZvUFZE","title":"Asking for a spoon in Hanoi and Saigon","ch":"Learn Vietnamese With SVFF","sec":459,"lang":"en","do":"Note which word gets you a spoon in each city."}
  ],
  "dialogue":{"day":2,"voice":"m","title":"The day I got lost","scene":"You tell Tuấn about your first day.","you":"Em","lines":[
    ["Tuấn","Ngày đầu tiên ở Sài Gòn sao rồi em?","How was your first day in Saigon?"],

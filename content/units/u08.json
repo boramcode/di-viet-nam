@@ -32,8 +32,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"8o7cNAHDo2A","title":"Count from 1 to 100 (Southern)","ch":"Learn Southern Vietnamese with Thanh","sec":422,"core":true,"do":"Pause at random and say the next number first."},
-  {"day":3,"yt":"vMblXIS6kEY","title":"Numbers from 100 to a billion","ch":"Learn Vietnamese With SVFF","sec":468,"core":true,"do":"Stop after the millions. You won't need billions."}
+  {"day":1,"yt":"8o7cNAHDo2A","title":"Count from 1 to 100 (Southern)","ch":"Learn Southern Vietnamese with Thanh","sec":422,"lang":"en","core":true,"do":"Pause at random and say the next number first."},
+  {"day":3,"yt":"vMblXIS6kEY","title":"Numbers from 100 to a billion","ch":"Learn Vietnamese With SVFF","sec":468,"lang":"en","core":true,"do":"Stop after the millions. You won't need billions."},
+  {"day":3,"k":"b","yt":"vNaBjurjzVM","title":"Listening: at a coffee shop","ch":"Hi Vietnamese - Southern Dialect","sec":151,"lang":"mix","core":true,"do":"Tap through the words first. Start with the part that has subtitles. Then try the slow part, which has none. What did they order?","parts":[[104,"With subtitles"],[44,"Slow, no subtitles"]],"words":[["nước ép","juice"],["dưa hấu","watermelon"],["trà vải","lychee tea"],["ít ngọt","less sweet"],["ba mươi phần trăm đường","30% sugar"],["bánh ngọt","cake or pastry"],["quét mã","scan the code"]]}
  ],
  "drill":{"day":2,"kind":"numbers","max":1000000,"min":5,"title":"Price dictation"},
  "dialogue":{"day":2,"title":"Paying the bill","scene":"You are finishing coffee and snacks. The cashier is about your age.","you":"Mình","lines":[

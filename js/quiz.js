@@ -1,5 +1,5 @@
 // One question at a time. Every practice session on the site runs through here.
-import {S} from './store.js';
+import {S, isHard, hardSeen, hardKeys, dueIds, today} from './store.js';
 import {C, gaps} from './plan.js';
 import {ruby, esc, TONES, TONE_KEYS, splitTone, withTone, parse, spoken, contour, numToVi} from './viet.js';
 import {say, playTone, canListen} from './audio.js';
@@ -22,6 +22,8 @@ function others(card, key, n = 3){
 }
 // Punctuation and capitals would give the order away. Two sentences in one line keep them, or the order would be a guess.
 const bare = v => { if (/[.?!]\s/.test(v)) return v; const s = v.replace(/[.,!?]/g, '').trim(); return /^(Vy|Minh|Lan|Sài|Hà|Tết|Việt|Mỹ|Nam) /.test(s) ? s : s[0].toLowerCase() + s.slice(1); };
+// Marks a question, a word or a video as hard. main.js handles the tap. `spec` is what it takes to ask again.
+export const hardBtn = (key, spec, label = 'Hard') => `<button class="hd" data-hard="${esc(key)}"${spec ? ` data-spec="${esc(JSON.stringify(spec))}"` : ''} data-label="${esc(label)}" aria-pressed="${isHard(key)}">${icon('flag')}<span>${isHard(key) ? 'Marked hard' : esc(label)}</span></button>`;
 const mc = (right, wrong) => { const o = shuffle([right, ...wrong]); return {opts:o, a:o.indexOf(right)}; };
 
 export const Q = {
@@ -39,23 +41,41 @@ export const Q = {
     const wrong = keys.slice(0,3).map(k => words.map((w,i) => i === idx ? caps(withTone(base, k)) : w).join(' '));
     return {kind:'mc', card:c.id, ask:'Which tone marks are right?', big:`<span class="en">${esc(fill(c.en))}</span>`, voice:c.vi, after:true, viet:true, ...mc(fill(c.vi), wrong)};
   },
-  text: ([ask, opts, a], unit) => { const o = shuffle(opts); return {kind:'mc', ask, opts:o, a:o.indexOf(opts[a]), unit}; },
+  text: ([ask, opts, a, why], src) => { const o = shuffle(opts); return {kind:'mc', ask, opts:o, a:o.indexOf(opts[a]), why, src}; },
   build: ([v, en]) => ({kind:'build', ask:'Put it in order', big:`<span class="en">${esc(fill(en))}</span>`, vi:v, en}),
   // Hear a sentence and put it together.
   dictate: ([v, en]) => canListen() ? {kind:'build', listen:true, ask:'Listen, then rebuild what you heard', voice:v, en, vi:bare(v)} : Q.build([v, en]),
   // A line from a lesson or a conversation, as tiles.
   line: ([v, en]) => ({...Q.build([bare(v), en]), voice:v}),
-  north: c => ({kind:'mc', ask:'What did the Hanoi speaker say?', voice:c.north, north:true, auto:true, why:`${c.north}. In the South: ${c.vi}.`, ...mc(c.en, others(c,'en'))}),
+  north: c => ({kind:'mc', hanoi:c.id, ask:'What did the Hanoi speaker say?', voice:c.north, north:true, auto:true, why:`${c.north}. In the South: ${c.vi}.`, ...mc(c.en, others(c,'en'))}),
   tone(k = TONE_KEYS[Math.random()*5|0]){ return {kind:'tone', ask:'Which shape did you hear?', tone:k, voiceN:Math.random()*5|0}; },
   pair([a, b]){ const i = Math.random()*2|0; return {kind:'mc', ask:'Which one did you hear?', voice:[a,b][i], auto:true, viet:true, opts:[a,b], a:i, drill:true}; },
-  number(max){
-    let n; if (max <= 99) n = Math.random() < .4 ? [15,21,25,31,35,41,45,51,55,61,75,81,95][Math.random()*13|0] : (Math.random()*98|0)+1;
+  number(max, n){
+    if (n) return Q.count(n, n <= 99); if (max <= 99) n = Math.random() < .4 ? [15,21,25,31,35,41,45,51,55,61,75,81,95][Math.random()*13|0] : (Math.random()*98|0)+1;
     else { const r = Math.random(); n = r < .4 ? ((Math.random()*19|0)+1)*5e3 : r < .85 ? ((Math.random()*180|0)+20)*5e3 : ((Math.random()*18|0)+2)*1e5; if (n > max*2) n = max; }
-    return {kind:'num', ask: max <= 99 ? 'Type the number you hear' : 'Type the price you hear', n, vi:numToVi(n), voice:numToVi(n), auto:true};
-  }
+    return Q.count(n, max <= 99);
+  },
+  count: (n, small) => ({kind:'num', ask: small ? 'Type the number you hear' : 'Type the price you hear', n, vi:numToVi(n), voice:numToVi(n), auto:true})
 };
 // First meeting is recognition, later reviews ask for recall and speech.
 export const cardQ = c => { const r = S.cards[c.id]?.r || 0; return r === 0 ? pick([Q.hear, Q.read])[0](c) : r === 1 ? pick([Q.recall, Q.spell, Q.hear])[0](c) : pick([Q.speak, Q.speak, Q.recall, Q.spell])[0](c); };
+
+// Every question has a key, so it can be marked as hard and asked again another day.
+export const keyOf = q => q.card ? 'c:' + q.card : q.hanoi ? 'north:' + q.hanoi : q.kind === 'tone' ? 'tone:' + q.tone : q.kind === 'num' ? 'num:' + q.n : q.drill ? 'pair:' + q.opts.join('|') : q.kind === 'mc' ? 'q:' + (q.about || '') + q.ask : 's:' + (q.voice || q.vi);
+const specOf = q => q.card || q.hanoi || q.drill || q.kind === 'tone' || q.kind === 'num' ? null : q.kind === 'mc' ? {ask:(q.about || '') + q.ask, opts:q.opts, a:q.a, why:q.why, src:q.src} : {en:q.en};
+export function hardQ(key){
+  const i = key.indexOf(':'), k = key.slice(0, i), v = key.slice(i+1), s = S.hard[key]?.q || {}, card = C.cards.get(v);
+  if (k === 'c') return card ? cardQ(card) : null;
+  if (k === 'north') return card?.north ? Q.north(card) : null;
+  if (k === 'tone') return TONES[v] ? Q.tone(v) : null;
+  if (k === 'pair') return Q.pair(v.split('|'));
+  if (k === 'num') return Q.number(0, +v);
+  if (k === 'q') return s.opts ? Q.text([s.ask, s.opts, s.a, s.why], s.src) : null;
+  if (k === 's' && s.en) { const n = v.split(' ').length; return n < 3 || n > 10 ? Q.sayIt([v, s.en]) : pick([Q.sayIt, Q.line, Q.dictate])[0]([v, s.en]); }
+  return null;
+}
+// What to review now: marked questions that aren't cards first, then the cards. '!' tells them apart.
+export const dueNow = () => [...hardKeys().filter(k => S.hard[k].d <= today() && !(k.startsWith('c:') && S.cards[k.slice(2)]) && hardQ(k)).map(k => '!' + k), ...dueIds().filter(i => C.cards.has(i))];
 
 // Runs questions inside `el`. onAnswer(q, ok), onEnd({right, total, missed}).
 export function run(el, qs, {onAnswer, onEnd, retry = true} = {}){
@@ -63,11 +83,12 @@ export function run(el, qs, {onAnswer, onEnd, retry = true} = {}){
   const next = () => { if (i >= list.length) return onEnd?.({right, total, missed}); show(list[i++]); };
   const settle = (q, ok) => {
     if (!q.again) { if (ok) right++; else missed.push(q); onAnswer?.(q, ok); }
+    if (!q.again && hardSeen(keyOf(q), ok)) document.dispatchEvent(new CustomEvent('hardoff', {detail:keyOf(q)}));
     if (!ok && retry && !q.again) list.push({...q, again:true});
   };
   function frame(q, body){
     el.innerHTML = `<div class="q"><div class="qbar"><i style="width:${Math.round((i-1)/list.length*100)}%"></i></div>
-      <p class="ask">${q.again ? 'Once more. ' : ''}${q.mute ? both(q.ask, q.mute) : esc(q.ask)}</p>${q.big ? `<div class="qbig">${q.big}</div>` : ''}${body}<div class="fb" aria-live="polite"></div></div>`;
+      <div class="qh"><p class="ask">${q.again ? 'Once more. ' : ''}${q.mute ? both(q.ask, q.mute) : esc(q.ask).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>${hardBtn(keyOf(q), specOf(q))}</div>${q.big ? `<div class="qbig">${q.big}</div>` : ''}${body}<div class="fb" aria-live="polite"></div></div>`;
   }
   const fb = html => { const f = el.querySelector('.fb'); f.innerHTML = html + `<button class="btn go" data-next>Continue</button>`; const b = f.querySelector('[data-next]'); b.onclick = next; b.focus({preventScroll:true}); f.scrollIntoView({block:'nearest', behavior:'smooth'}); };
   // Asking for the answer counts as a miss, so the question comes back.
@@ -134,7 +155,7 @@ export function run(el, qs, {onAnswer, onEnd, retry = true} = {}){
 export function checkpoint(u){                                 // about a third of the questions are from earlier units
   let own = u.cards.map(c => C.cards.get(c[0]));
   const n = u.n, older = [...C.cards.values()].filter(c => c.unit !== 'mine' && C.byId[c.unit] && C.byId[c.unit].n < n);
-  const weak = older.filter(c => S.cards[c.id]).sort((a,b) => (S.cards[b.id].l - S.cards[a.id].l) || Math.random()-.5);
+  const weak = older.filter(c => S.cards[c.id]).sort((a,b) => (isHard('c:' + b.id) - isHard('c:' + a.id)) || (S.cards[b.id].l - S.cards[a.id].l) || Math.random()-.5);
   const mixed = [...weak.slice(0,2), ...pick(older, 8)].filter((c,i,a) => a.indexOf(c) === i);
   const qs = [];
   if (own.length >= 8) { const p = pick(own, 9); qs.push(...p.slice(0,3).map(Q.hear), ...p.slice(3,5).map(Q.recall), ...p.slice(5,7).map(Q.speak), ...p.slice(7,9).map(Q.spell), ...mixed.slice(0,5).map((c,i) => (i % 2 ? Q.speak : Q.recall)(c))); }

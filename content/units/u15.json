@@ -39,9 +39,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"GWW3p4Ei-6o","title":"Lesson 19: Hobbies – Tôi thích","ch":"Learn Vietnamese With SVFF","sec":582,"core":true,"do":"Collect three hobbies you can say about yourself."},
-  {"day":2,"yt":"qfggSdAHvtk","title":"Asking why: vậy and sao","ch":"Learn Vietnamese With SVFF","sec":320,"core":true,"do":"Ask \"Sao vậy?\" out loud ten times. You'll use it daily."},
-  {"day":3,"yt":"SgJuGZHrybM","title":"How to talk about weather","ch":"Learn Vietnamese With SVFF","sec":274,"core":true,"do":"Describe today's weather in two sentences."}
+  {"day":1,"yt":"GWW3p4Ei-6o","title":"Lesson 19: Hobbies – Tôi thích","ch":"Learn Vietnamese With SVFF","sec":582,"lang":"en","core":true,"do":"Collect three hobbies you can say about yourself."},
+  {"day":2,"yt":"qfggSdAHvtk","title":"Asking why: vậy and sao","ch":"Learn Vietnamese With SVFF","sec":320,"lang":"en","core":true,"do":"Ask \"Sao vậy?\" out loud ten times. You'll use it daily."},
+  {"day":3,"yt":"SgJuGZHrybM","title":"How to talk about weather","ch":"Learn Vietnamese With SVFF","sec":274,"lang":"en","core":true,"do":"Describe today's weather in two sentences."}
  ],
  "drill":{"day":2,"kind":"pairs","min":3,"title":"Similar-word ears","items":[["vui","vôi"],["mát","mắt"],["mưa","mua"],["nóng","nắng"],["thích","tích"],["chán","chắn"],["đẹp","đạp"],["phim","phin"]]},
  "dialogue":{"day":2,"title":"Free time","scene":"Waiting for the rain to stop with Vy.","you":"Mình","lines":[

@@ -31,6 +31,8 @@ To add a unit:
 2. In `content/course.json`, add `"u25"` to a stage's `units` list (or add a new stage), and give it dates under `blocks`.
 3. Run `python3 tools/validate.py`. It finds duplicate words, missing fields, bad quiz answers and weeks that are too long.
 
+Each video needs `lang`, which the site shows under its title: `en` (taught in English), `mix` (Vietnamese conversations explained in English), `sub` (all in Vietnamese, English on screen) or `cc` (all in Vietnamese, English subtitles switched on). Optional: `words` to know first, `parts` as `[start second, label]` buttons, and `k`, a letter that keeps its watched mark when other videos around it change. Read what's said before adding one. Clips in the feed (`shorts` in `content/kit.json`) end with the first checkpoint they suit.
+
 Inside lesson text, `[[xin chào]]` makes tappable Vietnamese, `**word**` makes bold text and `{name}` becomes your name.
 
 `load` in `course.json` is `normal` or `light`. A light block shows only the essentials. Give a unit a `build` list and the activity “Build on earlier lessons” brings it back in later units by itself. You can also switch any unit to essentials from its own page.
@@ -48,6 +50,8 @@ A lesson with a `topic` and a `g` pattern (such as `"g": "thing + của + owner"
 ## When someone gets stuck
 
 **Help** at the top of every activity searches every word and lesson without leaving the page. **I'm stuck, show me** on a question gives the answer and brings the question back later in the same quiz.
+
+**Hard** on a question, a new word or a card in the feed saves it in `S.hard` without counting as a miss. It comes back the next day, then more often than usual, and leaves the list after three right answers on different days. Cards keep their place in the normal reviews with shorter gaps. Everything else joins the reviews by its own key (`keyOf` in `js/quiz.js`). **Too hard for now** on a video skips it and saves it on the same list. The list is under Practice → Marked as hard and syncs between devices.
 
 ## How the wording was checked
 

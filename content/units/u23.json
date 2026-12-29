@@ -10,7 +10,8 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"2J_HrY-909M","title":"Listen to Southern Vietnamese for two minutes","ch":"VietnameseUnlocked with NgocBut","sec":115,"core":true,"do":"Lie down and listen. No notes."}
+  {"day":1,"yt":"2J_HrY-909M","title":"Listen to Southern Vietnamese for two minutes","ch":"VietnameseUnlocked with NgocBut","sec":115,"lang":"sub","do":"A two-minute weather story. Tap through the words, then follow the English on screen. Aim for the gist.","words":[["mùa hè","summer"],["mây đen","dark clouds"],["mưa nhẹ","light rain"],["không khí","the air"],["gió","wind"]]},
+  {"day":2,"k":"b","yt":"xZMRzCoaboA","title":"Slow Vietnamese: coffee","ch":"HowToVietnamese","sec":258,"lang":"sub","do":"A real test of how far you've come. Read along with the English the first time, then play it again from the start without subtitles.","parts":[[132,"With subtitles"],[0,"No subtitles"]],"words":[["cực kỳ","extremely"],["sữa đặc","condensed milk"],["thèm","to crave"],["pha cà phê","to make coffee"],["hẹn hò","to go on a date"],["khách hàng","customer"],["đối tác","business partner"],["tỉnh táo","alert"]]}
  ],
  "gemini":[{"day":2,"min":15,"title":"Final oral","role":"Mai, a warm Saigon local a few years older than me, meeting me for coffee","goal":"A fifteen-minute natural conversation. Cover introductions, ordering, family, what I like and why, what I did this week, my trip plans, one problem to solve and a goodbye with an invitation. Then grade me.","must":["Everything I've learned so far"],"push":"Afterwards, in English, score me 1 to 5 on being understood, understanding you, tones as far as you can tell, and keeping it going. Give me the three phrases to practice on the plane."}]
 }

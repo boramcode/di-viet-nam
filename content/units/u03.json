@@ -32,9 +32,9 @@
   ]}
  ],
  "videos":[
-  {"day":1,"yt":"KOzMYGYAZoE","title":"Initial consonants in the Southern dialect","ch":"Vietnamese with Danh","sec":702,"core":true,"do":"Repeat out loud. Star the three sounds that feel worst. Those are your drill list this week."},
-  {"day":2,"yt":"OR0r6ncTj0Q","title":"Easy phrases to introduce yourself","ch":"HowToVietnamese","sec":474,"core":true,"do":"Pause after each phrase and say it about yourself."},
-  {"day":3,"yt":"b_ubzQhEVo8","title":"Consonant pairs: gi, th, ph, qu, ng, nh…","ch":"Vietnamese with Danh","sec":646,"core":true,"do":"Good for a longer lunch. Repeat each pair twice."}
+  {"day":1,"yt":"KOzMYGYAZoE","title":"Initial consonants in the Southern dialect","ch":"Vietnamese with Danh","sec":702,"lang":"en","core":true,"do":"Repeat out loud. Star the three sounds that feel worst. Those are your drill list this week."},
+  {"day":2,"yt":"OR0r6ncTj0Q","title":"Easy phrases to introduce yourself","ch":"HowToVietnamese","sec":474,"lang":"en","core":true,"do":"Pause after each phrase and say it about yourself."},
+  {"day":3,"yt":"b_ubzQhEVo8","title":"Consonant pairs: gi, th, ph, qu, ng, nh…","ch":"Vietnamese with Danh","sec":646,"lang":"en","core":true,"do":"Good for a longer lunch. Repeat each pair twice."}
  ],
  "drill":{"day":2,"kind":"pairs","min":4,"title":"Consonant ears","items":[["đi","ti"],["tô","thô"],["ba","pha"],["na","nga"],["na","nha"],["nga","nha"],["ca","kha"],["đa","ta"],["ta","tha"],["cô","khô"]]},
  "dialogue":{"day":2,"title":"New Year small talk","scene":"A New Year get-together. Chị Thảo, about 28, sits next to you.","you":"Em","lines":[
