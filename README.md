@@ -35,7 +35,7 @@ Each video needs `lang`, which the site shows under its title: `en` (taught in E
 
 Inside lesson text, `[[xin chào]]` makes tappable Vietnamese, `**word**` makes bold text and `{name}` becomes your name.
 
-`load` in `course.json` is `normal` or `light`. A light block shows only the essentials. Give a unit a `build` list and the activity “Build on earlier lessons” brings it back in later units by itself. You can also switch any unit to essentials from its own page.
+`load` in `course.json` is `normal` or `light`. A light block shows only the essentials. A late checkpoint keeps its full load. Give a unit a `build` list and the activity “Build on earlier lessons” brings it back in later units by itself. You can also switch any unit to essentials from its own page.
 
 A lesson with a `topic` and a `g` pattern (such as `"g": "thing + của + owner"`) appears on Practice → Grammar and in its quiz. The topics are the six in `GRAM` in `js/views.js`. Add `"core": true` if a light week should keep the lesson.
 

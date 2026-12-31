@@ -27,8 +27,8 @@ const talkBox = () => {
 
 function paceLine(){
   const n = behind(), cal = calendarUnit(), cur = current(), lead = cur.n - cal.n;
-  if (n > 1) return `You're ${n} checkpoints behind the calendar. I've cut the overdue ones down to the essentials so you can catch up.`;
-  if (n === 1) return `One checkpoint is overdue. It's cut down to the essentials, so finish it first.`;
+  if (n > 1) return `You're ${n} checkpoints behind.`;
+  if (n === 1) return `You're one checkpoint behind.`;
   if (lead === 1 && passed(cal)) return "The last one is done early, so you're free to get ahead.";
   if (lead > 1) return `You're ${lead - 1} checkpoint${lead > 2 ? 's' : ''} ahead. Nice.`;
   return "You're on schedule.";
@@ -66,7 +66,7 @@ export const VIEWS = {
   today(el, go){
     const {u, now, ahead} = todayList(), due = dueNow().length, trip = diff(today(), tripDate()), list = now.length ? now : upcoming(5), more = now.length ? upcoming(now.length + 5).filter(b => !now.includes(b)) : [];
     const allDone = !list.length;
-    el.innerHTML = `<section class="band"><div class="in"><div class="hello"><p class="date">${fromIso(today()).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'})}</p><h1>${trip > 0 ? `${trip} days to Vietnam` : trip === 0 ? 'Today is the day' : 'Welcome back'}</h1><p>Checkpoint ${u.n} of ${C.units.length}: <a href="#unit-${u.id}">${esc(u.title)}</a>. Finish it by ${fromIso(u.to).toLocaleDateString('en-US',{weekday:'long'})}, ${nice(u.to)}. ${paceLine()}</p></div>${courseBar()}</div></section>
+    el.innerHTML = `<section class="band"><div class="in"><div class="hello"><p class="date">${fromIso(today()).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'})}</p><h1>${trip > 0 ? `${trip} days to Vietnam` : trip === 0 ? 'Today is the day' : 'Welcome back'}</h1><p>Checkpoint ${u.n} of ${C.units.length}: <a href="#unit-${u.id}">${esc(u.title)}</a>. ${overdue(u) ? 'It was due' : 'Finish it by'} ${fromIso(u.to).toLocaleDateString('en-US',{weekday:'long'})}, ${nice(u.to)}. ${paceLine()}</p></div>${courseBar()}</div></section>
       <div class="in two"><section class="gap"><h2>How long have you got?</h2><div class="chips" role="group" aria-label="Minutes available">${[2,5,10,20,0].map(m => `<button class="chip" data-m="${m}" aria-pressed="false">${m ? m + ' min' : 'No limit'}</button>`).join('')}</div><div class="sug" aria-live="polite"></div>${talkBox()}
       <a class="feedlink" href="#scroll">${icon('scroll')}<span><b>Scroll in Vietnamese</b><small>Same thumb movement as Reels, for as long as you like</small></span></a></section>
       <section><h2>${allDone ? 'All done here' : now.length ? 'Today' : ahead ? 'A head start' : 'Today is done. Keep going'}</h2>${due ? `<a class="bite" href="#review"><span class="bi">${icon('cards')}</span><span class="bt"><b>Review ${due} card${due > 1 ? 's' : ''}</b><small>Spaced repetition · ${Math.max(1, Math.ceil(due/6))} min</small></span></a>` : ''}${list.map(b => biteRow(b)).join('')}${allDone && !due ? '<p>You finished the whole course. The feed, the Tone lab and Gemini Live never run out.</p>' : ''}${more.length ? `<details class="more"><summary>Want to do more today?</summary>${more.map(b => biteRow(b)).join('')}</details>` : ''}${goalBar()}${status.state === 'key' ? '<p class="nope"><a href="#progress">Sync has stopped. Connect it again.</a></p>' : ''}</section></div>`;
@@ -93,7 +93,7 @@ export const VIEWS = {
     const mins = required(u).reduce((a,b) => a+b.min, 0);
     el.innerHTML = `<div class="in page"><a class="back" href="#course">${icon('back')} Course</a><header class="uh"><div><p class="date">${range(u)} · ${esc(u.why)}</p><h1>${u.n}. ${esc(u.title)}</h1><p>${mins} minutes over ${u.days} days, plus daily reviews.${passed(u) ? ` <b>Passed with ${S.cp[u.id].score}%.</b>` : ''}</p></div></header>${passed(u) ? '' : (r => progressBar('This checkpoint', `${r.filter(isDone).length} of ${r.length} activities`, unitPct(u)))(required(u))}
       <h2>By the end you can</h2><ul class="can">${u.can.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-      <label class="sw"><input type="checkbox" id="busy" ${busy ? 'checked' : ''} ${overdue(u) ? 'disabled' : ''}><span><b>Busy week: essentials only</b><small>${overdue(u) ? 'This unit is overdue, so it already shows only the essentials.' : 'Turn on for midterms or travel. Everything else moves to optional.'}</small></span></label>
+      <label class="sw"><input type="checkbox" id="busy" ${busy ? 'checked' : ''}><span><b>Busy week: essentials only</b><small>Turn on for midterms, travel or catching up. Everything else moves to optional.</small></span></label>
       ${byDay.map((bs,i) => bs.length ? `<section class="day"><h2>${fromIso(addDays(u.from, i)).toLocaleDateString('en-US',{weekday:'long', month:'short', day:'numeric'})}</h2>${bs.map(b => biteRow(b)).join('')}</section>` : '').join('')}
       ${extra.length ? `<section class="day"><h2>Optional extras</h2>${extra.map(b => biteRow(b)).join('')}</section>` : ''}
       ${u.cards.length ? `<section class="day"><h2>Words in this unit</h2><div class="wl">${u.cards.map(c => `<div>${vi(c[0])}${speaker(c[0])}<span>${esc(fill(c[1]))}</span></div>`).join('')}</div></section>` : ''}

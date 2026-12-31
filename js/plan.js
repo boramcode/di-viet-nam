@@ -55,8 +55,8 @@ function build(u, back, old){
 
 export const isBusy = u => S.busy[u.id] ?? u.load === 'light';
 export const overdue = u => !S.cp[u.id]?.pass && u.to < today();
-// What has to be done in this unit right now.
-export const need = u => (isBusy(u) || overdue(u)) ? 1 : 2;
+// What has to be done in this unit. Being late changes nothing: only the "Busy week" box cuts it to the essentials.
+export const need = u => isBusy(u) ? 1 : 2;
 export const required = u => u.bites.filter(b => b.p <= need(u));
 export const isDone = b => !!(b.hush ? S.hush : S.done)[b.id];
 export const link = b => `#${b.hush ? 'hush' : 'bite'}-${b.id}`;
