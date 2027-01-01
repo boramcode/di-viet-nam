@@ -72,6 +72,12 @@ The text is lowercase with no punctuation. File names start with the voice: `f` 
 
 The recordings were made with [VieNeu-TTS v3 Turbo](https://github.com/pnnbao97/VieNeu-TTS) (Apache 2.0), using the preset voices Mỹ Duyên, Thái Sơn and Ngọc Huyền. They are computer-made, not real speakers.
 
+## Real people
+
+`content/real.json` says where a real Southern teacher says each word: `clips` maps a word to up to three `[YouTube id, start second, end second, place]`, `by` names each channel, and `voice` lists the videos where the teacher isn't on camera. Clips with a teacher on camera come first. Leave out videos with AI-made voices or characters. `place` is 1, 2 or 3 when the word comes near the start, middle or end of a longer clip. Keys are written like the ones in `audio/manifest.json`. The seconds come from YouTube's automatic captions, so a clip can be slightly off.
+
+A phrase with no clip of its own falls back to its longest parts. Words marked "Sounds wrong" are kept in the learner's progress and listed on the Real people page.
+
 ## Put it on a phone
 
 Open <https://boramcode.github.io/di-viet-nam/> on the phone in Safari, tap Share, then Add to Home Screen. The lessons are designed to work offline too, after the first visit. A recording is kept after you play it once. YouTube, Gemini and sync still need a connection.
@@ -81,5 +87,6 @@ Open <https://boramcode.github.io/di-viet-nam/> on the phone in Safari, tap Shar
 - `js/plan.js` builds each day's list from the content and the calendar
 - `js/store.js` saves progress and schedules reviews, and `js/sync.js` shares it between devices
 - `js/quiz.js`, `js/bites.js`, `js/views.js` are the exercises, activity screens and pages
+- `js/person.js` is the "Hear a person" box
 - `js/viet.js`, `js/pitch.js`, `js/audio.js` handle spelling, tones, pitch and sound
 - `js/tonecheck.js` is the tone checker; its rules are `misses` and `advise` in `js/pitch.js`

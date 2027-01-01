@@ -1,14 +1,14 @@
 // Loads the course and turns each unit's content into a list of short "bites".
 import {S, today, diff, quiet, save, isHard} from './store.js';
 
-export const C = {course:null, units:[], byId:{}, cards:new Map(), kit:null, bites:new Map()};
+export const C = {course:null, units:[], byId:{}, cards:new Map(), kit:null, bites:new Map(), real:{clips:{}, by:{}, voice:[]}};
 
 export async function loadCourse(){
   const get = async p => { const r = await fetch(p, {cache:'no-cache'}); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
   C.course = await get('content/course.json');
   const ids = C.course.stages.flatMap(s => s.units);
-  const [units, kit] = await Promise.all([Promise.all(ids.map(id => get(`content/units/${id}.json`))), get('content/kit.json')]);
-  C.kit = kit;
+  const [units, kit, real] = await Promise.all([Promise.all(ids.map(id => get(`content/units/${id}.json`))), get('content/kit.json'), get('content/real.json').catch(() => C.real)]);
+  C.kit = kit; C.real = real;
   units.forEach((u, n) => {
     const st = C.course.stages.find(s => s.units.includes(u.id));
     Object.assign(u, C.course.blocks[u.id], {n: n+1, stage: st, days: diff(C.course.blocks[u.id].from, C.course.blocks[u.id].to) + 1});

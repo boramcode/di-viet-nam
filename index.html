@@ -32,6 +32,7 @@
 <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 10a5 5 0 1 1 10 0c0 4-3.5 4.500-3.500 7.500A2.800 2.800 0 0 1 8.500 19M10 10a2 2 0 1 1 4 0c0 1.500-1.500 2-1.500 3.500"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
 <symbol id="i-blocks" viewBox="0 0 24 24"><path d="M3 13h8v7H3zM13 13h8v7h-8zM8 4h8v7H8z"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><path d="M9 4a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM2.500 20c0-4 2.800-6 6.500-6s6.500 2 6.500 6M16.500 8.500a4 4 0 0 1 0 5M19 6a8 8 0 0 1 0 10"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h13l-3 4.500 3 4.500H5"/></symbol>
 <symbol id="i-tile" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 4c3 4 3 12 0 16M12 4c-3 4-3 12 0 16M4 12c4-3 12-3 16 0M4 12c4 3 12 3 16 0"/></symbol>
 <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM12 8v8M9.500 13.500L12 16l2.500-2.500"/></symbol>
@@ -62,7 +63,7 @@ addEventListener('error', async () => {
   const p = document.querySelector('#loading p'); if (!p || window.mending) return; window.mending = true;
   try { if (sessionStorage.getItem('dvn-mend')) throw 0; sessionStorage.setItem('dvn-mend', 1); } catch { p.textContent = 'The course didn\'t load. Check your connection and reload the page.'; return; }
   p.textContent = 'Getting the latest version…';
-  await Promise.allSettled(['js/main.js','js/views.js','js/bites.js','js/quiz.js','js/plan.js','js/store.js','js/audio.js','js/pitch.js','js/viet.js','js/sync.js','js/tonecheck.js','css/app.css'].map(f => fetch(f, {cache:'reload'})));
+  await Promise.allSettled(['js/main.js','js/views.js','js/bites.js','js/quiz.js','js/plan.js','js/store.js','js/audio.js','js/pitch.js','js/viet.js','js/sync.js','js/tonecheck.js','js/person.js','css/app.css'].map(f => fetch(f, {cache:'reload'})));
   location.reload();
 }, true);
 </script>

@@ -4,6 +4,7 @@ import {C, geminiPrompt, tripDate, mountMine, sentences, keepSpeaking} from './p
 import {esc, TONES, TONE_KEYS, contour} from './viet.js';
 import {say, playTone, stop, canRecord, recorder} from './audio.js';
 import {toneCheck, toneSet} from './tonecheck.js';
+import {person} from './person.js';
 import {Q, run, vi, fill, speaker, both, icon, pick, shuffle, cardQ, checkpoint, hardQ, hardBtn} from './quiz.js';
 
 const $ = (el, s) => el.querySelector(s), $$ = (el, s) => [...el.querySelectorAll(s)];
@@ -48,7 +49,7 @@ export const SCREENS = {
       if (i >= cs.length) return test();
       const c = cs[i];
       el.innerHTML = `<div class="meet"><div class="qbar"><i style="width:${i/cs.length*50}%"></i></div><p class="ask">New ${i+1} of ${cs.length}. ${both('Listen, then say it twice.', 'Listen, then mouth it twice.')}</p>
-        <div class="bigcard">${vi(c.vi)}${speaker(c.vi, true)}<p class="en">${esc(fill(c.en))}</p>${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}${c.north && S.settings.north ? `<p class="north">In the North: <button class="w" lang="vi" data-north data-say="${esc(c.north)}">${esc(c.north)}</button></p>` : ''}<div class="bcf"><button class="link" data-sound="${esc(fill(c.vi))}">Sound it out</button>${hardBtn('c:' + c.id)}</div></div>
+        <div class="bigcard">${vi(c.vi)}${speaker(c.vi, true)}<p class="en">${esc(fill(c.en))}</p>${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}${c.north && S.settings.north ? `<p class="north">In the North: <button class="w" lang="vi" data-north data-say="${esc(c.north)}">${esc(c.north)}</button></p>` : ''}<div class="bcf"><button class="link" data-sound="${esc(fill(c.vi))}">Sound it out</button>${person(c.vi, 'Hear a person')}${hardBtn('c:' + c.id)}</div></div>
         <div class="row2"><button class="btn" data-b ${i ? '' : 'disabled'}>Back</button><button class="btn go" data-n>${i === cs.length-1 ? 'Quick test' : 'Next'}</button></div></div>`;
       say(fill(c.vi)); $(el, '[data-n]').onclick = () => { i++; show(); }; $(el, '[data-b]').onclick = () => { i--; show(); };
     };
@@ -177,7 +178,7 @@ export const SCREENS = {
         const sc = Math.round(r.right / r.total * 100), pass = sc >= 80, old = S.cp[u.id], keep = () => { const n = old?.pass ? 0 : keepSpeaking(u); return n ? ` ${n === 1 ? 'One speaking activity is' : `${n} speaking activities are`} saved for when you can talk.` : ''; }, owed = pass ? keep() : '';
         S.cp[u.id] = {score: Math.max(sc, old?.score || 0), pass: pass || !!old?.pass, t: old?.pass ? old.t : Date.now()}; save();
         if (pass) return done(null, `You got ${sc}%.${owed}`);
-        el.innerHTML = `<div class="fin"><h1>${sc}%</h1><p>You need 80% to pass. The ${r.missed.length} you missed are in today's reviews. Do those, then try again whenever you like.</p><div class="missed">${r.missed.filter(q => q.card).map(q => { const c = C.cards.get(q.card); return `<div>${vi(c.vi)}${speaker(c.vi)}<span>${esc(fill(c.en))}</span></div>`; }).join('')}</div>
+        el.innerHTML = `<div class="fin"><h1>${sc}%</h1><p>You need 80% to pass. The ${r.missed.length} you missed are in today's reviews. Do those, then try again whenever you like.</p><div class="missed">${r.missed.filter(q => q.card).map(q => { const c = C.cards.get(q.card); return `<div>${vi(c.vi)}<div class="sp2">${speaker(c.vi)}${person(c.vi)}</div><span>${esc(fill(c.en))}</span></div>`; }).join('')}</div>
           <div class="stack"><button class="btn go wide" data-again>Try again now</button><button class="btn wide" data-any>Move on anyway</button></div></div>`;
         $(el, '[data-again]').onclick = () => SCREENS.check(el, b, done);
         $(el, '[data-any]').onclick = () => { const o = keep(); S.cp[u.id].pass = true; S.cp[u.id].soft = true; save(); done(null, `${sc}%. Marked as done. Come back to it when you have time.${o}`); };

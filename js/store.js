@@ -1,6 +1,6 @@
 // Everything the learner does lives here, in this browser only.
 const KEY = 'di-viet-nam-v1';
-const blank = () => ({v:1, done:{}, cp:{}, cards:{}, log:{}, busy:{}, mine:[], talks:[], tones:{}, notes:{}, base:0, epoch:0, gone:{}, noteT:{}, busyT:{}, setT:0, say:{}, later:{}, hush:{}, hard:{},
+const blank = () => ({v:1, done:{}, cp:{}, cards:{}, log:{}, busy:{}, mine:[], talks:[], tones:{}, notes:{}, base:0, epoch:0, gone:{}, noteT:{}, busyT:{}, setT:0, say:{}, later:{}, hush:{}, hard:{}, odd:{},
   settings:{name:'', showTones:true, north:true, rate:.85, trip:'', welcomed:false}});
 export let S = load();
 let saveFail = false;
@@ -109,6 +109,7 @@ export function importCode(txt){
   for (const k in n.later) if (!S.later[k] || n.later[k].t > S.later[k].t) S.later[k] = n.later[k];
   for (const k in n.hush) S.hush[k] ||= n.hush[k];
   for (const k in n.hard) if (!S.hard[k] || n.hard[k].t > S.hard[k].t) S.hard[k] = n.hard[k];
+  for (const k in n.odd) if (!S.odd[k] || n.odd[k].t > S.odd[k].t) S.odd[k] = n.odd[k];
   for (const k in n.notes) if (!S.notes[k] && !S.noteT[k] || (n.noteT[k]||0) > (S.noteT[k]||0)) { S.notes[k] = n.notes[k]; S.noteT[k] = n.noteT[k] || 0; }
   for (const k in n.gone) S.gone[k] = Math.max(S.gone[k]||0, n.gone[k]);
   const seen = new Set(S.mine.map(m => m.vi)); for (const m of n.mine) if (m && typeof m.vi === 'string' && !seen.has(m.vi)) S.mine.push(m);

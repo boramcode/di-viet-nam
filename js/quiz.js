@@ -3,6 +3,7 @@ import {S, isHard, hardSeen, hardKeys, dueIds, today} from './store.js';
 import {C, gaps} from './plan.js';
 import {ruby, esc, TONES, TONE_KEYS, splitTone, withTone, parse, spoken, contour, numToVi} from './viet.js';
 import {say, playTone, canListen} from './audio.js';
+import {person} from './person.js';
 
 export const fill = t => t.replaceAll('{name}', S.settings.name || 'Alex');
 export const shuffle = a => { a = [...a]; for (let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
@@ -102,14 +103,14 @@ export function run(el, qs, {onAnswer, onEnd, retry = true} = {}){
         const ok = k === q.a; gone(); el.querySelectorAll('.opt').forEach((x,j) => { x.disabled = true; if (j === q.a) x.classList.add('ok'); else if (j === k) x.classList.add('no'); });
         settle(q, ok); if (q.after) say(fill(q.voice));
         const c = q.card && C.cards.get(q.card);
-        fb(`<p class="${ok?'yes':'nope'}">${ok ? 'Right.' : k < 0 ? 'Here\'s the answer.' : 'Not this time.'}</p>${c ? `<div class="recap">${vi(c.vi)} ${speaker(c.vi)}<span>${esc(fill(c.en))}</span>${c.note ? `<small>${esc(c.note)}</small>` : ''}</div>` : q.why ? `<p>${esc(q.why)}</p>` : ''}`);
+        fb(`<p class="${ok?'yes':'nope'}">${ok ? 'Right.' : k < 0 ? 'Here\'s the answer.' : 'Not this time.'}</p>${c ? `<div class="recap">${vi(c.vi)} ${speaker(c.vi)} ${q.north ? '' : person(c.vi)}<span>${esc(fill(c.en))}</span>${c.note ? `<small>${esc(c.note)}</small>` : ''}</div>` : q.why ? `<p>${esc(q.why)}</p>` : ''}`);
       };
       el.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k)); stuck(() => answer(-1));
     } else if (q.kind === 'say') {
       frame(q, `<button class="btn go" data-rev>Show me</button>`);
       el.querySelector('[data-rev]').onclick = e => {
         e.target.remove(); say(fill(q.vi)); const f = el.querySelector('.fb');
-        f.innerHTML = `<div class="recap big">${vi(q.vi)} ${speaker(q.vi)}</div><p class="ask2">Did you have it, tones included?</p><div class="row2"><button class="btn" data-g="0">Not yet</button><button class="btn go" data-g="1">Yes</button></div>`;
+        f.innerHTML = `<div class="recap big">${vi(q.vi)} ${speaker(q.vi)} ${person(q.vi)}</div><p class="ask2">Did you have it, tones included?</p><div class="row2"><button class="btn" data-g="0">Not yet</button><button class="btn go" data-g="1">Yes</button></div>`;
         f.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { settle(q, b.dataset.g === '1'); next(); });
       };
     } else if (q.kind === 'build') {
@@ -127,7 +128,7 @@ export function run(el, qs, {onAnswer, onEnd, retry = true} = {}){
       const check = () => {
         const ok = used.map(x=>x.w).join(' ') === words.join(' '); el.querySelector('[data-chk]').remove(); gone(); el.querySelectorAll('.tok').forEach(b => b.disabled = true);
         el.querySelector('.slots').classList.add(ok ? 'ok' : 'no'); settle(q, ok); say(fill(q.voice || q.vi));
-        fb(`<p class="${ok?'yes':'nope'}">${ok ? `Right. ${both('Now say it once.', 'Now mouth it once.')}` : `Here is the usual order. ${both('Say it once.', 'Mouth it once.')}`}</p><div class="recap">${vi(q.voice || q.vi)} ${speaker(q.voice || q.vi)}${q.listen ? `<span>${esc(fill(q.en))}</span>` : ''}</div>`);
+        fb(`<p class="${ok?'yes':'nope'}">${ok ? `Right. ${both('Now say it once.', 'Now mouth it once.')}` : `Here is the usual order. ${both('Say it once.', 'Mouth it once.')}`}</p><div class="recap">${vi(q.voice || q.vi)} ${speaker(q.voice || q.vi)} ${person(q.voice || q.vi)}${q.listen ? `<span>${esc(fill(q.en))}</span>` : ''}</div>`);
       };
       el.querySelector('[data-chk]').onclick = check; stuck(check);
     } else if (q.kind === 'tone') {

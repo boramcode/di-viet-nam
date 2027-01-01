@@ -3,12 +3,13 @@ import {C, loadCourse, passed, upcoming, introduced, todo, link, speaks, silent,
 import {esc} from './viet.js';
 import {say, stop, playTone} from './audio.js';
 import {icon, shuffle, both, dueNow} from './quiz.js';
+import {person} from './person.js';
 import {SCREENS, SILENT, review} from './bites.js';
 import {VIEWS, scrollFeed, courseBar, helpBox} from './views.js';
 import {startSync} from './sync.js';
 
 const app = document.getElementById('app'), nav = document.getElementById('nav');
-const TABS = {today:'today', course:'course', unit:'course', practice:'practice', tones:'practice', sound:'practice', numbers:'practice', gemini:'practice', videos:'practice', mine:'practice', grammar:'practice', hard:'practice', phrases:'phrases', progress:'progress'};
+const TABS = {today:'today', course:'course', unit:'course', practice:'practice', tones:'practice', sound:'practice', numbers:'practice', gemini:'practice', videos:'practice', mine:'practice', grammar:'practice', hard:'practice', people:'practice', phrases:'phrases', progress:'progress'};
 
 function route(){
   stop(); document.querySelectorAll('dialog[open]').forEach(d => d.close());
@@ -70,7 +71,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-say]'); if (s) { say(s.dataset.say, {north:'north' in s.dataset, voice:s.dataset.voice}); return; }
   const h = e.target.closest('[data-hum]'); if (h) { playTone(h.dataset.hum, Math.random()*5|0); return; }
   const o = e.target.closest('[data-sound]'); if (o) { const d = document.createElement('dialog'); d.className = 'dlg wide'; d.innerHTML = `<button class="cl" aria-label="Close">${icon('close')}</button><div></div>`; document.body.append(d); VIEWS.sound(d.lastElementChild, go, o.dataset.sound); d.querySelector('.back').remove(); d.querySelector('.cl').onclick = () => d.close(); d.onclose = () => d.remove(); d.showModal(); return; }
-  const p = e.target.closest('[data-show]'); if (p) { const d = document.createElement('dialog'); d.className = 'dlg show'; d.innerHTML = `<button class="cl" aria-label="Close">${icon('close')}</button><p class="sv" lang="vi">${esc(p.dataset.show)}</p><p>${esc(p.dataset.en)}</p><button class="btn go" data-say="${esc(p.dataset.show)}">${icon('sound')} Play</button>`; document.body.append(d); d.querySelector('.cl').onclick = () => d.close(); d.onclose = () => d.remove(); d.showModal(); }
+  const p = e.target.closest('[data-show]'); if (p) { const d = document.createElement('dialog'); d.className = 'dlg show'; d.innerHTML = `<button class="cl" aria-label="Close">${icon('close')}</button><p class="sv" lang="vi">${esc(p.dataset.show)}</p><p>${esc(p.dataset.en)}</p><button class="btn go" data-say="${esc(p.dataset.show)}">${icon('sound')} Play</button>${person(p.dataset.show, 'Hear a person')}`; document.body.append(d); d.querySelector('.cl').onclick = () => d.close(); d.onclose = () => d.remove(); d.showModal(); }
 });
 function toast(text, ms){ document.querySelector('.toast')?.remove(); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); t.textContent = text; document.body.append(t); setTimeout(() => t.remove(), ms); }
 const paintHard = (k, on) => document.querySelectorAll('[data-hard]').forEach(x => { if (x.dataset.hard === k) { x.setAttribute('aria-pressed', on); x.lastElementChild.textContent = on ? 'Marked hard' : x.dataset.label; } });
