@@ -72,6 +72,14 @@ The text is lowercase with no punctuation. File names start with the voice: `f` 
 
 The recordings were made with [VieNeu-TTS v3 Turbo](https://github.com/pnnbao97/VieNeu-TTS) (Apache 2.0), using the preset voices Mỹ Duyên, Thái Sơn and Ngọc Huyền. They are computer-made, not real speakers.
 
+Every recording was checked by software in January 2027, in three ways:
+
+1. **Words:** Apple's Vietnamese dictation (`DictationTranscriber`, `vi_VN`) wrote down what it heard, and that was compared with the text. It also understood 12 of 13 recordings of real people. It corrects small mistakes inside longer phrases by itself, and it fails on many phrases with *ở*, so those were checked in pieces.
+2. **Tones:** each syllable was lined up with its sound, and its pitch was compared with how the same voice says that tone everywhere else.
+3. **First consonants:** each one was compared with how the same voice says every other consonant.
+
+Recordings that failed were made again several times, and the take that did best on all three was kept. The voice program reads some short words as English: *to* became "too", *be* "bee" and *may* the month. For words like those, give it the Vietnamese sounds through `phoneme_dict`, for example `{'to': 't̪ˈɔ'}`. When you trim a new recording, leave about 80 ms around it, or a quiet *m*, *n* or *ng* at the start gets cut off. A replaced recording needs a new file name, because phones keep old ones.
+
 ## Real people
 
 `content/real.json` says where a real Southern teacher says each word: `clips` maps a word to up to three `[YouTube id, start second, end second, place]`, `by` names each channel, and `voice` lists the videos where the teacher isn't on camera. Clips with a teacher on camera come first. Leave out videos with AI-made voices or characters. `place` is 1, 2 or 3 when the word comes near the start, middle or end of a longer clip. Keys are written like the ones in `audio/manifest.json`. The seconds come from YouTube's automatic captions, so a clip can be slightly off.
